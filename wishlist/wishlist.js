@@ -121,6 +121,17 @@
     node.querySelector(".wishlist-item-store").textContent = item.store || "";
     node.querySelector(".wishlist-item-title").textContent = item.title || item.link;
 
+    const price = node.querySelector(".wishlist-item-price");
+    if (item.price) {
+      price.textContent = item.price;
+      price.hidden = false;
+    }
+    const description = node.querySelector(".wishlist-item-description");
+    if (item.description && item.description !== item.title) {
+      description.textContent = item.description;
+      description.hidden = false;
+    }
+
     const buyButton = node.querySelector('[data-action="open"]');
     const undoButton = node.querySelector('[data-action="undo"]');
     const boughtText = node.querySelector(".wishlist-item-bought");
@@ -249,9 +260,42 @@
     showToast(result.message || "Undo didn't go through. Try again.");
   };
 
+  // Store prices are fetched a few at a time on the server. While the page is
+  // open, nudge that along in the background and fill in prices as they arrive.
+  const refreshPrices = async (round = 0) => {
+    if (round >= 12 || document.hidden) return;
+    let result = {};
+    try {
+      const response = await fetch(`${API}?refresh_prices=1`, { cache: "no-store", credentials: "same-origin" });
+      result = await response.json();
+    } catch (error) {
+      return;
+    }
+    if (result.refreshed > 0) {
+      const latest = await api();
+      if (latest.ok && Array.isArray(latest.items)) {
+        latest.items.forEach((next) => {
+          const current = items.find((item) => item.id === next.id);
+          if (!current || current.price === next.price) return;
+          current.price = next.price;
+          const label = grid.querySelector(`[data-id="${next.id}"] .wishlist-item-price`);
+          if (label) {
+            label.textContent = next.price || "";
+            label.hidden = !next.price;
+          }
+        });
+      }
+    }
+    if (result.refreshed > 0 || result.busy) {
+      window.setTimeout(() => refreshPrices(round + 1), 50000);
+    }
+  };
+
   toastUndo.addEventListener("click", () => {
     if (toastUndoId) undoBought(toastUndoId, toastUndo);
   });
 
-  load();
+  load().then((loaded) => {
+    if (loaded) refreshPrices();
+  });
 })();

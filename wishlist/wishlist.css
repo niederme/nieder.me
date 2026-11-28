@@ -93,9 +93,41 @@
   background: color-mix(in srgb, var(--fg) 5%, transparent);
 }
 
+.wishlist-item-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 4px 6px;
+}
+
+.wishlist-item-price {
+  flex: 0 0 auto;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist-item-description {
+  display: -webkit-box;
+  margin: 8px 4px 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 300;
+  color: var(--label-secondary);
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
 .wishlist-item-store {
   display: block;
-  margin: 0 4px 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 14px;
   line-height: 1.35;
   font-weight: 700;
@@ -350,6 +382,10 @@
     font-size: 16px;
   }
 
+  .wishlist-item-description {
+    font-size: 13px;
+  }
+
   .wishlist-button {
     min-height: 38px;
     padding: 0 14px;
@@ -367,6 +403,8 @@
 
 /* The hidden attribute must win over the display values above. */
 .wishlist-button[hidden],
-.wishlist-item-bought[hidden] {
+.wishlist-item-bought[hidden],
+.wishlist-item-price[hidden],
+.wishlist-item-description[hidden] {
   display: none;
 }

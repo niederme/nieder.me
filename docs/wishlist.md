@@ -15,6 +15,11 @@ Raindrop.io is the source of truth, so nothing is stored in this repo:
 - Pressing **I bought this** moves the item to Wishlist Bought and adds a line to its note, such as `Bought by Mom · 2026-12-01 · Bought via nieder.me/wishlist`.
 - **Undo** moves the item back and removes that line. It only works from the browser that marked the item, within 24 hours, using a one-time token.
 
+Each card also shows the item's Raindrop excerpt, cut to two lines, and a price when one is known:
+
+- **A price in the Raindrop note wins.** Type it anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30` or `price: 120`.
+- **Otherwise the server reads the store page's own structured data:** JSON-LD `offers.price`, the `product:price:amount` / `og:price:amount` tags, or microdata `itemprop="price"`. While the page is open, it refreshes 4 pages at a time, at most once every 45 seconds site-wide, and caches each price in `prices.json` for a day. A failed fetch is retried after 6 hours. Amazon and some other shops block these requests, so those items show no price unless you put one in the note.
+
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
 
 ## Spam protection

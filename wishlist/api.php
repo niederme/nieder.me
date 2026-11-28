@@ -26,6 +26,10 @@ const WL_UNDO_TTL = 86400;             // undo window: 24 hours
 const WL_FORM_TOKEN_MIN_AGE = 2;       // seconds a page must be open before a press counts
 const WL_FORM_TOKEN_MAX_AGE = 172800;  // form tokens expire after 48 hours
 const WL_NAME_MAX = 60;
+const WL_PRICE_TTL = 86400;            // re-check a store page's price once a day
+const WL_PRICE_RETRY = 21600;          // after a failed fetch, wait 6 hours
+const WL_PRICE_BATCH = 4;              // store pages fetched per refresh call
+const WL_PRICE_REFRESH_GAP = 45;       // seconds between refresh calls site-wide
 const WL_NOTE_MARKER = 'Bought via nieder.me/wishlist';
 
 // Spam limits: [max actions, window in seconds]
@@ -221,6 +225,38 @@ function wl_strip_bought_line(string $note): string
     return trim(implode("\n", $kept));
 }
 
+/** Shortens text to about $max characters on a word boundary. */
+function wl_truncate(string $text, int $max): string
+{
+    $text = trim(preg_replace('/\s+/u', ' ', $text));
+    $len = function_exists('mb_strlen') ? mb_strlen($text) : strlen($text);
+    if ($len <= $max) {
+        return $text;
+    }
+    $cut = function_exists('mb_substr') ? mb_substr($text, 0, $max) : substr($text, 0, $max);
+    $space = strrpos($cut, ' ');
+    if ($space !== false && $space > $max * 0.6) {
+        $cut = substr($cut, 0, $space);
+    }
+    return rtrim($cut, " ,.;:-") . '…';
+}
+
+/**
+ * Finds a price John typed into the Raindrop note, such as "$89", "$1,299.99",
+ * "€45", "£30" or "price: 120". Returns "" when there isn't one.
+ */
+function wl_note_price(string $note): string
+{
+    $note = wl_strip_bought_line($note);
+    if (preg_match('/(?:^|\s|\()([$€£])\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)/u', $note, $m)) {
+        return $m[1] . $m[2];
+    }
+    if (preg_match('/\bprice\s*[:=]\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/iu', $note, $m)) {
+        return '$' . $m[1];
+    }
+    return '';
+}
+
 function wl_public_item(array $raw, bool $bought): array
 {
     $link = (string) ($raw['link'] ?? '');
@@ -240,6 +276,8 @@ function wl_public_item(array $raw, bool $bought): array
         'store' => wl_store_name($link, (string) ($raw['domain'] ?? '')),
         'bought' => $bought,
         'from' => $from,
+        'description' => wl_truncate((string) ($raw['excerpt'] ?? ''), 220),
+        'price' => wl_note_price((string) ($raw['note'] ?? '')),
         'created' => (string) ($raw['created'] ?? ''),
     ];
 }
@@ -272,6 +310,198 @@ function wl_items(): array
         $items[] = wl_public_item($raw, true);
     }
     file_put_contents($cachePath, json_encode($items), LOCK_EX);
+    return $items;
+}
+
+// ---------------------------------------------------------------------------
+// Store prices. Raindrop has no price field, so prices come from:
+//   1. a price typed into the Raindrop note (always wins), else
+//   2. the product page's own structured data (JSON-LD, Open Graph or
+//      schema.org microdata), fetched a few at a time and cached for a day.
+// Many shops (Amazon especially) block automated requests; those items just
+// show no price unless one is typed into the note.
+// ---------------------------------------------------------------------------
+
+function wl_prices_path(): string
+{
+    return wl_data_dir() . '/prices.json';
+}
+
+function wl_read_prices(): array
+{
+    $path = wl_prices_path();
+    if (!is_file($path)) {
+        return [];
+    }
+    $data = json_decode((string) file_get_contents($path), true);
+    return is_array($data) ? $data : [];
+}
+
+function wl_format_price(string $amount, string $currency): string
+{
+    $amount = str_replace(',', '', trim($amount));
+    if (!preg_match('/^\d+(\.\d+)?$/', $amount) || (float) $amount <= 0) {
+        return '';
+    }
+    $value = (float) $amount;
+    $text = floor($value) == $value ? number_format($value, 0) : number_format($value, 2);
+    $symbols = ['USD' => '$', 'EUR' => '€', 'GBP' => '£', 'CAD' => 'CA$', 'AUD' => 'A$', 'JPY' => '¥'];
+    $currency = strtoupper(trim($currency));
+    if ($currency === '' || $currency === 'USD') {
+        return '$' . $text;
+    }
+    return isset($symbols[$currency]) ? $symbols[$currency] . $text : $currency . ' ' . $text;
+}
+
+/** Looks for a price in a product page's structured data. */
+function wl_extract_price(string $html): string
+{
+    // JSON-LD Product / Offer blocks.
+    if (preg_match_all('#<script[^>]+application/ld\+json[^>]*>(.*?)</script>#is', $html, $blocks)) {
+        foreach ($blocks[1] as $json) {
+            $found = wl_price_from_ld(json_decode(html_entity_decode(trim($json)), true));
+            if ($found !== '') {
+                return $found;
+            }
+        }
+    }
+    // Open Graph / Facebook product tags.
+    $meta = [];
+    if (preg_match_all('#<meta\s[^>]*>#i', $html, $tags)) {
+        foreach ($tags[0] as $tag) {
+            if (preg_match('#(?:property|name|itemprop)\s*=\s*["\']([^"\']+)["\']#i', $tag, $k)
+                && preg_match('#content\s*=\s*["\']([^"\']*)["\']#i', $tag, $v)) {
+                $meta[strtolower($k[1])] = html_entity_decode($v[1]);
+            }
+        }
+    }
+    foreach (['product:price:amount' => 'product:price:currency', 'og:price:amount' => 'og:price:currency', 'price' => 'pricecurrency'] as $amountKey => $currencyKey) {
+        if (!empty($meta[$amountKey])) {
+            $found = wl_format_price($meta[$amountKey], $meta[$currencyKey] ?? 'USD');
+            if ($found !== '') {
+                return $found;
+            }
+        }
+    }
+    return '';
+}
+
+function wl_price_from_ld($node, int $depth = 0): string
+{
+    if (!is_array($node) || $depth > 6) {
+        return '';
+    }
+    if (isset($node['offers'])) {
+        $offers = $node['offers'];
+        $list = isset($offers['@type']) || isset($offers['price']) || isset($offers['lowPrice']) ? [$offers] : (array) $offers;
+        foreach ($list as $offer) {
+            if (!is_array($offer)) {
+                continue;
+            }
+            $amount = $offer['price'] ?? $offer['lowPrice'] ?? ($offer['priceSpecification']['price'] ?? null);
+            $currency = $offer['priceCurrency'] ?? ($offer['priceSpecification']['priceCurrency'] ?? 'USD');
+            if ($amount !== null && !is_array($amount)) {
+                $found = wl_format_price((string) $amount, (string) $currency);
+                if ($found !== '') {
+                    return $found;
+                }
+            }
+        }
+    }
+    foreach ($node as $key => $child) {
+        if (is_array($child) && $key !== 'offers') {
+            $found = wl_price_from_ld($child, $depth + 1);
+            if ($found !== '') {
+                return $found;
+            }
+        }
+    }
+    return '';
+}
+
+function wl_fetch_page(string $url): string
+{
+    if (!preg_match('#^https?://#i', $url)) {
+        return '';
+    }
+    $body = '';
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 5,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_TIMEOUT => 6,
+        CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_ENCODING => '',
+        CURLOPT_HTTPHEADER => [
+            'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
+            'Accept: text/html,application/xhtml+xml',
+            'Accept-Language: en-US,en;q=0.9',
+        ],
+        // Stop reading after 2 MB; the structured data is near the top anyway.
+        CURLOPT_WRITEFUNCTION => function ($ch, $chunk) use (&$body) {
+            $body .= $chunk;
+            return strlen($body) > 2000000 ? 0 : strlen($chunk);
+        },
+    ]);
+    curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return $status >= 200 && $status < 300 ? $body : '';
+}
+
+/** Refreshes a few stale store prices. Called by the page in the background. */
+function wl_refresh_prices(): array
+{
+    $lockPath = wl_data_dir() . '/prices.lock';
+    $lock = fopen($lockPath, 'c');
+    if (!$lock || !flock($lock, LOCK_EX | LOCK_NB)) {
+        return ['refreshed' => 0, 'busy' => true];
+    }
+    $prices = wl_read_prices();
+    $now = time();
+    if ($now - (int) ($prices['_last_run'] ?? 0) < WL_PRICE_REFRESH_GAP) {
+        flock($lock, LOCK_UN);
+        return ['refreshed' => 0, 'busy' => true];
+    }
+    $prices['_last_run'] = $now;
+    file_put_contents(wl_prices_path(), json_encode($prices), LOCK_EX);
+
+    $stale = [];
+    foreach (wl_items() as $item) {
+        if ($item['bought'] || ($item['price'] ?? '') !== '') {
+            continue; // bought items and note prices never need fetching
+        }
+        $entry = $prices[$item['link']] ?? null;
+        $age = $entry ? $now - (int) $entry['at'] : PHP_INT_MAX;
+        $ttl = $entry && $entry['price'] !== '' ? WL_PRICE_TTL : WL_PRICE_RETRY;
+        if ($age >= $ttl) {
+            $stale[] = $item['link'];
+        }
+    }
+    $stale = array_slice(array_unique($stale), 0, WL_PRICE_BATCH);
+    foreach ($stale as $link) {
+        $prices[$link] = ['price' => wl_extract_price(wl_fetch_page($link)), 'at' => time()];
+    }
+    if ($stale) {
+        file_put_contents(wl_prices_path(), json_encode($prices), LOCK_EX);
+    }
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    return ['refreshed' => count($stale), 'busy' => false];
+}
+
+/** Fills in fetched store prices where the note doesn't give one. */
+function wl_apply_prices(array $items): array
+{
+    $prices = wl_read_prices();
+    foreach ($items as &$item) {
+        if (($item['price'] ?? '') === '' && !empty($prices[$item['link']]['price'])) {
+            $item['price'] = $prices[$item['link']]['price'];
+        }
+    }
+    unset($item);
     return $items;
 }
 
@@ -422,7 +652,7 @@ function wl_buy(array $input): void
     $item = isset($updated['item']) && is_array($updated['item']) ? $updated['item'] : array_merge($raw, ['note' => $note]);
     wl_respond(200, [
         'ok' => true,
-        'item' => wl_public_item($item, true),
+        'item' => wl_apply_prices([wl_public_item($item, true)])[0],
         'undoToken' => $undoToken,
         'undoExpiresAt' => $expires,
     ]);
@@ -462,13 +692,16 @@ function wl_undo(array $input): void
     wl_invalidate_cache();
 
     $item = isset($updated['item']) && is_array($updated['item']) ? $updated['item'] : array_merge($raw, ['note' => $note]);
-    wl_respond(200, ['ok' => true, 'item' => wl_public_item($item, false)]);
+    wl_respond(200, ['ok' => true, 'item' => wl_apply_prices([wl_public_item($item, false)])[0]]);
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
-    wl_respond(200, ['ok' => true, 'items' => wl_items(), 'formToken' => wl_form_token()]);
+    if (isset($_GET['refresh_prices'])) {
+        wl_respond(200, ['ok' => true] + wl_refresh_prices());
+    }
+    wl_respond(200, ['ok' => true, 'items' => wl_apply_prices(wl_items()), 'formToken' => wl_form_token()]);
 }
 
 if ($method !== 'POST') {
