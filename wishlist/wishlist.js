@@ -23,10 +23,10 @@
   }
   if (sortSelect) sortSelect.value = sortMode;
 
-  // "$1,299.99" -> 1299.99; items without a price sort last either way.
+  // "$1,299.99" -> 1299.99; items without a price count as $0.
   const priceValue = (item) => {
     const number = parseFloat(String(item.price || "").replace(/[^0-9.]/g, ""));
-    return Number.isFinite(number) ? number : null;
+    return Number.isFinite(number) ? number : 0;
   };
   const byNewest = (a, b) => String(b.created).localeCompare(String(a.created));
   const byOldest = (a, b) => byNewest(b, a);
@@ -37,9 +37,6 @@
     return list.sort((a, b) => {
       const pa = priceValue(a);
       const pb = priceValue(b);
-      if (pa === null && pb === null) return byNewest(a, b);
-      if (pa === null) return 1;
-      if (pb === null) return -1;
       return pa === pb ? byNewest(a, b) : (pa - pb) * direction;
     });
   };
