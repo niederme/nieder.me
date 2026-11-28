@@ -126,6 +126,11 @@
       price.textContent = item.price;
       price.hidden = false;
     }
+    const note = node.querySelector(".wishlist-item-note");
+    if (item.note) {
+      note.textContent = item.note;
+      note.hidden = false;
+    }
     const description = node.querySelector(".wishlist-item-description");
     if (item.description && item.description !== item.title) {
       description.textContent = item.description;

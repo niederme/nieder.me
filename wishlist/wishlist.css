@@ -110,6 +110,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+.wishlist-item-note {
+  display: block;
+  margin: 8px 4px 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
 .wishlist-item-description {
   display: -webkit-box;
   margin: 8px 4px 0;
@@ -382,7 +392,8 @@
     font-size: 16px;
   }
 
-  .wishlist-item-description {
+  .wishlist-item-description,
+  .wishlist-item-note {
     font-size: 13px;
   }
 
@@ -405,6 +416,7 @@
 .wishlist-button[hidden],
 .wishlist-item-bought[hidden],
 .wishlist-item-price[hidden],
+.wishlist-item-note[hidden],
 .wishlist-item-description[hidden] {
   display: none;
 }
