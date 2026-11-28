@@ -248,11 +248,11 @@ function wl_truncate(string $text, int $max): string
 function wl_note_price(string $note): string
 {
     $note = wl_strip_bought_line($note);
-    if (preg_match('/(?:^|\s|\()([$€£])\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)/u', $note, $m)) {
-        return $m[1] . $m[2];
+    if (preg_match('/(?:^|\s|\()([$€£])\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)(\+?)/u', $note, $m)) {
+        return $m[1] . $m[2] . $m[3];
     }
-    if (preg_match('/\bprice\s*[:=]\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/iu', $note, $m)) {
-        return '$' . $m[1];
+    if (preg_match('/\bprice\s*[:=]\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(\+?)/iu', $note, $m)) {
+        return '$' . $m[1] . $m[2];
     }
     return '';
 }
@@ -264,8 +264,8 @@ function wl_note_price(string $note): string
 function wl_note_text(string $note): string
 {
     $note = wl_strip_bought_line($note);
-    $note = preg_replace('/\bprice\s*[:=]\s*[$€£]?\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/iu', '', $note);
-    $note = preg_replace('/(^|(?<=\s)|(?<=\())[$€£]\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)/u', '', (string) $note);
+    $note = preg_replace('/\bprice\s*[:=]\s*[$€£]?\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)\+?/iu', '', $note);
+    $note = preg_replace('/(^|(?<=\s)|(?<=\())[$€£]\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)\+?/u', '', (string) $note);
     $parts = [];
     foreach (preg_split('/\r?\n/', (string) $note) as $line) {
         $line = trim(preg_replace('/\s+/u', ' ', $line));
