@@ -1,0 +1,257 @@
+(() => {
+  const API = "api.php";
+  const UNDO_KEY = "nieder.wishlist.undo";
+  const TOAST_MS = 9000;
+
+  const grid = document.querySelector("[data-wishlist-grid]");
+  const status = document.querySelector("[data-wishlist-status]");
+  const shell = document.querySelector(".wishlist-shell");
+  const template = document.getElementById("wishlist-item-template");
+  const toast = document.querySelector("[data-wishlist-toast]");
+  const toastText = document.querySelector("[data-wishlist-toast-text]");
+  const toastUndo = document.querySelector("[data-wishlist-toast-undo]");
+  if (!grid || !template) return;
+
+  let items = [];
+  let formToken = "";
+  let toastTimer = 0;
+  let toastUndoId = 0;
+
+  const readUndo = () => {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(UNDO_KEY) || "{}");
+      const now = Date.now() / 1000;
+      return Object.fromEntries(Object.entries(parsed).filter(([, v]) => v && v.exp > now));
+    } catch (error) {
+      return {};
+    }
+  };
+
+  const writeUndo = (map) => {
+    try {
+      window.localStorage.setItem(UNDO_KEY, JSON.stringify(map));
+    } catch (error) {
+      // Storage can be unavailable (private mode); undo then only works from the toast.
+    }
+  };
+
+  // Keeps undo tokens in memory too, so undo still works when storage is blocked.
+  const undoTokens = readUndo();
+  const setUndo = (id, token, exp) => {
+    undoTokens[id] = { token, exp };
+    writeUndo(undoTokens);
+  };
+  const clearUndo = (id) => {
+    delete undoTokens[id];
+    writeUndo(undoTokens);
+  };
+  const undoFor = (id) => {
+    const entry = undoTokens[id];
+    return entry && entry.exp > Date.now() / 1000 ? entry : null;
+  };
+
+  const setStatus = (text, html) => {
+    if (!status) return;
+    if (html) status.innerHTML = html;
+    else status.textContent = text || "";
+  };
+
+  const showToast = (text, undoId) => {
+    window.clearTimeout(toastTimer);
+    toastText.textContent = text;
+    toastUndoId = undoId || 0;
+    toastUndo.hidden = !toastUndoId;
+    toast.hidden = false;
+    const hide = () => {
+      if (toast.contains(document.activeElement)) {
+        toastTimer = window.setTimeout(hide, 2000);
+        return;
+      }
+      toast.hidden = true;
+    };
+    toastTimer = window.setTimeout(hide, TOAST_MS);
+  };
+
+  const api = async (body) => {
+    const options = body
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...body, formToken }),
+        }
+      : { headers: { Accept: "application/json" } };
+    let response;
+    try {
+      response = await fetch(API, { cache: "no-store", credentials: "same-origin", ...options });
+    } catch (error) {
+      return { ok: false, status: 0, message: "Couldn't reach the server. Check your connection and try again." };
+    }
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (error) {
+      data = {};
+    }
+    return { ...data, ok: response.ok && data.ok !== false, status: response.status };
+  };
+
+  const boughtLabel = (item) => (item.from ? `Bought · from ${item.from}` : "Bought");
+
+  const renderItem = (item) => {
+    const node = template.content.firstElementChild.cloneNode(true);
+    node.dataset.id = String(item.id);
+    node.classList.toggle("is-bought", item.bought);
+
+    const link = node.querySelector(".wishlist-item-link");
+    if (/^https?:\/\//i.test(item.link)) link.href = item.link;
+
+    const media = node.querySelector(".wishlist-item-media");
+    const img = media.querySelector("img");
+    if (item.image) {
+      img.src = item.image;
+      img.addEventListener("error", () => {
+        img.remove();
+        media.classList.add("is-empty");
+      });
+    } else {
+      img.remove();
+      media.classList.add("is-empty");
+    }
+
+    node.querySelector(".wishlist-item-store").textContent = item.store || "";
+    node.querySelector(".wishlist-item-title").textContent = item.title || item.link;
+
+    const buyButton = node.querySelector('[data-action="open"]');
+    const undoButton = node.querySelector('[data-action="undo"]');
+    const boughtText = node.querySelector(".wishlist-item-bought");
+    const form = node.querySelector(".wishlist-buy-form");
+    buyButton.setAttribute("aria-label", `I bought this: ${item.title}`);
+
+    if (item.bought) {
+      buyButton.hidden = true;
+      boughtText.hidden = false;
+      boughtText.textContent = boughtLabel(item);
+      undoButton.hidden = !undoFor(item.id);
+      undoButton.setAttribute("aria-label", `Undo bought: ${item.title}`);
+    }
+
+    buyButton.addEventListener("click", () => {
+      buyButton.hidden = true;
+      form.hidden = false;
+      form.querySelector('input[name="from"]').focus();
+    });
+
+    form.querySelector('[data-action="cancel"]').addEventListener("click", () => {
+      form.hidden = true;
+      buyButton.hidden = false;
+      buyButton.focus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      markBought(item, form);
+    });
+
+    undoButton.addEventListener("click", () => undoBought(item.id, undoButton));
+    return node;
+  };
+
+  const render = () => {
+    // Newest first, matching Raindrop; keeps an undone item in its original spot.
+    const open = items
+      .filter((item) => !item.bought)
+      .sort((a, b) => String(b.created).localeCompare(String(a.created)));
+    const bought = items.filter((item) => item.bought);
+    const fragment = document.createDocumentFragment();
+    open.forEach((item) => fragment.appendChild(renderItem(item)));
+    if (bought.length) {
+      const divider = document.createElement("li");
+      divider.className = "wishlist-divider";
+      divider.textContent = `Already bought (${bought.length})`;
+      fragment.appendChild(divider);
+      bought.forEach((item) => fragment.appendChild(renderItem(item)));
+    }
+    grid.replaceChildren(fragment);
+    if (!items.length) setStatus("Nothing on the list right now.");
+    else setStatus(open.length ? "" : "Everything has been bought. Thank you!");
+  };
+
+  const replaceItem = (next) => {
+    items = items.map((item) => (item.id === next.id ? { ...item, ...next } : item));
+  };
+
+  const load = async () => {
+    const result = await api();
+    shell?.setAttribute("aria-busy", "false");
+    if (!result.ok) {
+      setStatus(
+        "",
+        'The list didn\'t load. Try again in a minute, or browse it on <a href="https://niederme.raindrop.page/wishlist-71964337">Raindrop</a>.'
+      );
+      return false;
+    }
+    items = Array.isArray(result.items) ? result.items : [];
+    formToken = result.formToken || "";
+    render();
+    return true;
+  };
+
+  const markBought = async (item, form) => {
+    const buttons = form.querySelectorAll("button");
+    buttons.forEach((button) => (button.disabled = true));
+    const result = await api({
+      action: "buy",
+      id: item.id,
+      from: form.elements.from.value,
+      website: form.elements.website.value,
+    });
+    buttons.forEach((button) => (button.disabled = false));
+
+    if (result.ok && result.item) {
+      setUndo(item.id, result.undoToken, result.undoExpiresAt);
+      replaceItem(result.item);
+      render();
+      showToast(`Marked “${item.title}” as bought.`, item.id);
+      toastUndo.focus();
+      return;
+    }
+    if (result.status === 409) {
+      await load();
+      showToast(result.message || "Someone already marked this one.");
+      return;
+    }
+    showToast(result.message || "That didn't go through. Try again.");
+  };
+
+  const undoBought = async (id, button) => {
+    const entry = undoFor(id);
+    if (!entry) {
+      showToast("This can no longer be undone from here.");
+      return;
+    }
+    if (button) button.disabled = true;
+    const result = await api({ action: "undo", id, undoToken: entry.token });
+    if (button) button.disabled = false;
+
+    if (result.ok && result.item) {
+      clearUndo(id);
+      replaceItem(result.item);
+      render();
+      toast.hidden = true;
+      showToast("Undone. It's back on the list.");
+      grid.querySelector(`[data-id="${id}"] [data-action="open"]`)?.focus();
+      return;
+    }
+    if (result.status === 403 || result.status === 409) {
+      clearUndo(id);
+      await load();
+    }
+    showToast(result.message || "Undo didn't go through. Try again.");
+  };
+
+  toastUndo.addEventListener("click", () => {
+    if (toastUndoId) undoBought(toastUndoId, toastUndo);
+  });
+
+  load();
+})();

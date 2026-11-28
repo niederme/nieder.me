@@ -41,6 +41,7 @@ PUBLIC_DIRS=(
   blog
   design-system
   privacy
+  wishlist
   work
 )
 
