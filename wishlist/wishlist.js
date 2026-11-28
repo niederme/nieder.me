@@ -23,9 +23,11 @@
   }
   if (sortSelect) sortSelect.value = sortMode;
 
-  // "$1,299.99" -> 1299.99; items without a price count as $0.
+  // "$1,299.99" -> 1299.99; a range like "$25–$1,000" sorts by its low end;
+  // items without a price count as $0.
   const priceValue = (item) => {
-    const number = parseFloat(String(item.price || "").replace(/[^0-9.]/g, ""));
+    const match = String(item.price || "").match(/\d[\d,]*(?:\.\d+)?/);
+    const number = match ? parseFloat(match[0].replace(/,/g, "")) : NaN;
     return Number.isFinite(number) ? number : 0;
   };
   const byNewest = (a, b) => String(b.created).localeCompare(String(a.created));

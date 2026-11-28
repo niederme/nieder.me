@@ -17,7 +17,7 @@ Raindrop.io is the source of truth, so nothing is stored in this repo:
 
 Each card also shows the item's Raindrop excerpt, cut to two lines, and a price when one is known:
 
-- **A price in the Raindrop note wins.** Type it anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30` or `price: 120`.
+- **A price in the Raindrop note wins.** Type it anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30`, `price: 120`, `$25+` or a range like `$25-$1,000` (ranges sort by their low end).
 - **Otherwise the server reads the store page's own structured data:** JSON-LD `offers.price`, the `product:price:amount` / `og:price:amount` tags, or microdata `itemprop="price"`. While the page is open, it refreshes 4 pages at a time, at most once every 45 seconds site-wide, and caches each price in `prices.json` for a day. A failed fetch is retried after 6 hours. Amazon and some other shops block these requests, so those items show no price unless you put one in the note.
 
 Any other text in the note, such as size or color, shows on the card as its own line, after the store description and just above the button. The price and the "Bought by…" line are taken out of it, and separate note lines are joined with " · ".
