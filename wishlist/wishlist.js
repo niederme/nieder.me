@@ -12,6 +12,36 @@
   const toastUndo = document.querySelector("[data-wishlist-toast-undo]");
   if (!grid || !template) return;
 
+  const SORT_KEY = "nieder.wishlist.sort";
+  const sortSelect = document.querySelector("[data-wishlist-sort]");
+  let sortMode = "default";
+  try {
+    const saved = window.localStorage.getItem(SORT_KEY);
+    if (["default", "price-asc", "price-desc"].includes(saved)) sortMode = saved;
+  } catch (error) {
+    // Storage can be blocked; fall back to the default order.
+  }
+  if (sortSelect) sortSelect.value = sortMode;
+
+  // "$1,299.99" -> 1299.99; items without a price sort last either way.
+  const priceValue = (item) => {
+    const number = parseFloat(String(item.price || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(number) ? number : null;
+  };
+  const byNewest = (a, b) => String(b.created).localeCompare(String(a.created));
+  const sortItems = (list) => {
+    if (sortMode === "default") return list.sort(byNewest);
+    const direction = sortMode === "price-asc" ? 1 : -1;
+    return list.sort((a, b) => {
+      const pa = priceValue(a);
+      const pb = priceValue(b);
+      if (pa === null && pb === null) return byNewest(a, b);
+      if (pa === null) return 1;
+      if (pb === null) return -1;
+      return pa === pb ? byNewest(a, b) : (pa - pb) * direction;
+    });
+  };
+
   let items = [];
   let formToken = "";
   let toastTimer = 0;
@@ -173,11 +203,9 @@
   };
 
   const render = () => {
-    // Newest first, matching Raindrop; keeps an undone item in its original spot.
-    const open = items
-      .filter((item) => !item.bought)
-      .sort((a, b) => String(b.created).localeCompare(String(a.created)));
-    const bought = items.filter((item) => item.bought);
+    // Newest first by default, matching Raindrop; bought items always stay at the bottom.
+    const open = sortItems(items.filter((item) => !item.bought));
+    const bought = sortItems(items.filter((item) => item.bought));
     const fragment = document.createDocumentFragment();
     open.forEach((item) => fragment.appendChild(renderItem(item)));
     if (bought.length) {
@@ -295,6 +323,16 @@
       window.setTimeout(() => refreshPrices(round + 1), 50000);
     }
   };
+
+  sortSelect?.addEventListener("change", () => {
+    sortMode = sortSelect.value;
+    try {
+      window.localStorage.setItem(SORT_KEY, sortMode);
+    } catch (error) {
+      // Not remembered; the choice still applies on this page.
+    }
+    render();
+  });
 
   toastUndo.addEventListener("click", () => {
     if (toastUndoId) undoBought(toastUndoId, toastUndo);

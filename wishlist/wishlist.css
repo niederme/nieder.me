@@ -22,6 +22,56 @@
   z-index: 1;
 }
 
+.wishlist-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 20px;
+}
+
+.wishlist-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.wishlist-sort-label {
+  color: var(--label-secondary);
+}
+
+.wishlist-sort select {
+  appearance: none;
+  min-height: 40px;
+  padding: 0 38px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: transparent;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 50%,
+    calc(100% - 15px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wishlist-sort select:hover,
+.wishlist-sort select:focus {
+  border-color: var(--fg);
+}
+
+.wishlist-sort option {
+  background: var(--bg);
+  color: var(--fg);
+}
+
 .wishlist-status {
   margin: 0 0 24px;
   font-size: 16px;

@@ -92,7 +92,7 @@
       })();
     </script>
         <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
-    <link rel="stylesheet" href="wishlist.css?v=3" />
+    <link rel="stylesheet" href="wishlist.css?v=4" />
   </head>
   <body id="top" class="wishlist-page is-subpage">
     <div class="work-page">
@@ -216,6 +216,16 @@
         </section>
 
         <section class="wishlist-shell" aria-labelledby="wishlist-title" aria-busy="true">
+          <div class="wishlist-toolbar">
+            <label class="wishlist-sort">
+              <span class="wishlist-sort-label">Sort</span>
+              <select data-wishlist-sort>
+                <option value="default">Newest first</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </label>
+          </div>
           <p class="wishlist-status" data-wishlist-status role="status">Loading the list…</p>
           <ul class="wishlist-grid" data-wishlist-grid></ul>
           <noscript>
@@ -337,6 +347,6 @@
       </main>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=3" defer></script>
+    <script src="wishlist.js?v=4" defer></script>
   </body>
 </html>
