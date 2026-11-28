@@ -245,14 +245,44 @@ function wl_truncate(string $text, int $max): string
  * Finds a price John typed into the Raindrop note, such as "$89", "$1,299.99",
  * "€45", "£30" or "price: 120". Returns "" when there isn't one.
  */
+/**
+ * Price patterns for notes: "$89", "$1,299.99", "€45", "$25+", "$25-$1,000",
+ * and "price: 120".
+ */
+function wl_note_price_patterns(): array
+{
+    $num = '(?:\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)';
+    $range = '(?:\s?[-–—]\s?[$€£]?\s?' . $num . ')?\+?';
+    return [
+        'symbol' => '/(?:^|(?<=\s)|(?<=\())[$€£]\s?' . $num . $range . '/u',
+        'label' => '/\bprice\s*[:=]\s*[$€£]?\s?' . $num . $range . '/iu',
+    ];
+}
+
+function wl_tidy_price(string $price): string
+{
+    $price = preg_replace('/\s+/u', '', $price);
+    $price = preg_replace('/[-—]/u', '–', (string) $price);
+    // "€45–60" keeps its symbol on both ends: "€45–€60".
+    if (preg_match('/^([$€£])([\d.,]+)–([\d.,]+)(\+?)$/u', (string) $price, $m)) {
+        $price = $m[1] . $m[2] . '–' . $m[1] . $m[3] . $m[4];
+    }
+    return (string) $price;
+}
+
 function wl_note_price(string $note): string
 {
     $note = wl_strip_bought_line($note);
-    if (preg_match('/(?:^|\s|\()([$€£])\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)(\+?)/u', $note, $m)) {
-        return $m[1] . $m[2] . $m[3];
+    $patterns = wl_note_price_patterns();
+    if (preg_match($patterns['symbol'], $note, $m)) {
+        return wl_tidy_price($m[0]);
     }
-    if (preg_match('/\bprice\s*[:=]\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(\+?)/iu', $note, $m)) {
-        return '$' . $m[1] . $m[2];
+    if (preg_match($patterns['label'], $note, $m)) {
+        $value = preg_replace('/^price\s*[:=]\s*/iu', '', $m[0]);
+        if (!preg_match('/^[$€£]/u', (string) $value)) {
+            $value = '$' . $value;
+        }
+        return wl_tidy_price((string) $value);
     }
     return '';
 }
@@ -264,8 +294,9 @@ function wl_note_price(string $note): string
 function wl_note_text(string $note): string
 {
     $note = wl_strip_bought_line($note);
-    $note = preg_replace('/\bprice\s*[:=]\s*[$€£]?\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)\+?/iu', '', $note);
-    $note = preg_replace('/(^|(?<=\s)|(?<=\())[$€£]\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)\+?/u', '', (string) $note);
+    $patterns = wl_note_price_patterns();
+    $note = preg_replace($patterns['label'], '', $note);
+    $note = preg_replace($patterns['symbol'], '', (string) $note);
     $parts = [];
     foreach (preg_split('/\r?\n/', (string) $note) as $line) {
         $line = trim(preg_replace('/\s+/u', ' ', $line));
