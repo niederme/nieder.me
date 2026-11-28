@@ -257,6 +257,27 @@ function wl_note_price(string $note): string
     return '';
 }
 
+/**
+ * The note as gift-buyer details (size, color and so on), without the price
+ * and the "Bought by…" line, which the card shows elsewhere.
+ */
+function wl_note_text(string $note): string
+{
+    $note = wl_strip_bought_line($note);
+    $note = preg_replace('/\bprice\s*[:=]\s*[$€£]?\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)/iu', '', $note);
+    $note = preg_replace('/(^|(?<=\s)|(?<=\())[$€£]\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?|\d+(?:\.\d{2})?)(?!\d)/u', '', (string) $note);
+    $parts = [];
+    foreach (preg_split('/\r?\n/', (string) $note) as $line) {
+        $line = trim(preg_replace('/\s+/u', ' ', $line));
+        $line = preg_replace('/\(\s*\)/u', '', $line);
+        $line = trim($line, " \t,;:-–—·|");
+        if ($line !== '') {
+            $parts[] = $line;
+        }
+    }
+    return wl_truncate(implode(' · ', $parts), 160);
+}
+
 function wl_public_item(array $raw, bool $bought): array
 {
     $link = (string) ($raw['link'] ?? '');
@@ -278,6 +299,7 @@ function wl_public_item(array $raw, bool $bought): array
         'from' => $from,
         'description' => wl_truncate((string) ($raw['excerpt'] ?? ''), 220),
         'price' => wl_note_price((string) ($raw['note'] ?? '')),
+        'note' => wl_note_text((string) ($raw['note'] ?? '')),
         'created' => (string) ($raw['created'] ?? ''),
     ];
 }

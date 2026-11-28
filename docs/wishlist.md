@@ -20,6 +20,10 @@ Each card also shows the item's Raindrop excerpt, cut to two lines, and a price 
 - **A price in the Raindrop note wins.** Type it anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30` or `price: 120`.
 - **Otherwise the server reads the store page's own structured data:** JSON-LD `offers.price`, the `product:price:amount` / `og:price:amount` tags, or microdata `itemprop="price"`. While the page is open, it refreshes 4 pages at a time, at most once every 45 seconds site-wide, and caches each price in `prices.json` for a day. A failed fetch is retried after 6 hours. Amazon and some other shops block these requests, so those items show no price unless you put one in the note.
 
+Any other text in the note, such as size or color, shows on the card as its own line, after the store description and just above the button. The price and the "Bought by…" line are taken out of it, and separate note lines are joined with " · ".
+
+A **Sort** menu above the grid offers Newest first (Raindrop order, the default), Price: low to high, and Price: high to low. Items without a price go last, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`).
+
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
 
 ## Spam protection
