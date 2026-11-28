@@ -17,7 +17,7 @@
   let sortMode = "default";
   try {
     const saved = window.localStorage.getItem(SORT_KEY);
-    if (["default", "price-asc", "price-desc"].includes(saved)) sortMode = saved;
+    if (["default", "oldest", "price-asc", "price-desc"].includes(saved)) sortMode = saved;
   } catch (error) {
     // Storage can be blocked; fall back to the default order.
   }
@@ -29,8 +29,10 @@
     return Number.isFinite(number) ? number : null;
   };
   const byNewest = (a, b) => String(b.created).localeCompare(String(a.created));
+  const byOldest = (a, b) => byNewest(b, a);
   const sortItems = (list) => {
     if (sortMode === "default") return list.sort(byNewest);
+    if (sortMode === "oldest") return list.sort(byOldest);
     const direction = sortMode === "price-asc" ? 1 : -1;
     return list.sort((a, b) => {
       const pa = priceValue(a);

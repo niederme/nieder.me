@@ -22,10 +22,22 @@
   z-index: 1;
 }
 
+.wishlist-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-top: 24px;
+}
+
+.wishlist-intro-row .wishlist-intro {
+  margin: 0;
+}
+
 .wishlist-toolbar {
   display: flex;
-  justify-content: flex-end;
-  margin: 0 0 20px;
+  flex: 0 0 auto;
 }
 
 .wishlist-sort {
