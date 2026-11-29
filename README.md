@@ -27,6 +27,7 @@ Current site surfaces:
 - `/blog/tags/{tag}/` tag archives
 - `/feed.xml` RSS feed for the blog
 - `/admin/` Sveltia CMS content manager (Git-backed; `noindex`)
+- `/wishlist/` gift wishlist shared by link (`noindex`, not in nav or sitemap); powered by Raindrop via `wishlist/api.php`, see [docs/wishlist.md](docs/wishlist.md)
 - `drafts/` framework for unpublished future work, excluded from deploy and public navigation
 
 Draft work:
