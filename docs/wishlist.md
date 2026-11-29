@@ -24,6 +24,8 @@ Any other text in the note, such as size or color, shows on the card as its own 
 
 A **Sort** menu above the grid offers Featured (the default: hearted items first, then the collection's manual drag order in Raindrop), Newest first, Oldest first, Lowest price first, and Highest price first. Items without a price count as $0, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`). The "Already bought" section starts collapsed; clicking its heading opens or closes it, and that choice is remembered too (`nieder.wishlist.boughtOpen`).
 
+A "How does this work?" section at the bottom of the page explains the setup for curious visitors in plain language. Keep it in sync if the Featured order, the undo window or the price sources change.
+
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
 
 ## Spam protection

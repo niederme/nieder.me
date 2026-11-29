@@ -415,6 +415,49 @@
   background: var(--line);
 }
 
+.wishlist-how {
+  max-width: 640px;
+  margin: 96px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.wishlist-how-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.wishlist-how-list {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--label-secondary);
+}
+
+.wishlist-how-list li + li {
+  margin-top: 10px;
+}
+
+.wishlist-how-list strong {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.wishlist-how-list a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wishlist-how-list a:hover {
+  color: var(--accent);
+}
+
 .wishlist-toast {
   position: fixed;
   left: 50%;
