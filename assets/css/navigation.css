@@ -174,9 +174,20 @@
   .work-index-page .work-article {
     width: auto;
     margin-inline: calc(var(--rail-width) + var(--portfolio-gutter)) var(--portfolio-gutter);
+    padding-top: max(150px, 18vh);
     padding-bottom: calc(var(--portfolio-footer-height) + 48px);
   }
   .work-index-page .mobile-logo-link { display: none; }
+}
+
+/* Match the homepage intro: same top spacing and side insets, so the page
+   heading lands in the same spot on both pages (see home.css .home .content). */
+.work-index-page .resume-intro { margin-top: 0; }
+@media (max-width: 950px) {
+  .work-index-page .work-article { width: calc(100% - 48px); padding-top: 32px; }
+}
+@media (max-width: 700px) {
+  .work-index-page .work-article { width: calc(100% - 36px); }
 }
 
 @media (max-width: 950px) {
