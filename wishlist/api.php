@@ -309,6 +309,17 @@ function wl_note_text(string $note): string
     return wl_truncate(implode(' · ', $parts), 160);
 }
 
+/** Items tagged "featured" in Raindrop lead the Featured sort. */
+function wl_is_featured(array $raw): bool
+{
+    foreach ((array) ($raw['tags'] ?? []) as $tag) {
+        if (strtolower(trim((string) $tag)) === 'featured') {
+            return true;
+        }
+    }
+    return false;
+}
+
 function wl_public_item(array $raw, bool $bought): array
 {
     $link = (string) ($raw['link'] ?? '');
@@ -332,6 +343,7 @@ function wl_public_item(array $raw, bool $bought): array
         'price' => wl_note_price((string) ($raw['note'] ?? '')),
         'note' => wl_note_text((string) ($raw['note'] ?? '')),
         'created' => (string) ($raw['created'] ?? ''),
+        'featured' => wl_is_featured($raw),
     ];
 }
 

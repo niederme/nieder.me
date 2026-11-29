@@ -22,7 +22,7 @@ Each card also shows the item's Raindrop excerpt, cut to two lines, and a price 
 
 Any other text in the note, such as size or color, shows on the card as its own line, after the store description and just above the button. The price and the "Bought by…" line are taken out of it, and separate note lines are joined with " · ".
 
-A **Sort** menu above the grid offers Newest first (Raindrop order, the default), Oldest first, Lowest price first, and Highest price first. Items without a price count as $0, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`). The "Already bought" section starts collapsed; clicking its heading opens or closes it, and that choice is remembered too (`nieder.wishlist.boughtOpen`).
+A **Sort** menu above the grid offers Featured (the default: items tagged `featured` in Raindrop first, then newest first), Newest first, Oldest first, Lowest price first, and Highest price first. Items without a price count as $0, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`). The "Already bought" section starts collapsed; clicking its heading opens or closes it, and that choice is remembered too (`nieder.wishlist.boughtOpen`).
 
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
 
