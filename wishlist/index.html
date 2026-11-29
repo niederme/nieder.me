@@ -92,7 +92,7 @@
       })();
     </script>
         <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
-    <link rel="stylesheet" href="wishlist.css?v=12" />
+    <link rel="stylesheet" href="wishlist.css?v=13" />
   </head>
   <body id="top" class="wishlist-page is-subpage">
     <div class="work-page">
@@ -241,13 +241,11 @@
 
         <section class="wishlist-how" aria-labelledby="wishlist-how-title">
           <h2 class="wishlist-how-title" id="wishlist-how-title">How does this work?</h2>
-          <ul class="wishlist-how-list">
-            <li>When I spot something I like, I save it to a &ldquo;Wishlist&rdquo; collection in <a href="https://raindrop.io">Raindrop.io</a>, the bookmarking app I use. Sometimes I add a note with a size, color or price.</li>
-            <li>A small script on this site reads that collection through Raindrop&rsquo;s API, so anything I save shows up here on its own.</li>
-            <li>Pressing <strong>I bought this</strong> moves the item into a second collection, &ldquo;Wishlist Bought,&rdquo; with your name if you add one. That&rsquo;s how everyone else sees it&rsquo;s taken. Undo moves it back.</li>
-            <li>There&rsquo;s no database and no sign-in. Raindrop is the whole back end.</li>
-            <li>I built it with <a href="https://claude.com/claude-code">Claude Code</a>: I described what I wanted, and Claude wrote the page and the script that talks to Raindrop.</li>
-          </ul>
+          <div class="wishlist-how-body">
+            <p>When I spot something I like, I save it to a &ldquo;Wishlist&rdquo; collection in <a href="https://raindrop.io">Raindrop.io</a>, the bookmarking app I use, sometimes with a note for size, color or price. A small script on this site reads that collection through Raindrop&rsquo;s API, so anything I save shows up here on its own.</p>
+            <p>Pressing <strong>I bought this</strong> moves the item into a second collection, &ldquo;Wishlist Bought,&rdquo; with your name if you add one. That&rsquo;s how everyone else sees it&rsquo;s taken, and undo moves it back. There&rsquo;s no database and no sign-in. Raindrop is the whole back end.</p>
+            <p>I built it with <a href="https://claude.com/claude-code">Claude Code</a>. I described what I wanted, and Claude wrote the page and the script that talks to Raindrop.</p>
+          </div>
         </section>
 
         <div class="wishlist-toast" data-wishlist-toast role="status" aria-live="polite" hidden>
