@@ -13,6 +13,7 @@
   if (!grid || !template) return;
 
   const SORT_KEY = "nieder.wishlist.sort";
+  const BOUGHT_OPEN_KEY = "nieder.wishlist.boughtOpen";
   const sortSelect = document.querySelector("[data-wishlist-sort]");
   let sortMode = "default";
   try {
@@ -22,6 +23,14 @@
     // Storage can be blocked; fall back to the default order.
   }
   if (sortSelect) sortSelect.value = sortMode;
+
+  // The "Already bought" section starts collapsed; each visitor's choice is remembered.
+  let boughtOpen = false;
+  try {
+    boughtOpen = window.localStorage.getItem(BOUGHT_OPEN_KEY) === "1";
+  } catch (error) {
+    // Storage can be blocked; stay collapsed.
+  }
 
   // "$1,299.99" -> 1299.99; a range like "$25–$1,000" sorts by its low end;
   // items without a price count as $0.
@@ -212,9 +221,31 @@
     if (bought.length) {
       const divider = document.createElement("li");
       divider.className = "wishlist-divider";
-      divider.textContent = `Already bought (${bought.length})`;
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "wishlist-divider-toggle";
+      toggle.setAttribute("aria-expanded", String(boughtOpen));
+      toggle.setAttribute("aria-controls", "wishlist-grid");
+      toggle.textContent = `Already bought (${bought.length})`;
+      toggle.addEventListener("click", () => {
+        boughtOpen = !boughtOpen;
+        try {
+          window.localStorage.setItem(BOUGHT_OPEN_KEY, boughtOpen ? "1" : "0");
+        } catch (error) {
+          // Not remembered; the toggle still works on this page.
+        }
+        toggle.setAttribute("aria-expanded", String(boughtOpen));
+        grid.querySelectorAll(".wishlist-item.is-bought").forEach((node) => {
+          node.hidden = !boughtOpen;
+        });
+      });
+      divider.appendChild(toggle);
       fragment.appendChild(divider);
-      bought.forEach((item) => fragment.appendChild(renderItem(item)));
+      bought.forEach((item) => {
+        const node = renderItem(item);
+        node.hidden = !boughtOpen;
+        fragment.appendChild(node);
+      });
     }
     grid.replaceChildren(fragment);
     if (!items.length) setStatus("Nothing on the list right now.");
