@@ -175,7 +175,8 @@ function wl_fetch_collection(int $collectionId): array
 {
     $items = [];
     for ($page = 0; $page < 10; $page++) {
-        $data = wl_raindrop('GET', '/raindrops/' . $collectionId . '?perpage=50&sort=-created&page=' . $page);
+        // "-sort" is Raindrop's manual (drag) order; the page keeps that order as "rank".
+        $data = wl_raindrop('GET', '/raindrops/' . $collectionId . '?perpage=50&sort=-sort&page=' . $page);
         $batch = isset($data['items']) && is_array($data['items']) ? $data['items'] : [];
         $items = array_merge($items, $batch);
         if (count($batch) < 50) {
@@ -309,17 +310,6 @@ function wl_note_text(string $note): string
     return wl_truncate(implode(' · ', $parts), 160);
 }
 
-/** Items tagged "featured" in Raindrop lead the Featured sort. */
-function wl_is_featured(array $raw): bool
-{
-    foreach ((array) ($raw['tags'] ?? []) as $tag) {
-        if (strtolower(trim((string) $tag)) === 'featured') {
-            return true;
-        }
-    }
-    return false;
-}
-
 function wl_public_item(array $raw, bool $bought): array
 {
     $link = (string) ($raw['link'] ?? '');
@@ -343,7 +333,8 @@ function wl_public_item(array $raw, bool $bought): array
         'price' => wl_note_price((string) ($raw['note'] ?? '')),
         'note' => wl_note_text((string) ($raw['note'] ?? '')),
         'created' => (string) ($raw['created'] ?? ''),
-        'featured' => wl_is_featured($raw),
+        // Hearted in Raindrop; these lead the Featured sort.
+        'favorite' => !empty($raw['important']),
     ];
 }
 
@@ -368,11 +359,11 @@ function wl_items(): array
     }
     $config = wl_config();
     $items = [];
-    foreach (wl_fetch_collection((int) $config['wishlist_collection']) as $raw) {
-        $items[] = wl_public_item($raw, false);
+    foreach (wl_fetch_collection((int) $config['wishlist_collection']) as $rank => $raw) {
+        $items[] = wl_public_item($raw, false) + ['rank' => $rank];
     }
-    foreach (wl_fetch_collection((int) $config['bought_collection']) as $raw) {
-        $items[] = wl_public_item($raw, true);
+    foreach (wl_fetch_collection((int) $config['bought_collection']) as $rank => $raw) {
+        $items[] = wl_public_item($raw, true) + ['rank' => $rank];
     }
     file_put_contents($cachePath, json_encode($items), LOCK_EX);
     return $items;

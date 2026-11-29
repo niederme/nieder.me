@@ -43,7 +43,13 @@
   const byOldest = (a, b) => byNewest(b, a);
   const sortItems = (list) => {
     if (sortMode === "featured") {
-      return list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || byNewest(a, b));
+      // Hearted items first, then the collection's drag order in Raindrop;
+      // items without a rank fall back to newest first.
+      const rank = (item) => (Number.isInteger(item.rank) ? item.rank : Infinity);
+      return list.sort(
+        (a, b) =>
+          Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)) || rank(a) - rank(b) || byNewest(a, b)
+      );
     }
     if (sortMode === "default") return list.sort(byNewest);
     if (sortMode === "oldest") return list.sort(byOldest);
