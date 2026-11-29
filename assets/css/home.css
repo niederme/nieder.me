@@ -229,8 +229,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-arrows button { display: grid; place-items: center; width: 44px; height: 44px; }
 .gallery-arrows button:disabled { opacity: .25; cursor: default; }
 .gallery-arrows img { width: 28px; filter: var(--nav-icon-filter); }
-.gallery-images { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; height: 100%; min-height: 0; container-type: size; }
-.gallery-images > img { grid-area: 1/1; max-width: 100%; max-height: 100%; max-width: 100cqw; max-height: 100cqh; border-radius: 10px; object-fit: contain; opacity: 0; transition: opacity .4s ease; }
+.gallery-images { display: grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items: center; position: relative; height: 100%; min-height: 0; }
+.gallery-images > img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; opacity: 0; transition: opacity .4s ease; }
 .gallery-images > img.current { opacity: 1; }
 .gallery-images > .project-icon { width: min(40%,160px); height: auto; aspect-ratio: 1; }
 .gallery-caption { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 20px; }
