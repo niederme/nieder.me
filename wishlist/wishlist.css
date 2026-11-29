@@ -447,15 +447,6 @@
   font-weight: 700;
 }
 
-.wishlist-how-body a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.wishlist-how-body a:hover {
-  color: var(--accent);
-}
 
 .wishlist-toast {
   position: fixed;
