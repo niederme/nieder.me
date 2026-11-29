@@ -428,31 +428,33 @@
   color: var(--fg);
 }
 
-.wishlist-how-list {
-  margin: 0;
-  padding: 0 0 0 1.1em;
+.wishlist-how-body {
   font-size: 17px;
   line-height: 1.45;
   font-weight: 300;
   color: var(--label-secondary);
 }
 
-.wishlist-how-list li + li {
-  margin-top: 10px;
+.wishlist-how-body p {
+  margin: 0;
 }
 
-.wishlist-how-list strong {
+.wishlist-how-body p + p {
+  margin-top: 14px;
+}
+
+.wishlist-how-body strong {
   font-weight: 700;
   color: var(--fg);
 }
 
-.wishlist-how-list a {
+.wishlist-how-body a {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
-.wishlist-how-list a:hover {
+.wishlist-how-body a:hover {
   color: var(--accent);
 }
 
