@@ -374,6 +374,40 @@
   list-style: none;
 }
 
+.wishlist-divider-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wishlist-divider-toggle::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+
+.wishlist-divider-toggle[aria-expanded="true"]::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.wishlist-divider-toggle:hover,
+.wishlist-divider-toggle:focus-visible {
+  color: var(--fg);
+}
+
 .wishlist-divider::after {
   content: "";
   flex: 1 1 auto;
@@ -469,12 +503,14 @@
 @media (prefers-reduced-motion: reduce) {
   .wishlist-item,
   .wishlist-button,
-  .wishlist-item-title {
+  .wishlist-item-title,
+  .wishlist-divider-toggle::after {
     transition: none;
   }
 }
 
 /* The hidden attribute must win over the display values above. */
+.wishlist-item[hidden],
 .wishlist-button[hidden],
 .wishlist-item-bought[hidden],
 .wishlist-item-price[hidden],
