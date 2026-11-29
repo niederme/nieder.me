@@ -276,8 +276,16 @@
                 </span>
               </span>
             </a>
-          </div>
-          <div class="project-list">
+            <a class="project" href="#gallery/wishlist" data-project="wishlist" aria-haspopup="dialog" aria-labelledby="wishlist-name">
+              <span class="project-details">
+                <span class="project-icon"><img src="assets/images/projects/wishlist/icon.svg" alt="" /></span>
+                <span class="project-copy">
+                  <strong id="wishlist-name">Wishlist</strong>
+                  <span>A gift list that friends and family can check off, powered by Raindrop.io bookmarks.</span>
+                  <span class="project-meta">Website</span>
+                </span>
+              </span>
+            </a>
             <a class="project" href="#gallery/daily-milly" data-project="daily-milly" aria-haspopup="dialog" aria-labelledby="daily-milly-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/daily-milly/icon-256.png" alt="" /></span>
@@ -585,6 +593,23 @@
           <img src="assets/images/projects/niederdaily/email.jpg" alt="The Morning Email" />
           <figcaption><strong>The Morning Email.</strong> The day in a paragraph, then weather and calendar.</figcaption>
         </figure>
+      </div>
+    </template>
+    <template id="gallery-wishlist">
+      <div class="gallery-info">
+        <p>When I spot something I like, I save it to a Raindrop.io collection. A small PHP script reads that collection through Raindrop&rsquo;s API and shows it as a gift list. Pressing &ldquo;I bought this&rdquo; moves the item to a second collection so nobody doubles up. No database, no sign-in. Built with Claude Code.</p>
+        <dl>
+          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Platform</dt><dd>Website</dd></div>
+        </dl>
+        <div class="gallery-links">
+          <a href="wishlist/">Visit site <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/niederme/raindrop-wishlist">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="gallery-slides">
+        <figure><figcaption><strong>Imagery to come.</strong> Screens of the wishlist are on the way.</figcaption></figure>
       </div>
     </template>
     <script src="assets/js/home-gallery.js" defer></script>

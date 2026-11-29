@@ -129,10 +129,27 @@ body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity:
   border-top: 1px solid var(--line);
   padding-top: calc(var(--divider-spacing) - 1px);
 }
-.project-list { grid-column: 1 / span 5; }
-.project-list + .project-list { grid-column: 7 / span 5; }
+/* One list that fills the left column first; with an odd count the left column runs
+   one row longer. The row count is ceil(items / 2), set by the :has() rules below.
+   Columns line up with grid columns 1-5 and 7-11. Each row has a top rule; the list is
+   pulled up and clipped so the rule above the first row is hidden. */
+.project-list {
+  --rows: 1;
+  grid-column: 1 / span 11;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), auto);
+  grid-auto-flow: column;
+  column-gap: calc((100% - 10 * var(--grid-gutter)) / 11 + 2 * var(--grid-gutter));
+  margin-top: -12px;
+  clip-path: inset(2px -24px -24px -24px);
+}
+.project-list:has(> :nth-child(3)) { --rows: 2; }
+.project-list:has(> :nth-child(5)) { --rows: 3; }
+.project-list:has(> :nth-child(7)) { --rows: 4; }
+.project-list:has(> :nth-child(9)) { --rows: 5; }
+.project-list:has(> :nth-child(11)) { --rows: 6; }
 .project-list .project { padding: 16px 0; border-top: 1px solid var(--line); }
-.project-list .project:first-child { border: 0; padding-top: 4px; }
 html:has(.project-gallery[open]) { overflow: hidden; }
 .project-gallery {
   --inset: clamp(16px, 2.5vw, 32px);
@@ -239,7 +256,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .home-intro > div, .featured-projects .project, .home-projects .project-list { grid-column: 1 / -1; }
   .featured-projects { row-gap: 72px; }
   .home-projects { --divider-spacing: 64px; }
-  .project-list + .project-list .project:first-child { padding-top: 16px; border-top: 1px solid var(--line); }
+  .project-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
   .project-gallery[open] { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; overflow-y: auto; }
   .project-gallery .gallery-close { position: sticky; top: 0; right: auto; order: -1; align-self: end; flex: none; margin-bottom: -60px; }
   .gallery-sidebar { display: contents; }
