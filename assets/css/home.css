@@ -212,6 +212,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 }
 .gallery-sidebar .project-icon { flex: none; width: 44px; height: 44px; }
 .gallery-info p, .gallery-caption p { color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 300; }
+.gallery-info p a { color: var(--fg); font-weight: 500; }
 .gallery-info dl { display: grid; gap: 8px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
 .gallery-info dl div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; }
 .gallery-info dt, .gallery-counter { color: var(--footer-meta); }
