@@ -387,20 +387,20 @@
   cursor: pointer;
 }
 
-.wishlist-divider-toggle::after {
+.wishlist-divider-toggle::before {
   content: "";
+  flex: 0 0 auto;
   width: 7px;
   height: 7px;
-  margin-top: -4px;
+  margin-right: 2px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
+  transform: rotate(-45deg);
   transition: transform 0.18s ease;
 }
 
-.wishlist-divider-toggle[aria-expanded="true"]::after {
-  margin-top: 4px;
-  transform: rotate(-135deg);
+.wishlist-divider-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg) translate(-2px, -2px);
 }
 
 .wishlist-divider-toggle:hover,
@@ -504,7 +504,7 @@
   .wishlist-item,
   .wishlist-button,
   .wishlist-item-title,
-  .wishlist-divider-toggle::after {
+  .wishlist-divider-toggle::before {
     transition: none;
   }
 }
