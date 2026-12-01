@@ -819,7 +819,7 @@ if (topLogoLinks.length > 0) {
 
 if (logoMarks.length > 0) {
   const baseRotationDeg = -72.79;
-  const rotationRate = 0.08;
+  const rotationRate = 0.1; // deg per px scrolled (was 0.08; 25% faster)
   let ticking = false;
   const logoHoverItems = logoMarks
     .map((mark) => {
