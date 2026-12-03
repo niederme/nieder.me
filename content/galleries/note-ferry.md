@@ -11,17 +11,21 @@ links:
 ## 01
 
 - Image: `assets/images/projects/note-ferry/summary.jpg`
-- Alt: Notes Worth Keeping
+- Alt: A meeting transcript in TextEdit, the Note Ferry window asking clarifying questions about it, and the finished summary in Apple Notes with key takeaways and action items
 
-**Notes Worth Keeping.** Note Ferry formats text for Apple Notes and copies it to the clipboard as rich text.
+**Was October 30 a deadline or a target?**
 
-Here, a meeting transcript becomes a summary with headings, takeaways, and action items.
+Before summarizing a meeting, Note Ferry can ask you to clear up details like this one. Each question quotes the transcript so you can see exactly what was said.
+
+In the summary you paste into Apple Notes, October 30 is the target for sending the proposal, pending a pricing review.
 
 ## 02
 
-- Image: `assets/images/projects/note-ferry/controls.jpg`
-- Alt: Format or Summarize
+- Image: `assets/images/projects/note-ferry/closing.jpg`
+- Alt: The Note Ferry paper boat icon on dark blue, above the line Turn your text into notes worth keeping
 
-**Format or Summarize.** Keep your wording and only fix the formatting, or pick a summarizer before processing.
+**Already have the words you want?**
 
-Summaries run through your own Codex account, and the formatting itself happens on your Mac.
+“Format only” keeps your wording and formats the text for Apple Notes right on your Mac. For a summary, choose Apple Intelligence, Codex, or Claude.
+
+[Download Note Ferry for Mac](https://github.com/niederme/note-ferry/releases/latest). It’s free and open source.
