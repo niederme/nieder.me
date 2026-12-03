@@ -312,7 +312,7 @@
         <footer class="home-footer" aria-label="Site footer">
           <div class="home-footer-info">
             <p>© 2026 John Niedermeyer</p>
-            <p class="site-footer-utility-links"><a href="accessibility/">Accessibility</a> <a href="privacy/">Privacy</a></p>
+            <p class="site-footer-utility-links"><a href="accessibility/"><span>Accessibility</span></a> <a href="privacy/"><span>Privacy</span></a></p>
           </div>
           <nav class="site-footer-connect" aria-label="Connect links">
             <ul class="site-footer-social">
@@ -354,16 +354,19 @@
     <dialog class="project-gallery" aria-labelledby="gallery-heading">
       <button class="gallery-close" type="button" aria-label="Close gallery" autofocus>×</button>
       <div class="gallery-sidebar">
-        <h2 id="gallery-heading"></h2>
-        <div class="gallery-description"></div>
-        <div class="gallery-thumbs" role="group" aria-label="Choose image"></div>
+        <div class="gallery-sidebar-copy" role="region" aria-labelledby="gallery-heading" tabindex="0">
+          <h2 id="gallery-heading"></h2>
+          <div class="gallery-caption" aria-live="polite" aria-atomic="true">
+            <span class="gallery-counter"></span>
+            <p></p>
+          </div>
+          <div class="gallery-description"></div>
+        </div>
       </div>
       <div class="gallery-stage">
         <div class="gallery-images"></div>
         <div class="gallery-footer">
-          <div class="gallery-caption" aria-live="polite" aria-atomic="true">
-            <span class="gallery-counter"></span><p></p>
-          </div>
+          <div class="gallery-thumbs" role="group" aria-label="Choose image"></div>
           <div class="gallery-arrows" role="group" aria-label="Slide navigation">
             <button type="button" class="gallery-prev" aria-label="Previous image"><img src="assets/icons/arrow-prev.svg" alt="" /></button>
             <button type="button" class="gallery-next" aria-label="Next image"><img src="assets/icons/arrow-next.svg" alt="" /></button>
@@ -374,16 +377,14 @@
 
     <template id="gallery-aiquota">
       <div class="gallery-info">
-        <p>Once AI-assisted coding became part of my daily practice, invisible limits and sudden warnings kept interrupting the flow. AIQuota is a menu bar utility that is legible at a glance and reveals more on click. Shipped and open source.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Year</dt><dd>2025–</dd></div>
           <div><dt>Platform</dt><dd>iOS, iPadOS, macOS</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="https://aiquota.app">Visit site <span aria-hidden="true">↗</span></a>
-          <a href="work/ai-quota/">Case study <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/niederme/ai-quota">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://aiquota.app"><span class="link-label">Visit site</span> <span class="link-domain">aiquota.app</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/ai-quota"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -411,7 +412,6 @@
     </template>
     <template id="gallery-girolle">
       <div class="gallery-info">
-        <p>Ben designed and built Girolle. I developed the brand identity and the design system he now uses in the product, from the folded-paper wordmark and mushroom to the palette, typography, and illustration.</p>
         <dl>
           <div><dt>Role</dt><dd>Brand identity &amp; design system</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
@@ -421,7 +421,7 @@
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/girolle/deck-01.jpg" alt="For the Work Behind Service" />
-          <figcaption><strong>For the Work Behind Service.</strong> The refined wordmark with the paper mushroom.</figcaption>
+          <figcaption><strong>For the Work Behind Service.</strong> Ben designed and built Girolle. I developed the brand identity and the design system he uses in the product, starting with the folded-paper wordmark and mushroom.</figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/girolle/deck-03.jpg" alt="The Lettering Folds, Too" />
@@ -439,11 +439,30 @@
           <img src="assets/images/projects/girolle/deck-17.jpg" alt="In Print" />
           <figcaption><strong>In Print.</strong> Oat plus one accent across menus, cards, and signage.</figcaption>
         </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/deck-18.jpg" alt="Print pieces pairing Oat with Forest, Straw, Sage, and Apricot" />
+          <figcaption><strong>Print Colourways.</strong> Oat ties the pieces together even as the accent colour changes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/deck-10.jpg" alt="The mushroom app icon on light and dark backgrounds at six sizes" />
+          <figcaption><strong>App Icon.</strong> The paper mushroom sits on Oat in light mode and Forest in dark mode. The smallest study is just 16 pixels wide.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/deck-13.jpg" alt="Desktop invoice review with a supplier invoice beside its extracted line items" />
+          <figcaption><strong>Invoice Review.</strong> The original invoice sits beside the line items so the reviewer can check a quantity before confirming the purchase.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/deck-14.jpg" alt="Three mobile concept screens showing today’s tasks, an invoice, and a delivery check" />
+          <figcaption><strong>On Shift.</strong> At phone width, the day’s work starts with what needs attention, from a hard-to-read invoice to a delivery that came up short.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/deck-15.jpg" alt="Girolle homepage design on desktop and mobile" />
+          <figcaption><strong>Girolle on the Web.</strong> The homepage study brings the paper illustrations, typography, and buttons together at desktop and phone sizes.</figcaption>
+        </figure>
       </div>
     </template>
     <template id="gallery-resy-discovery">
       <div class="gallery-info">
-        <p>Resy invested heavily in editorial, photography, and a distinctive brand voice, but diners still found inspiration in other apps before coming to book. This work moved discovery up the funnel and into the app.</p>
         <dl>
           <div><dt>Role</dt><dd>Product design</dd></div>
           <div><dt>Year</dt><dd>2024–2025</dd></div>
@@ -453,7 +472,7 @@
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/resy-discovery/hero.jpg" alt="Discovery, Up Front" />
-          <figcaption><strong>Discovery, Up Front.</strong> Guides and recommendations where diners start looking, not only where they book.</figcaption>
+          <figcaption><strong>Discovery, Up Front.</strong> Diners often found inspiration elsewhere before opening Resy to book. This discovery view brings Resy’s editorial guides and restaurant recommendations into the app.</figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/resy-discovery/final-app.jpg" alt="One Flow" />
@@ -475,22 +494,20 @@
     </template>
     <template id="gallery-sendmoi">
       <div class="gallery-info">
-        <p>A focused send-to-self app for Apple platforms, created as an experiment in using AI coding tools to turn a clear product concept into a tangible, polished app.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Year</dt><dd>2025–</dd></div>
           <div><dt>Platform</dt><dd>iOS, iPadOS, macOS</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="https://send.moi">Visit site <span aria-hidden="true">↗</span></a>
-          <a href="work/sendmoi/">Case study <span aria-hidden="true">↗</span></a>
-          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875">App Store <span aria-hidden="true">↗</span></a>
+          <a href="https://send.moi"><span class="link-label">Visit site</span> <span class="link-domain">send.moi</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875"><span class="link-label">App Store</span> <span class="link-domain">apps.apple.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/sendmoi/hero.jpg" alt="Send to Self" />
-          <figcaption><strong>Send to Self.</strong> Links become clean, readable email.</figcaption>
+          <figcaption><strong>Send to Self.</strong> SendMoi turns a link shared from an Apple device into a readable email. I built it as an experiment in using AI coding tools to take a product from concept to release.</figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/sendmoi/share-sheet.jpg" alt="From the Share Sheet" />
@@ -512,20 +529,19 @@
     </template>
     <template id="gallery-note-ferry">
       <div class="gallery-info">
-        <p>A small native Mac app that formats any text for Apple Notes and puts it on the clipboard as rich text. For long material like a meeting transcript, it can write a scannable summary first with Apple Intelligence, Codex, or Claude.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Platform</dt><dd>macOS</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/note-ferry">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/niederme/note-ferry"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/note-ferry/summary.jpg" alt="Notes Worth Keeping" />
-          <figcaption><strong>Notes Worth Keeping.</strong> A sample summary with headings, takeaways, and action items, ready to paste.</figcaption>
+          <figcaption><strong>Notes Worth Keeping.</strong> Note Ferry formats text for Apple Notes and copies it to the clipboard as rich text. Here, a meeting transcript becomes a summary with headings, takeaways, and action items.</figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/controls.jpg" alt="Format or Summarize" />
@@ -535,22 +551,20 @@
     </template>
     <template id="gallery-parcel-scanner">
       <div class="gallery-info">
-        <p>A small Swift helper that adds verified shipments from Gmail to Parcel, with careful guardrails around keys and personal data.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Platform</dt><dd>macOS, command line</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/parcel-gmail-scanner">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/niederme/parcel-gmail-scanner"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
-        <figure><figcaption><strong>Imagery to come.</strong> Screens and process for Parcel Scanner are on the way.</figcaption></figure>
+        <figure><figcaption><strong>Imagery to come.</strong> Parcel Scanner adds verified shipments from Gmail to Parcel. Screens and process are on the way.</figcaption></figure>
       </div>
     </template>
     <template id="gallery-daily-milly">
       <div class="gallery-info">
-        <p>School updates arrive from ParentSquare, Google Classroom, eSchoolData and a stack of emails, each with its own logic. The Daily Milly gathers them into one family view, a calendar for the next 30 days, a page per kid, and a 4 PM email. When something looks wrong, you flag it and Milly checks the sources and answers.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
@@ -560,7 +574,7 @@
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/daily-milly/family.jpg" alt="One Family View" />
-          <figcaption><strong>One Family View.</strong> A plain-language summary up top, then everything dated on a 30-day calendar.</figcaption>
+          <figcaption><strong>One Family View.</strong> Daily Milly gathers school updates from ParentSquare, Google Classroom, eSchoolData, and email into one family view, with a plain-language summary above a 30-day calendar.</figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/daily-milly/kid.jpg" alt="A Page per Kid" />
@@ -574,20 +588,19 @@
     </template>
     <template id="gallery-niederdaily">
       <div class="gallery-info">
-        <p>A personal morning briefing that lands in my inbox before 6 AM: a short read on the day, the weather, and the calendar.</p>
         <dl>
           <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Platform</dt><dd>Cloud, macOS</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/NiederDaily">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/niederme/NiederDaily"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/niederdaily/email.jpg" alt="The Morning Email" />
-          <figcaption><strong>The Morning Email.</strong> The day in a paragraph, then weather and calendar.</figcaption>
+          <figcaption><strong>The Morning Email.</strong> A personal briefing lands in my inbox before 6 AM with the day in a paragraph, followed by the weather and calendar.</figcaption>
         </figure>
       </div>
     </template>
@@ -602,8 +615,8 @@
           <div><dt>Platform</dt><dd>Website</dd></div>
         </dl>
         <div class="gallery-links">
-          <a href="wishlist/">Visit site <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/niederme/raindrop-wishlist">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="wishlist/"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/raindrop-wishlist"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">

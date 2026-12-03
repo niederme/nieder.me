@@ -3,9 +3,10 @@
   const heading = dialog.querySelector("h2");
   const description = dialog.querySelector(".gallery-description");
   const images = dialog.querySelector(".gallery-images");
+  const footer = dialog.querySelector(".gallery-footer");
   const thumbs = dialog.querySelector(".gallery-thumbs");
   const counter = dialog.querySelector(".gallery-counter");
-  const captions = dialog.querySelector(".gallery-caption p");
+  const slideText = dialog.querySelector(".gallery-caption p");
   const previous = dialog.querySelector(".gallery-prev");
   const next = dialog.querySelector(".gallery-next");
   const projectLinks = [...document.querySelectorAll("a[data-project]")];
@@ -23,21 +24,38 @@
     document.body.classList.remove("gallery-pointer-input");
   }, true);
 
+  function updateThumbEdges() {
+    thumbs.classList.toggle("has-previous", thumbs.scrollLeft > 1);
+    thumbs.classList.toggle("has-next", thumbs.scrollWidth - thumbs.clientWidth - thumbs.scrollLeft > 1);
+  }
+  thumbs.addEventListener("scroll", updateThumbEdges, { passive: true });
+  new ResizeObserver(updateThumbEdges).observe(thumbs);
+
   function selectSlide(position) {
     if (position < 0 || position >= slides.length) return;
     index = position;
-    slides.forEach(({ image, thumbnail, caption }, i) => {
+    slides.forEach(({ image, thumbnail }, i) => {
       const selected = i === index;
-      caption.classList.toggle("current", selected);
       if (image) {
         image.classList.toggle("current", selected);
         image.setAttribute("aria-hidden", String(!selected));
       }
       if (thumbnail) thumbnail.setAttribute("aria-current", String(selected));
     });
+    slideText.replaceChildren(...slides[index].caption.cloneNode(true).childNodes);
+    dialog.querySelector(".gallery-sidebar-copy").scrollTop = 0;
     counter.textContent = [index + 1, slides.length].map(n => String(n).padStart(2, "0")).join(" / ");
     previous.disabled = index === 0;
     next.disabled = index === slides.length - 1;
+    // Reveal the selection within the strip without moving the description or the page.
+    const selectedThumb = slides[index].thumbnail;
+    if (selectedThumb) {
+      const item = selectedThumb.getBoundingClientRect();
+      const strip = thumbs.getBoundingClientRect();
+      if (item.right > strip.right - 14) thumbs.scrollLeft += item.right - strip.right + 14;
+      else if (item.left < strip.left + 14) thumbs.scrollLeft += item.left - strip.left - 14;
+      updateThumbEdges();
+    }
     const hash = index === 0 ? opener.hash : opener.hash + "/" + (index + 1);
     if (location.hash !== hash) history.replaceState(history.state, "", hash);
   }
@@ -51,13 +69,10 @@
     description.replaceChildren(content.querySelector(".gallery-info"));
     images.replaceChildren();
     thumbs.replaceChildren();
-    captions.replaceChildren();
     const figures = [...content.querySelectorAll("figure")];
     slides = figures.map((figure, i) => {
       const image = figure.querySelector("img");
-      const caption = document.createElement("span");
-      caption.append(...figure.querySelector("figcaption").childNodes);
-      captions.append(caption);
+      const caption = figure.querySelector("figcaption");
       let thumbnail;
       if (image) {
         images.append(image);
@@ -76,10 +91,10 @@
       }
       return { image, caption, thumbnail };
     });
-    thumbs.hidden = slides.length === 1;
+    footer.hidden = slides.length === 1;
     if (!dialog.open) dialog.showModal();
+    thumbs.scrollLeft = 0;
     dialog.scrollTop = 0;
-    dialog.querySelector(".gallery-sidebar").scrollTop = 0;
   }
 
   function syncGallery() {
@@ -142,30 +157,43 @@
   });
 
   let swipeStart = null;
-  // Only claim downward drags on the image. Text and thumbnail panes scroll natively.
+  // Only the image stage handles swipes. Text and thumbnails scroll natively.
   dialog.addEventListener("touchstart", event => {
     swipeStart = null;
-    if (event.touches.length !== 1 || !images.contains(event.target) || dialog.scrollTop > 1) return;
+    if (event.touches.length !== 1 || !images.contains(event.target)) return;
     const touch = event.touches[0];
-    swipeStart = { x: touch.clientX, y: touch.clientY };
+    swipeStart = { x: touch.clientX, y: touch.clientY, atTop: dialog.scrollTop <= 1, axis: null };
   }, { passive: true });
   dialog.addEventListener("touchmove", event => {
     if (!swipeStart) return;
-    const touch = event.touches[0];
-    const dx = Math.abs(touch.clientX - swipeStart.x);
-    const dy = touch.clientY - swipeStart.y;
-    if (Math.max(dx, Math.abs(dy)) < 8) return;
-    if (dy < dx * 1.5 || !event.cancelable) {
+    if (event.touches.length !== 1 || !event.cancelable) {
       swipeStart = null;
       return;
+    }
+    if (!swipeStart.axis) {
+      const touch = event.touches[0];
+      const dx = Math.abs(touch.clientX - swipeStart.x);
+      const dy = touch.clientY - swipeStart.y;
+      if (Math.max(dx, Math.abs(dy)) < 8) return;
+      if (slides.length > 1 && dx > 1.5 * Math.abs(dy)) swipeStart.axis = "horizontal";
+      else if (swipeStart.atTop && dy > 1.5 * dx) swipeStart.axis = "down";
+      else {
+        swipeStart = null;
+        return;
+      }
     }
     event.preventDefault();
   }, { passive: false });
   dialog.addEventListener("touchend", event => {
     if (!swipeStart) return;
     const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStart.x;
     const dy = touch.clientY - swipeStart.y;
-    if (dy >= 72 && dy > 1.5 * Math.abs(touch.clientX - swipeStart.x)) closeGallery();
+    if (swipeStart.axis === "horizontal" && Math.abs(dx) >= 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      selectSlide(index + (dx < 0 ? 1 : -1));
+    } else if (swipeStart.axis === "down" && dy >= 72 && dy > 1.5 * Math.abs(dx)) {
+      closeGallery();
+    }
     swipeStart = null;
   }, { passive: true });
   dialog.addEventListener("touchcancel", () => { swipeStart = null; });
