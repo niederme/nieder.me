@@ -207,7 +207,7 @@
           <h2 id="selected-heading">Selected Work</h2>
           <div class="featured-projects">
             <a class="project" href="#gallery/aiquota" data-project="aiquota" aria-haspopup="dialog" aria-labelledby="aiquota-name">
-              <img class="project-cover" src="assets/images/projects/aiquota/aiquota-menu.jpg" alt="" />
+              <img class="project-cover" src="assets/images/projects/aiquota/aiquota-menu.jpg?v=4" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/aiquota/logo-aiquota.png" alt="" /></span>
                 <span class="project-copy">
@@ -217,12 +217,12 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="#gallery/girolle" data-project="girolle" data-gallery-title="Girolle Brand Identity and Design System" aria-haspopup="dialog" aria-labelledby="girolle-name">
-              <img class="project-cover" src="assets/images/projects/girolle/cover-43.jpg" alt="" />
+            <a class="project" href="#gallery/girolle" data-project="girolle" aria-haspopup="dialog" aria-labelledby="girolle-name">
+              <img class="project-cover" src="assets/images/projects/girolle/cover.jpg?v=2" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img class="theme-light" src="assets/images/projects/girolle/girolle-app-icon-oat-256.png" alt="" /><img class="theme-dark" src="assets/images/projects/girolle/girolle-app-icon-forest-256.png" alt="" /></span>
                 <span class="project-copy">
-                  <strong id="girolle-name">Girolle <span class="new-badge">New</span></strong>
+                  <strong id="girolle-name">Girolle</strong>
                   <span>A brand identity and design system for Girolle, a restaurant operating system built by chefs.</span>
                   <span class="project-meta">Brand identity &amp; design system · Brand, digital, print</span>
                 </span>
@@ -355,17 +355,20 @@
       <button class="gallery-close" type="button" aria-label="Close gallery" autofocus>×</button>
       <div class="gallery-sidebar">
         <div class="gallery-sidebar-head">
-          <h2 id="gallery-heading"></h2>
-          <p class="gallery-subhead"></p>
+          <span class="project-icon" aria-hidden="true"></span>
+          <div>
+            <h2 id="gallery-heading"></h2>
+            <p class="gallery-subhead"></p>
+          </div>
         </div>
+        <div class="gallery-links"></div>
         <div class="gallery-sidebar-copy" role="region" aria-labelledby="gallery-heading" tabindex="0">
           <div class="gallery-caption" aria-live="polite" aria-atomic="true">
             <span class="gallery-counter"></span>
-            <p></p>
+            <div class="gallery-caption-text"></div>
           </div>
           <div class="gallery-description"></div>
         </div>
-        <div class="gallery-links"></div>
       </div>
       <div class="gallery-stage">
         <div class="gallery-images"></div>
@@ -383,104 +386,149 @@
       <div class="gallery-info">
         <p class="gallery-subhead">Design and engineering, 2025</p>
         <div class="gallery-links">
-          <a href="https://aiquota.app"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://github.com/niederme/ai-quota"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://aiquota.app" target="_blank" rel="noopener noreferrer"><span class="link-label">aiquota.app</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/ai-quota" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
-          <img src="assets/images/projects/aiquota/overview.jpg" alt="AIQuota 2.0 page with Codex and Claude usage cards" />
-          <figcaption><strong>Know Your Limits.</strong> Codex and Claude usage, with reset times and alerts, on Mac, iPhone, and iPad.</figcaption>
+          <img src="assets/images/projects/aiquota/overview.jpg?v=5" alt="AIQuota 2.0 page with Codex and Claude usage cards" />
+          <figcaption>
+            <p><strong>Know Your Limits.</strong> AIQuota shows how much of your Codex and Claude allowance is left, with reset times and alerts, on Mac, iPhone, and iPad.</p>
+            <p>Each plan gets its own gauge, so you can tell at a glance whether there’s room for one more long session.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/aiquota/mac-menu-bar.jpg" alt="AIQuota menu bar panel on a Mac listing four accounts" />
-          <figcaption><strong>All in One Place.</strong> Personal and work plans side by side, one click from the menu bar.</figcaption>
+          <img src="assets/images/projects/aiquota/mac-menu-bar.jpg?v=5" alt="The AIQuota 2.0 website open in a Safari window on a Mac, with AIQuota’s dials in the menu bar" />
+          <figcaption>
+            <p><strong>All in One Place.</strong> Personal and work plans sit side by side in one menu bar panel, a click away.</p>
+            <p>Five-hour windows, weekly limits, and credit balances read the same way, whichever service they come from.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/aiquota/iphone.jpg" alt="Three iPhones showing AIQuota in dark mode, light mode, and as Home Screen widgets" />
-          <figcaption><strong>On iPhone.</strong> Dark and light, plus widgets on the Home Screen.</figcaption>
+          <img src="assets/images/projects/aiquota/iphone.jpg?v=2" alt="Three iPhones showing AIQuota in dark mode, light mode, and as Home Screen widgets" />
+          <figcaption><strong>On iPhone.</strong> The same cards in dark and light mode, plus Home Screen widgets that keep the numbers you check most in view without opening the app.</figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/aiquota/lock-screen.jpg" alt="iPad Lock Screen with AIQuota gauges for Codex Pro and Claude Max" />
-          <figcaption><strong>Lock Screen.</strong> Reset times at a glance, without unlocking.</figcaption>
+          <img src="assets/images/projects/aiquota/lock-screen.jpg?v=3" alt="iPhone Duo Lock Screen with AIQuota gauges and reset times for Codex Pro and Claude Max beside weather and the clock" />
+          <figcaption><strong>Lock Screen.</strong> On iPhone Duo, reset times sit beside the clock, so you know when a plan refills without unlocking.</figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/aiquota/notifications-ipad.jpg" alt="AIQuota notifications on a Lock Screen next to the iPad app" />
-          <figcaption><strong>A Heads-Up.</strong> Alerts before you hit the limit, and when you have room again.</figcaption>
+          <img src="assets/images/projects/aiquota/notifications-ipad.jpg?v=3" alt="AIQuota notifications on a folded iPhone Duo Lock Screen, next to the app on the unfolded iPhone Duo" />
+          <figcaption><strong>A Heads-Up.</strong> On iPhone Duo, alerts arrive as you near a threshold, like 85 percent of a five-hour window. Another tells you when the window resets and you’re back to full capacity.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/aiquota/closing.jpg" alt="The AIQuota gauge logo centred on purple, above the line Claude Code and Codex Usage Tracking" />
+          <figcaption><strong>AIQuota.</strong> Claude Code and Codex usage tracking for Mac, iPhone and iPad.</figcaption>
         </figure>
       </div>
     </template>
     <template id="gallery-girolle">
       <div class="gallery-info">
         <p class="gallery-subhead">Brand identity and design system, 2026</p>
+        <div class="gallery-links">
+          <a href="https://girolleapp.com/enter" target="_blank" rel="noopener noreferrer"><span class="link-label">girolleapp.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
       <div class="gallery-slides">
         <figure>
-          <img src="assets/images/projects/girolle/deck-01.jpg" alt="For the Work Behind Service" />
-          <figcaption><strong>For the Work Behind Service.</strong> Ben designed and built Girolle. I developed the brand identity and the design system he uses in the product, starting with the folded-paper wordmark and mushroom.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-01.jpg" alt="The Girolle wordmark and the line “For the work behind service.” in Forest on Oat, with the paper mushroom in the corner" />
+          <figcaption>
+            <p><strong>For the Work Behind Service.</strong> Ben designed and built Girolle.</p>
+            <p>I developed the brand identity and the design system he uses in the product, starting with the folded-paper wordmark and mushroom.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-03.jpg" alt="The Lettering Folds, Too" />
-          <figcaption><strong>The Lettering Folds, Too.</strong> The r slips behind the o, the same gesture as the paper mark.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-02.jpg" alt="The mushroom and wordmark in four colourways: Forest on Oat, Oat on Forest, Forest on Sage, and Forest on Straw" />
+          <figcaption>
+            <p><strong>Colourways.</strong> Forest on Oat for light, Oat on Forest for dark, with Sage and Straw in support.</p>
+            <p>The mushroom and wordmark lock up the same way on every ground.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-05.jpg" alt="Colourways" />
-          <figcaption><strong>Colourways.</strong> Forest on Oat for light, Oat on Forest for dark, with Sage and Straw in support.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-03.jpg" alt="Seven colour swatches with their print values, above primary, secondary, and tertiary button styles" />
+          <figcaption><strong>Colour in Use.</strong> Ivory and Oat are the grounds. Forest carries the lettering and every primary action, Moss handles secondary text, and Straw, Sage, and Apricot stay accents.</figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-09.jpg" alt="The Objects of the Job" />
-          <figcaption><strong>The Objects of the Job.</strong> One paper object per feature. Together they make the homepage hero.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-04.jpg" alt="Paper illustrations of an invoice, a delivery checklist, a weekly rota, and a hand truck, beside the composed homepage scene" />
+          <figcaption><strong>The Objects of the Job.</strong> One paper object per feature: an invoice for purchasing, a delivery checklist for daily operations, a weekly rota for the team, and a hand truck for deliveries. Together they make the homepage hero.</figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-17.jpg" alt="In Print" />
-          <figcaption><strong>In Print.</strong> Oat plus one accent across menus, cards, and signage.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-05.jpg" alt="Three panels comparing a product card, a marketing panel, and the shared wordmark, colour, and button shape" />
+          <figcaption>
+            <p><strong>Product and Marketing.</strong> In the app, the brand stays out of the way, with white and warm-grey surfaces, clear status colours, and tabular figures built to meet WCAG AA.</p>
+            <p>Marketing gets the colour and the paper illustrations.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-18.jpg" alt="Print pieces pairing Oat with Forest, Straw, Sage, and Apricot" />
-          <figcaption><strong>Print Colourways.</strong> Oat ties the pieces together even as the accent colour changes.</figcaption>
+          <img src="assets/images/projects/girolle/girolle-06.jpg" alt="Desktop invoice review with a supplier invoice beside its extracted line items and a flagged quantity" />
+          <figcaption>
+            <p><strong>Invoice Review.</strong> The original invoice sits beside the line items so the reviewer can check a quantity before confirming the purchase.</p>
+            <p>Neutral surfaces keep the paper art out of working screens.</p>
+          </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-10.jpg" alt="The mushroom app icon on light and dark backgrounds at six sizes" />
-          <figcaption><strong>App Icon.</strong> The paper mushroom sits on Oat in light mode and Forest in dark mode. The smallest study is just 16 pixels wide.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/images/projects/girolle/deck-13.jpg" alt="Desktop invoice review with a supplier invoice beside its extracted line items" />
-          <figcaption><strong>Invoice Review.</strong> The original invoice sits beside the line items so the reviewer can check a quantity before confirming the purchase.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/images/projects/girolle/deck-14.jpg" alt="Three mobile concept screens showing today’s tasks, an invoice, and a delivery check" />
+          <img src="assets/images/projects/girolle/girolle-07.jpg" alt="Three phone screens showing today’s tasks, an invoice under review, and a delivery check" />
           <figcaption><strong>On Shift.</strong> At phone width, the day’s work starts with what needs attention, from a hard-to-read invoice to a delivery that came up short.</figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/girolle/deck-15.jpg" alt="Girolle homepage design on desktop and mobile" />
+          <img src="assets/images/projects/girolle/girolle-08.jpg" alt="The Girolle homepage hero on desktop and phone, with the paper scene beside the headline" />
           <figcaption><strong>Girolle on the Web.</strong> The homepage study brings the paper illustrations, typography, and buttons together at desktop and phone sizes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/girolle-09.jpg" alt="Six banner ads at billboard and MPU sizes, each leading with an illustration, a product screen, or paper objects" />
+          <figcaption><strong>Banner Study.</strong> Three ways into the same line at billboard and MPU sizes: illustration first, product first, and objects first.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/girolle-10.jpg" alt="Launch invitations and business cards in Forest, Straw, Sage, and Apricot, each paired with Oat" />
+          <figcaption><strong>Print Colourways.</strong> Each piece pairs Oat with one accent, Forest, Straw, Sage, or Apricot, across invitations and business cards. Oat ties the set together even as the accent changes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/girolle/girolle-11.jpg" alt="The paper mushroom centred on Forest, with the wordmark in Oat at top left" />
+          <figcaption><strong>The Paper Mushroom.</strong> The closing slide sets the mushroom on Forest, the brand’s darkest ground.</figcaption>
         </figure>
       </div>
     </template>
     <template id="gallery-resy-discovery">
       <div class="gallery-info">
-        <p class="gallery-subhead">Product design, 2024 to 2025</p>
+        <p class="gallery-subhead">Product design, 2024–2025</p>
+        <div class="gallery-links">
+          <a href="https://blog.resy.com/newsroom/resy-launches-discover-tab/" target="_blank" rel="noopener noreferrer"><span class="link-label">blog.resy.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://www.foodandwine.com/resy-updates-app-with-restaurant-inspiration-stories-8663735" target="_blank" rel="noopener noreferrer"><span class="link-label">foodandwine.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/resy-discovery/hero.jpg" alt="Discovery, Up Front" />
-          <figcaption><strong>Discovery, Up Front.</strong> Diners often found inspiration elsewhere before opening Resy to book. This discovery view brings Resy’s editorial guides and restaurant recommendations into the app.</figcaption>
+          <figcaption>
+            <p><strong>Discovery, Up Front.</strong> Diners often found inspiration elsewhere before opening Resy to book.</p>
+            <p>This discovery view brings Resy’s editorial guides and restaurant recommendations into the app, so finding a restaurant and booking it happen in the same place.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/resy-discovery/final-app.jpg" alt="One Flow" />
-          <figcaption><strong>One Flow.</strong> Editorial discovery, venue details, and booking in a single flow.</figcaption>
+          <figcaption>
+            <p><strong>One Flow.</strong> Editorial discovery, venue details, and booking in a single flow.</p>
+            <p>A diner can go from a city guide to a restaurant to an open table without leaving the app or losing their place.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/resy-discovery/nav-sheets.jpg" alt="A New Navigation Model" />
-          <figcaption><strong>A New Navigation Model.</strong> A clearer tab-based hierarchy alongside a more gestural, sheet-based interaction model.</figcaption>
+          <figcaption>
+            <p><strong>A New Navigation Model.</strong> A clearer tab-based hierarchy, with Discover, Search, and Account, alongside a more gestural, sheet-based interaction model.</p>
+            <p>Venues open in sheets over the content, so the list you came from is always a swipe away.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/resy-discovery/editorial.jpg" alt="Editorial, Reframed" />
-          <figcaption><strong>Editorial, Reframed.</strong> Existing WordPress editorial adapted for the app, with web chrome removed and native venue sheets one tap away.</figcaption>
+          <figcaption>
+            <p><strong>Editorial, Reframed.</strong> Existing WordPress editorial adapted for the app, with web chrome removed and native venue sheets one tap away.</p>
+            <p>Restaurant names in a story link straight to the venue, and Book Now sits at the end of the article.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/resy-discovery/audit.jpg" alt="Cross-Functional Audit" />
-          <figcaption><strong>Cross-Functional Audit.</strong> Before design started, we mapped ideas and open questions as a post-it matrix with the broader team.</figcaption>
+          <figcaption><strong>Cross-Functional Audit.</strong> Before design started, we mapped ideas and open questions as a post-it matrix with the broader team: what we did well, what we could do better, and what competitors did that we should learn from.</figcaption>
         </figure>
       </div>
     </template>
@@ -488,30 +536,45 @@
       <div class="gallery-info">
         <p class="gallery-subhead">Design and engineering, 2025</p>
         <div class="gallery-links">
-          <a href="https://send.moi"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875"><span class="link-label">App Store</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://send.moi" target="_blank" rel="noopener noreferrer"><span class="link-label">send.moi</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875" target="_blank" rel="noopener noreferrer"><span class="link-label">App Store</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/sendmoi/hero.jpg" alt="Send to Self" />
-          <figcaption><strong>Send to Self.</strong> SendMoi turns a link shared from an Apple device into a readable email. I built it as an experiment in using AI coding tools to take a product from concept to release.</figcaption>
+          <figcaption>
+            <p><strong>Send to Self.</strong> SendMoi turns a link shared from an Apple device into a readable email. Each email arrives as a rich card, so it’s easy to find and act on later.</p>
+            <p>I built it as an experiment in using AI coding tools to take a product from concept to release.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/sendmoi/share-sheet.jpg" alt="From the Share Sheet" />
-          <figcaption><strong>From the Share Sheet.</strong> One tap from anywhere on iPhone, iPad, or Mac.</figcaption>
+          <figcaption>
+            <p><strong>From the Share Sheet.</strong> One tap from anywhere on iPhone, iPad, or Mac.</p>
+            <p>SendMoi sits in the system share sheet next to Reminders and News, so there’s no new habit to learn.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/sendmoi/ios-01.png" alt="Setup" />
-          <figcaption><strong>Setup.</strong> A short, focused first run.</figcaption>
+          <figcaption>
+            <p><strong>Setup.</strong> A short, focused first run.</p>
+            <p>A few screens explain the idea, sending anything to your Gmail inbox in two taps, then get out of the way.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/sendmoi/ios-03.png" alt="Sent" />
-          <figcaption><strong>Sent.</strong> Quiet confirmation, then out of the way.</figcaption>
+          <figcaption>
+            <p><strong>Sent.</strong> Quiet confirmation, then out of the way.</p>
+            <p>The email sends itself after a short pause, with an Edit button for the times you want to change the details first.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/sendmoi/gmail.jpg" alt="In Your Inbox" />
-          <figcaption><strong>In Your Inbox.</strong> The output, as it lands.</figcaption>
+          <figcaption>
+            <p><strong>In Your Inbox.</strong> The output, as it lands.</p>
+            <p>The headline and lead image come first, and “Sent via SendMoi” in the subject line means search can find it later.</p>
+          </figcaption>
         </figure>
       </div>
     </template>
@@ -519,17 +582,23 @@
       <div class="gallery-info">
         <p class="gallery-subhead">Design and engineering of a Mac app, 2026</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/note-ferry"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/note-ferry" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/note-ferry/summary.jpg" alt="Notes Worth Keeping" />
-          <figcaption><strong>Notes Worth Keeping.</strong> Note Ferry formats text for Apple Notes and copies it to the clipboard as rich text. Here, a meeting transcript becomes a summary with headings, takeaways, and action items.</figcaption>
+          <figcaption>
+            <p><strong>Notes Worth Keeping.</strong> Note Ferry formats text for Apple Notes and copies it to the clipboard as rich text.</p>
+            <p>Here, a meeting transcript becomes a summary with headings, takeaways, and action items.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/controls.jpg" alt="Format or Summarize" />
-          <figcaption><strong>Format or Summarize.</strong> Keep your wording, or pick a summarizer before processing.</figcaption>
+          <figcaption>
+            <p><strong>Format or Summarize.</strong> Keep your wording and only fix the formatting, or pick a summarizer before processing.</p>
+            <p>Summaries run through your own Codex account, and the formatting itself happens on your Mac.</p>
+          </figcaption>
         </figure>
       </div>
     </template>
@@ -537,7 +606,7 @@
       <div class="gallery-info">
         <p class="gallery-subhead">Design and engineering of a Mac command-line tool</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/parcel-gmail-scanner"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/parcel-gmail-scanner" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -555,11 +624,14 @@
         </figure>
         <figure>
           <img src="assets/images/projects/daily-milly/kid.jpg" alt="A Page per Kid" />
-          <figcaption><strong>A Page per Kid.</strong> Today, tonight and to do, each item linked back to its source.</figcaption>
+          <figcaption>
+            <p><strong>A Page per Kid.</strong> Each child gets a page with today, tonight, and to do.</p>
+            <p>Every item links back to the message or post it came from.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/daily-milly/flag.jpg" alt="Flags, Answered" />
-          <figcaption><strong>Flags, Answered.</strong> Question an item and Milly rechecks the sources, then says what it found.</figcaption>
+          <figcaption><strong>Flags, Answered.</strong> If something looks off, question it. Milly rechecks the original sources, then explains what it found.</figcaption>
         </figure>
       </div>
     </template>
@@ -567,13 +639,16 @@
       <div class="gallery-info">
         <p class="gallery-subhead">Design and engineering, 2026</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/NiederDaily"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/NiederDaily" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/niederdaily/email.jpg" alt="The Morning Email" />
-          <figcaption><strong>The Morning Email.</strong> A personal briefing lands in my inbox before 6 AM with the day in a paragraph, followed by the weather and calendar.</figcaption>
+          <figcaption>
+            <p><strong>The Morning Email.</strong> A personal briefing lands in my inbox before 6 AM with the day in a paragraph, followed by the weather and calendar.</p>
+            <p>It draws on Calendar, Reminders, Photos, and the forecast.</p>
+          </figcaption>
         </figure>
       </div>
     </template>
@@ -584,22 +659,31 @@
         <p>Pressing &ldquo;I bought this&rdquo; moves the item to a second collection so nobody doubles up. No database, no sign-in.</p>
         <p>Built with Claude Code.</p>
         <div class="gallery-links">
-          <a href="wishlist/"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://github.com/niederme/raindrop-wishlist"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="wishlist/"><span class="link-label">nieder.me/wishlist</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/raindrop-wishlist" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
         <figure>
           <img src="assets/images/projects/wishlist/list.jpg" alt="The Gift List" />
-          <figcaption><strong>The Gift List.</strong> Anything saved to the Raindrop collection shows up here, hearted items first. Sample items shown.</figcaption>
+          <figcaption>
+            <p><strong>The Gift List.</strong> Anything saved to the Raindrop collection shows up here, hearted items first.</p>
+            <p>Each card shows the store and price, and the list can be sorted. Sample items shown.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/wishlist/bought-form.jpg" alt="I Bought This" />
-          <figcaption><strong>I Bought This.</strong> Add a name if you like. The item moves to a second collection so nobody doubles up.</figcaption>
+          <figcaption>
+            <p><strong>I Bought This.</strong> Anyone can mark an item as bought, adding a name if they like.</p>
+            <p>The item moves to a second collection so nobody doubles up.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/wishlist/phone.jpg" alt="On a Phone" />
-          <figcaption><strong>On a Phone.</strong> Two across, in light or dark mode, for whoever's shopping on the go.</figcaption>
+          <figcaption>
+            <p><strong>On a Phone.</strong> Two across, in light or dark mode, for whoever’s shopping on the go.</p>
+            <p>The same list, sorting, and I bought this button, sized for a thumb.</p>
+          </figcaption>
         </figure>
       </div>
     </template>

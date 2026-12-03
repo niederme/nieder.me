@@ -1,5 +1,8 @@
 (() => {
+  // Let breakpoint changes ease (see "Responsive snaps" in home.css), but only after first paint.
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add("can-animate")));
   const dialog = document.querySelector(".project-gallery");
+  const headerIcon = dialog.querySelector(".gallery-sidebar-head .project-icon");
   const heading = dialog.querySelector("h2");
   const description = dialog.querySelector(".gallery-description");
   const subhead = dialog.querySelector(".gallery-subhead");
@@ -8,7 +11,7 @@
   const footer = dialog.querySelector(".gallery-footer");
   const thumbs = dialog.querySelector(".gallery-thumbs");
   const counter = dialog.querySelector(".gallery-counter");
-  const slideText = dialog.querySelector(".gallery-caption p");
+  const slideText = dialog.querySelector(".gallery-caption-text");
   const previous = dialog.querySelector(".gallery-prev");
   const next = dialog.querySelector(".gallery-next");
   const projectLinks = [...document.querySelectorAll("a[data-project]")];
@@ -33,6 +36,18 @@
   thumbs.addEventListener("scroll", updateThumbEdges, { passive: true });
   new ResizeObserver(updateThumbEdges).observe(thumbs);
 
+  // Fade the caption at whichever edge has more to scroll to (the same treatment as Shorterline's schedule).
+  const copy = dialog.querySelector(".gallery-sidebar-copy");
+  function updateCopyEdges() {
+    copy.classList.toggle("up", copy.scrollTop > 1);
+    copy.classList.toggle("down", copy.scrollTop + copy.clientHeight < copy.scrollHeight - 1);
+  }
+  copy.addEventListener("scroll", updateCopyEdges, { passive: true });
+  const copyObserver = new ResizeObserver(updateCopyEdges);
+  copyObserver.observe(copy);
+  copyObserver.observe(dialog.querySelector(".gallery-caption"));
+  copyObserver.observe(description);
+
   function selectSlide(position) {
     if (position < 0 || position >= slides.length) return;
     index = position;
@@ -44,8 +59,16 @@
       }
       if (thumbnail) thumbnail.setAttribute("aria-current", String(selected));
     });
-    slideText.replaceChildren(...slides[index].caption.cloneNode(true).childNodes);
-    dialog.querySelector(".gallery-sidebar-copy").scrollTop = 0;
+    // A caption may be one run of text or several <p> paragraphs; a plain run gets wrapped in a single paragraph.
+    const caption = slides[index].caption?.cloneNode(true);
+    if (caption && !caption.querySelector("p")) {
+      const paragraph = document.createElement("p");
+      paragraph.append(...caption.childNodes);
+      caption.append(paragraph);
+    }
+    slideText.replaceChildren(...(caption ? caption.children : []));
+    copy.scrollTop = 0;
+    updateCopyEdges();
     counter.textContent = [index + 1, slides.length].map(n => String(n).padStart(2, "0")).join(" / ");
     previous.disabled = index === 0;
     next.disabled = index === slides.length - 1;
@@ -67,8 +90,9 @@
     const icon = link.querySelector(".project-icon");
     const name = link.querySelector("strong").firstChild.textContent.trim();
     opener = link;
-    heading.replaceChildren(icon.cloneNode(true), link.dataset.galleryTitle || name);
-    // The subheading sits under the title and the links stay pinned below the scrolling caption.
+    headerIcon.replaceChildren(...icon.cloneNode(true).children);
+    heading.textContent = name;
+    // The subheading and links sit under the title, above the scrolling caption.
     const info = content.querySelector(".gallery-info");
     const infoSubhead = info.querySelector(".gallery-subhead");
     const infoLinks = info.querySelector(".gallery-links");

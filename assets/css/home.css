@@ -160,6 +160,11 @@ body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity:
 html:has(.project-gallery[open]) { overflow: hidden; }
 .project-gallery {
   --inset: clamp(16px, 2.5vw, 32px);
+  --sidebar-width: 340px;
+  --gallery-icon-size: 52px;
+  --gallery-title-size: var(--type-xl);
+  --gallery-subhead-size: var(--type-sm);
+  --gallery-caption-size: var(--type-md);
   position: fixed;
   inset: var(--inset);
   width: calc(100% - 2 * var(--inset));
@@ -179,7 +184,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .project-gallery::backdrop { background: rgb(0 0 0 / 55%); backdrop-filter: blur(6px); }
 .project-gallery[open] {
   display: grid;
-  grid-template-columns: minmax(220px, min(27%, 340px)) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, min(27%, var(--sidebar-width))) minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   gap: clamp(18px, 3vw, 48px);
   animation: gallery-in .28s ease-out;
@@ -211,7 +216,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   padding-inline-end: 12px;
 }
 .gallery-sidebar-copy {
-  flex: 1;
+    flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
   scrollbar-gutter: stable;
@@ -220,23 +225,76 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   display: flex;
   flex-direction: column;
 }
-/* Title and subheading stay at the top, links stay at the bottom; only the caption between them scrolls. */
-.gallery-sidebar-head { flex: none; padding: 3px 12px 0 3px; }
-.gallery-sidebar .gallery-subhead { margin-top: 12px; color: var(--muted); font-size: var(--type-md); line-height: 1.35; font-weight: 300; }
+/* Shorterline's scroll fade: the caption fades at whichever edge has more to scroll to, and not at all when it fits.
+   Registering the fade sizes as lengths lets them ease in and out instead of snapping. */
+@property --ft { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fb { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.gallery-sidebar-copy {
+  --ft: 0px;
+  --fb: 0px;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
+}
+.gallery-sidebar-copy.up { --ft: 44px; }
+/* The gap under the subheading sits outside the scroller, so scrolled text fades out below it. */
+.gallery-sidebar-copy { margin-top: 24px; }
+.gallery-sidebar-copy.down { --fb: 44px; }
+/* Title, subheading and links stay at the top; only the caption below them scrolls. */
+.gallery-sidebar-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 3px 12px 0 3px;
+}
+.gallery-sidebar-head .project-icon { flex: none; width: var(--gallery-icon-size); height: var(--gallery-icon-size); }
+.gallery-sidebar h2 {
+  margin: 0;
+  font-size: var(--gallery-title-size);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.gallery-sidebar .gallery-subhead {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--gallery-subhead-size);
+  line-height: 1.3;
+  font-weight: 300;
+  text-wrap: balance;
+}
 .gallery-subhead:empty { display: none; }
+@container gallery-sidebar (max-width: 275px) {
+  .gallery-sidebar-head { flex-direction: column; align-items: start; gap: 12px; }
+}
 .gallery-description { margin-top: 24px; }
 .gallery-description:empty { display: none; }
-/* Side by side, center the title on the icon: with this line-height the caps' midpoint lands on the icon's center. */
-.gallery-sidebar h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: var(--type-xl); line-height: 1.15; letter-spacing: -.015em; font-weight: 300; }
-@container gallery-sidebar (max-width: 265px) {
-  .gallery-sidebar h2 { flex-direction: column; align-items: start; gap: 10px; }
+.gallery-info p, .gallery-caption p { color: var(--muted); font-size: var(--gallery-caption-size); line-height: 1.4; font-weight: 300; }
+/* Give larger captions a longer line only when the window has room in both directions. */
+@media (min-width: 1600px) and (min-height: 960px) {
+  .project-gallery {
+    --sidebar-width: 400px;
+    --gallery-icon-size: 60px;
+    --gallery-title-size: var(--type-2xl);
+    --gallery-subhead-size: var(--type-md);
+    --gallery-caption-size: var(--type-lg);
+  }
+  .gallery-sidebar-copy { margin-top: 32px; }
 }
-.gallery-sidebar .project-icon { flex: none; width: 44px; height: 44px; }
-.gallery-info p, .gallery-caption p { color: var(--muted); font-size: var(--type-md); line-height: 1.35; font-weight: 300; }
+@media (min-width: 2240px) and (min-height: 1250px) {
+  .project-gallery {
+    --sidebar-width: 504px;
+    --gallery-icon-size: 64px;
+    --gallery-subhead-size: var(--type-lg);
+    --gallery-caption-size: var(--type-xl);
+  }
+  .gallery-caption .gallery-counter { font-size: var(--type-md); }
+}
 .gallery-info p + p { margin-top: 12px; }
 .gallery-counter { color: var(--footer-meta); }
-/* Project links: one plain row pinned to the bottom of the sidebar, outside the scrolling caption. */
-.gallery-sidebar > .gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px 12px 4px 3px; }
+/* Project links: one plain row under the subheading, set off by a hairline rule, outside the scrolling caption. */
+.gallery-sidebar > .gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 12px 0 3px; padding-top: 14px; border-top: 1px solid var(--line); }
 .gallery-sidebar > .gallery-links:empty { display: none; }
 .gallery-links a {
   display: inline-flex;
@@ -246,7 +304,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   position: relative;
   isolation: isolate;
   color: var(--accent);
-  font-size: var(--type-sm);
+  font-size: var(--gallery-subhead-size);
   line-height: 1.4;
   font-weight: 500;
   text-decoration: none;
@@ -265,9 +323,9 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-links a:is(:hover, :focus-visible)::before { opacity: 1; }
 .gallery-links .link-arrow {
   flex: none;
-  width: 14px;
-  height: 14px;
-  margin-inline-start: calc(-14px * 5 / 26);
+  width: 1em;
+  height: 1em;
+  margin-inline-start: calc(-1em * 5 / 26);
   background: currentColor;
   -webkit-mask: url("../icons/arrow-next.svg") center / contain no-repeat;
   mask: url("../icons/arrow-next.svg") center / contain no-repeat;
@@ -304,9 +362,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-images > img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; opacity: 0; transition: opacity .4s ease; }
 .gallery-images > img.current { opacity: 1; }
 .gallery-images > .project-icon { width: min(40%,160px); height: auto; aspect-ratio: 1; }
-.gallery-caption { display: grid; gap: 6px; margin-top: 24px; }
+.gallery-caption { display: grid; gap: 6px; }
 .gallery-counter { white-space: nowrap; font-size: var(--type-sm); font-variant-numeric: tabular-nums; }
-.gallery-caption strong { color: var(--fg); }
+.gallery-caption strong { color: var(--fg); font-weight: 700; }
+/* Captions can run to more than one paragraph, spaced by about a line. */
+.gallery-caption-text p + p { margin-top: .8em; }
 @media (max-width: 1280px) {
   .featured-projects .project { grid-column: span 6; }
 }
@@ -328,18 +388,17 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .project-gallery[open] { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; overflow-y: auto; }
   .project-gallery .gallery-close { position: sticky; top: 0; right: auto; order: -1; align-self: end; flex: none; margin-bottom: -60px; }
   .gallery-sidebar, .gallery-sidebar-copy { display: contents; }
-  .gallery-sidebar-head { order: 0; padding: 0 42px 0 0; }
+  .gallery-sidebar-head { --gallery-icon-size: 44px; order: 0; gap: 12px; padding: 0 52px 0 0; }
   .gallery-sidebar h2 { font-size: var(--type-lg); }
   .gallery-stage { order: 1; padding: 0; flex: none; }
   .gallery-caption { order: 2; margin: 0; }
   .gallery-description { order: 3; margin-top: 0; }
-  .gallery-sidebar > .gallery-links { order: 4; padding: 0; }
+  .gallery-sidebar > .gallery-links { order: 0; margin: 0; padding-top: 14px; }
   .gallery-images { height: clamp(145px, 32dvh, 340px); }
   .gallery-footer { gap: 8px; padding-top: 8px; }
 }
-@media (max-width: 420px) {
-  .gallery-sidebar-head { padding-right: 0; }
-  .gallery-sidebar h2 { flex-direction: column; align-items: start; gap: 10px; }
+@media (max-width: 360px) {
+  .gallery-sidebar-head { flex-direction: column; align-items: start; gap: 10px; padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-gallery[open] { animation: none; }
@@ -366,4 +425,18 @@ html:has(.project-gallery[open]) { overflow: hidden; }
    start: bold caps flush with a 1px rule read as taller than it. */
 @media (min-width: 951px) and (max-height: 960px) {
   .home .content { padding-top: calc(116px + var(--safe-top) - .12 * var(--page-heading-size)); }
+}
+
+/* Responsive snaps: when a breakpoint swaps a type step or spacing (folding a phone, resizing a window), ease to the
+   new value instead of jumping. Layout changes such as column counts still switch at once. .can-animate is added a
+   frame after load, so nothing animates on first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .can-animate :is(.home-intro p, .home-name h1, .home-name p, .home-selected h2, .project-copy, .project-copy strong,
+    .gallery-sidebar h2, .gallery-sidebar .gallery-subhead, .gallery-caption p, .gallery-sidebar-head) {
+    transition-property: font-size, line-height, letter-spacing, padding, margin, gap;
+    transition-duration: .22s;
+    transition-timing-function: ease-out;
+  }
+  .can-animate .home .content, .can-animate.home .content { transition: padding-top .22s ease-out; }
+  .can-animate .gallery-sidebar-copy { transition: --ft .22s ease-out, --fb .22s ease-out; }
 }
