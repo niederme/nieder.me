@@ -13,44 +13,17 @@ links:
 ## 01
 
 - Image: `assets/images/projects/sendmoi/hero.jpg`
-- Alt: Four iPhone screens: an article in Safari, the share sheet with SendMoi selected, the SendMoi send screen, and the auto-sending confirmation
+- Alt: An article on iPhone with the share sheet open and SendMoi selected, the SendMoi auto-sending screen, and the resulting email in Gmail on iPad
 
-**Send to Self.** SendMoi turns a link shared from an Apple device into a readable email. Each email arrives as a rich card, so it’s easy to find and act on later.
+**Emailing yourself a link should take one tap.**
 
-I built it as an experiment in using AI coding tools to take a product from concept to release.
+SendMoi remembers your address and sends the link straight from the share sheet. Share a story from The Cut on your iPhone and it’s waiting in Gmail on your iPad, with the headline, photo, and a short summary.
+
+SendMoi began as an experiment in using Codex and Claude Code to recreate a shortcut that disappeared when Mailo shut down.
 
 ## 02
-
-- Image: `assets/images/projects/sendmoi/share-sheet.jpg`
-- Alt: An article in Safari on iPad with the share sheet open and SendMoi selected next to News and Reminders
-
-**From the Share Sheet.** One tap from anywhere on iPhone, iPad, or Mac.
-
-SendMoi sits in the system share sheet next to Reminders and News, so there’s no new habit to learn.
-
-## 03
-
-- Image: `assets/images/projects/sendmoi/ipad-inbox.jpg`
-- Alt: Gmail on iPad showing a SendMoi email with the article’s headline, lead photo, and summary
-
-**Setup.** A short, focused first run.
-
-A few screens explain the idea, sending anything to your Gmail inbox in two taps, then get out of the way.
-
-## 04
 
 - Image: `assets/images/projects/sendmoi/closing.jpg`
 - Alt: The SendMoi sunglasses icon on dark blue, above the line SendMoi sends links to Gmail as rich email cards, so they’re easy to find and act on later
 
-**Sent.** Quiet confirmation, then out of the way.
-
-The email sends itself after a short pause, with an Edit button for the times you want to change the details first.
-
-## 05
-
-- Image: `assets/images/projects/sendmoi/gmail.jpg`
-- Alt: In Your Inbox
-
-**In Your Inbox.** The output, as it lands.
-
-The headline and lead image come first, and “Sent via SendMoi” in the subject line means search can find it later.
+Get SendMoi for iPhone, iPad, and Mac on the [App Store](https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875) or learn more at [send.moi](https://send.moi).
