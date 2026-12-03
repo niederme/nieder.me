@@ -61,7 +61,18 @@
 .portfolio-page {
   --rail-width: 44px;
   --portfolio-footer-height: 57px;
-  --page-heading-size: clamp(1.625rem, 3vw, 2rem);
+  /* Type scale for the homepage and galleries: use only these steps. */
+  --type-2xl: 32px;
+  --type-xl: 24px;
+  --type-lg: 18px;
+  --type-md: 16px;
+  --type-sm: 14px;
+  --type-xs: 12px;
+  /* Page headings (homepage name, Work header) step down the scale on phones; no in-between sizes. */
+  --page-heading-size: var(--type-2xl);
+}
+@media (max-width: 700px) {
+  .portfolio-page { --page-heading-size: var(--type-xl); }
 }
 .home-footer p { margin: 0; }
 .home-footer {
@@ -74,7 +85,7 @@
   gap: 8px 20px;
   padding: 6px 0;
   color: var(--footer-meta);
-  font-size: 12px;
+  font-size: var(--type-xs);
 }
 .home-footer-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
 .home-footer .site-footer-connect { margin: 0; }
@@ -173,7 +184,7 @@
     border-radius: 999px;
     color: var(--nav-popover-fg);
     background: var(--nav-popover-bg);
-    font-size: 12px;
+    font-size: var(--type-xs);
     white-space: nowrap;
   }
 }
