@@ -31,6 +31,19 @@
   text-decoration: none;
 }
 .home-intro a:hover, .gallery-info p a:hover { text-decoration: underline; }
+/* Caption links use the site's prose link style (work and about pages):
+   accent text, with a thin underline that fades in on hover or focus. */
+.gallery-caption a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: transparent;
+  transition: color .18s ease, text-decoration-color .18s ease;
+}
+.gallery-caption a:hover,
+.gallery-caption a:focus-visible { text-decoration-color: rgba(255, 69, 58, .58); }
 .home-name h1, .home-name p {
   font-size: var(--page-heading-size);
   font-weight: 700;
