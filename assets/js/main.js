@@ -820,6 +820,7 @@ if (topLogoLinks.length > 0) {
 if (logoMarks.length > 0) {
   const baseRotationDeg = -72.79;
   const rotationRate = 0.1; // deg per px scrolled (was 0.08; 25% faster)
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let ticking = false;
   const logoHoverItems = logoMarks
     .map((mark) => {
@@ -842,13 +843,15 @@ if (logoMarks.length > 0) {
   };
 
   const updateLogoRotation = () => {
-    const rotation = baseRotationDeg + window.scrollY * rotationRate;
+    const rotation = baseRotationDeg + (motionPreference.matches ? 0 : window.scrollY * rotationRate);
     logoMarks.forEach((mark) => {
       mark.style.transform = `rotate(${rotation}deg)`;
     });
     ticking = false;
   };
 
+  motionPreference.addEventListener("change", updateLogoRotation);
+  updateLogoRotation();
   window.addEventListener(
     "scroll",
     () => {

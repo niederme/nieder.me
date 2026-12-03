@@ -29,7 +29,7 @@
 .rail-cols-icon {
   background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 6px);
 }
-.is-on .rail-cols-icon { color: var(--accent); }
+.is-on .rail-cols-icon { color: var(--fg); }
 
 @media (max-width: 950px) {
   .mobile-nav, .is-subpage .mobile-nav {
@@ -74,13 +74,13 @@
   gap: 8px 20px;
   padding: 6px 0;
   color: var(--footer-meta);
-  font-size: 13px;
+  font-size: 12px;
 }
 .home-footer-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
 .home-footer .site-footer-connect { margin: 0; }
 .home-footer .site-footer-social { justify-content: flex-end; gap: 4px; }
 .home-footer .site-footer-social a { display: flex; width: 44px; height: 44px; }
-.home-footer .site-footer-utility-links { font-size: 12px; }
+.home-footer .site-footer-utility-links { font-size: inherit; }
 .home-footer .site-footer-utility-links a {
   display: inline-flex;
   align-items: center;
@@ -88,15 +88,27 @@
   min-width: 44px;
   min-height: 44px;
   border: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
+}
+.home-footer .site-footer-utility-links a > span {
+  line-height: 1;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.home-footer .site-footer-utility-links a:is(:hover, :focus-visible) > span {
+  border-color: currentColor;
+}
+.home-footer .site-footer-utility-links a:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 .home-footer .social-icon { background-color: var(--toggle-label); }
 .home-footer a:is(:hover, :focus-visible) .social-icon { opacity: 1; background-color: var(--fg); }
 
 @media (min-width: 951px) {
   .portfolio-page {
-    --portfolio-footer-height: calc(57px + var(--safe-bottom, 0px));
+    /* Reserve the bottom inset once instead of resizing with the browser toolbar. */
+    --footer-bottom-inset: env(safe-area-max-inset-bottom, var(--footer-inset-fallback, 0px));
+    --portfolio-footer-height: calc(57px + var(--footer-bottom-inset));
     --portfolio-gutter: max(clamp(24px, 5vw, 72px), calc((100vw - var(--rail-width) - 1268px) / 2));
   }
   .portfolio-page .home-footer {
@@ -105,7 +117,7 @@
     z-index: 30;
     margin: 0;
     padding-inline: calc(var(--rail-width) + var(--portfolio-gutter)) var(--portfolio-gutter);
-    padding-bottom: calc(6px + var(--safe-bottom, 0px));
+    padding-bottom: calc(6px + var(--footer-bottom-inset));
     background: var(--bg);
   }
   .portfolio-page > :is(.page, .work-page)::before {
@@ -114,15 +126,18 @@
     bottom: var(--portfolio-footer-height);
   }
   .portfolio-page .rail {
+    --rail-row-height: clamp(44px, calc((100svh - var(--portfolio-footer-height) - 96px) / 4), 48px);
     width: var(--rail-width);
+    top: auto;
     bottom: var(--portfolio-footer-height);
+    /* Anchor the icons above the footer while the browser toolbar retracts. */
+    height: calc(100svh - var(--portfolio-footer-height));
     align-items: stretch;
-    /* Reserve four 56px rows for the navigation and display controls. */
-    padding-top: clamp(104px, min(30vh, calc(100dvh - var(--portfolio-footer-height) - 225px)), 300px);
+    padding-top: clamp(96px, min(30svh, calc(100svh - var(--portfolio-footer-height) - 4 * var(--rail-row-height))), 300px);
   }
   .portfolio-page .rail::after { content: none; }
   .portfolio-page .logo-link {
-    position: absolute;
+    position: fixed;
     top: calc(32px + var(--safe-top));
     left: 16px;
     width: 56px;
@@ -133,7 +148,7 @@
   .portfolio-page .rail-controls-panel button {
     position: relative;
     width: 100%;
-    height: 56px;
+    height: var(--rail-row-height);
     min-height: 0;
     padding: 0;
     border: 0;
@@ -162,12 +177,12 @@
     white-space: nowrap;
   }
 }
-@media (min-width: 951px) and (max-height: 540px) {
-  .portfolio-page .rail { padding-top: 96px; }
-  .portfolio-page .global-nav-anchor, .portfolio-page .rail-controls-panel button { height: clamp(44px, calc((100dvh - var(--portfolio-footer-height) - 97px) / 4), 56px); }
+@media (min-width: 951px) and (pointer: coarse) {
+  .portfolio-page { --footer-inset-fallback: 34px; }
 }
 @media (min-width: 951px) and (max-height: 330px) {
   .portfolio-page .rail { overflow-y: auto; scrollbar-width: none; }
+  .portfolio-page .logo-link { position: absolute; }
 }
 
 @media (min-width: 951px) {
@@ -246,6 +261,16 @@
     pointer-events: none;
   }
   .work-index-page .home-footer { margin-inline: 0; padding-inline: 16px; }
+}
+
+@media (max-width: 700px) {
+  .home-footer {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .home-footer-info { align-items: center; column-gap: 12px; }
+  .home-footer-info,
+  .home-footer .site-footer-social { justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
