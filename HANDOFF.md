@@ -1,5 +1,16 @@
 # Handoff
 
+## 2026-12-03 | Resy gallery copy
+
+Read this first for the homepage caption work. John is directing edits one slide at a time. Wait for his next direction.
+
+- Use `/Users/niederme/Repos/nieder.me/.worktrees/galleries-preview` on `codex/homepage-galleries`. [Slide 01](http://niederstudio.local:8001/#gallery/resy-discovery) and [slide 02](http://niederstudio.local:8001/#gallery/resy-discovery/2) both showed the new headlines on port 8001. The gallery build check passed.
+- Edit only `content/galleries/resy-discovery.md` for this gallery. Read the current file first, as John edits it too. The watcher generates the templates in `index.html`. Never edit those by hand. If updates stall, run `node scripts/build-galleries.mjs --watch`. Leave changes uncommitted. No push or merge without John’s go-ahead.
+- Slide 01 is the setup. John approved “Expanding Resy beyond the reservation.” Keep the existing body about growth since 2014, editorial investment, and the biggest app update since launch.
+- Slide 02 is a draft awaiting John’s review. He proposed “we asked ourselves” and three questions about becoming diners’ first stop, helping them choose, and giving them a reason to return. The current draft connects that hypothesis to booking Baroo from the Los Angeles Hit List. Keep the hypothesis distinct from measured outcomes.
+- Slides 03–05 cover navigation, the monthly column, and a direct link to Resy. Leave them until John asks. [Full case study](https://nieder.me/work/resy-discovery/) for context.
+- Use a short bold headline, blank lines between paragraphs, curly quotes and apostrophes, no mid-dots or em dashes. Ground each caption in the image. Keep closing links unbolded. AIQuota and Girolle are already edited.
+
 ## 2026B redesign
 
 **2026** is the current live site. **2026B** is the redesign in local preview on `codex/homepage-galleries`. Use **2026B** when referring to its future design system.
