@@ -13,7 +13,7 @@ links:
 ## 01
 
 - Image: `assets/images/projects/sendmoi/hero.jpg`
-- Alt: Send to Self
+- Alt: Four iPhone screens: an article in Safari, the share sheet with SendMoi selected, the SendMoi send screen, and the auto-sending confirmation
 
 **Send to Self.** SendMoi turns a link shared from an Apple device into a readable email. Each email arrives as a rich card, so it’s easy to find and act on later.
 
@@ -22,7 +22,7 @@ I built it as an experiment in using AI coding tools to take a product from conc
 ## 02
 
 - Image: `assets/images/projects/sendmoi/share-sheet.jpg`
-- Alt: From the Share Sheet
+- Alt: An article in Safari on iPad with the share sheet open and SendMoi selected next to News and Reminders
 
 **From the Share Sheet.** One tap from anywhere on iPhone, iPad, or Mac.
 
@@ -30,8 +30,8 @@ SendMoi sits in the system share sheet next to Reminders and News, so there’s 
 
 ## 03
 
-- Image: `assets/images/projects/sendmoi/ios-01.png`
-- Alt: Setup
+- Image: `assets/images/projects/sendmoi/ipad-inbox.jpg`
+- Alt: Gmail on iPad showing a SendMoi email with the article’s headline, lead photo, and summary
 
 **Setup.** A short, focused first run.
 
@@ -39,8 +39,8 @@ A few screens explain the idea, sending anything to your Gmail inbox in two taps
 
 ## 04
 
-- Image: `assets/images/projects/sendmoi/ios-03.png`
-- Alt: Sent
+- Image: `assets/images/projects/sendmoi/closing.jpg`
+- Alt: The SendMoi sunglasses icon on dark blue, above the line SendMoi sends links to Gmail as rich email cards, so they’re easy to find and act on later
 
 **Sent.** Quiet confirmation, then out of the way.
 
