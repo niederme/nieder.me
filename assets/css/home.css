@@ -15,11 +15,15 @@
 .home-intro p, .home-intro h1, .project-gallery p { margin: 0; }
 .home-intro p {
   color: var(--muted);
-  font-size: 18px;
+  font-size: var(--type-lg);
   line-height: 1.35;
   font-weight: 300;
 }
 .home-intro p + p { margin-top: 12px; }
+/* The bio steps down a size at 1280px wide and below. */
+@media (max-width: 1280px) {
+  .home-intro > div:not(.home-name) p { font-size: var(--type-md); }
+}
 .home-intro strong { font-weight: 700; }
 .home-intro a, .gallery-info p a {
   color: var(--accent);
@@ -34,13 +38,16 @@
   letter-spacing: -.02em;
 }
 .home-name p { color: var(--accent); }
+/* Keep the name on one line; at the narrowest desktop width it borrows a few px of the gutter. */
+.home-name h1 { white-space: nowrap; }
 .home-selected { margin-top: clamp(56px, 9vh, 88px); }
+/* The section heading hangs off its rule, like the hero off the rail and the gallery meta off theirs. */
 .home-selected h2 {
   margin: 0 0 24px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  padding-top: 24px; /* same as the heading-to-cards gap below */
+  border-top: 1px solid var(--line);
   color: var(--fg);
-  font-size: 15px;
+  font-size: var(--type-md);
   line-height: 1.3;
   font-weight: 700;
 }
@@ -86,10 +93,10 @@
 }
 .project-icon .theme-light, [data-theme="light"] .project-icon .theme-dark { display: none; }
 [data-theme="light"] .project-icon .theme-light { display: block; }
-.project-copy { display: grid; gap: 4px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.project-copy { display: grid; gap: 4px; font-size: var(--type-sm); line-height: 1.4; color: var(--muted); }
 .featured-projects .project-copy { gap: 6px; }
 .project-meta { color: var(--footer-meta); }
-.project-copy strong { font-size: 15px; line-height: 1.3; color: var(--fg); }
+.project-copy strong { font-size: var(--type-md); line-height: 1.3; color: var(--fg); }
 .project-copy strong::after {
   content: "";
   display: inline-block;
@@ -118,8 +125,8 @@ body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity:
   vertical-align: middle;
   margin-left: 4px;
   border-radius: 999px;
-  padding: 2px 6px;
-  font-size: 10px;
+  padding: 1px 6px;
+  font-size: var(--type-xs);
   color: white;
   background: var(--accent);
 }
@@ -209,59 +216,46 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   overflow: auto;
   scrollbar-gutter: stable;
   margin-inline-end: -12px;
-  /* 4px bottom matches the thumbnail strip's padding, so the last link row ends level with the thumbnails. */
-  padding: 3px 24px 4px 3px;
+  padding: 0 24px 4px 3px;
   display: flex;
   flex-direction: column;
 }
-/* The metadata block (Role/Year/Platform + links) sits at the bottom of the column and stays put while
-   captions of different lengths rotate. When there isn't room, auto margin collapses and the column scrolls. */
-.gallery-description { margin-top: auto; }
+/* Title and subheading stay at the top, links stay at the bottom; only the caption between them scrolls. */
+.gallery-sidebar-head { flex: none; padding: 3px 12px 0 3px; }
+.gallery-sidebar .gallery-subhead { margin-top: 12px; color: var(--muted); font-size: var(--type-md); line-height: 1.35; font-weight: 300; }
+.gallery-subhead:empty { display: none; }
+.gallery-description { margin-top: 24px; }
+.gallery-description:empty { display: none; }
 /* Side by side, center the title on the icon: with this line-height the caps' midpoint lands on the icon's center. */
-.gallery-sidebar h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.015em; font-weight: 300; }
+.gallery-sidebar h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: var(--type-xl); line-height: 1.15; letter-spacing: -.015em; font-weight: 300; }
 @container gallery-sidebar (max-width: 265px) {
   .gallery-sidebar h2 { flex-direction: column; align-items: start; gap: 10px; }
 }
 .gallery-sidebar .project-icon { flex: none; width: 44px; height: 44px; }
-.gallery-info p, .gallery-caption p { color: var(--muted); font-size: 16px; line-height: 1.35; font-weight: 300; }
+.gallery-info p, .gallery-caption p { color: var(--muted); font-size: var(--type-md); line-height: 1.35; font-weight: 300; }
 .gallery-info p + p { margin-top: 12px; }
-.gallery-info dl { display: grid; gap: 8px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
-.gallery-info dl div { display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
-.gallery-info dt, .gallery-counter { color: var(--footer-meta); }
-.gallery-info dd { margin: 0; }
-/* Project links: full-width rows under the meta table, label left, straight arrow right. */
-.gallery-links { display: grid; margin-top: 18px; border-top: 1px solid var(--line); }
+.gallery-counter { color: var(--footer-meta); }
+/* Project links: one plain row pinned to the bottom of the sidebar, outside the scrolling caption. */
+.gallery-sidebar > .gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 24px 12px 4px 3px; }
+.gallery-sidebar > .gallery-links:empty { display: none; }
 .gallery-links a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  /* A thin space between label and arrow; the arrow's negative margin cancels the blank 5/26 on the left of its viewBox. */
+  gap: .2em;
   position: relative;
   isolation: isolate;
-  padding: 11px 0;
-  border-bottom: 1px solid var(--line);
   color: var(--accent);
-  font-size: 13px;
+  font-size: var(--type-sm);
+  line-height: 1.4;
   font-weight: 500;
   text-decoration: none;
-  transition: background-color .18s ease, border-color .18s ease;
 }
-.gallery-links .link-label { flex: 1; min-width: 0; }
-.gallery-links a:last-child { border-bottom: 0; }
-.gallery-links .link-domain {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--footer-meta);
-  font-weight: 400;
-  transition: color .18s ease;
-}
-/* The whole row answers hover and focus: a faint wash and a brighter rule. */
+/* A faint wash on hover and focus. */
 .gallery-links a::before {
   content: "";
   position: absolute;
-  inset: 0 -8px;
+  inset: -4px -6px;
   z-index: -1;
   border-radius: 4px;
   background: color-mix(in srgb, var(--accent) 7%, transparent);
@@ -269,12 +263,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   transition: opacity .18s ease;
 }
 .gallery-links a:is(:hover, :focus-visible)::before { opacity: 1; }
-.gallery-links a:not(:last-child):is(:hover, :focus-visible) { border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.gallery-links a:is(:hover, :focus-visible) .link-domain { color: var(--muted); }
 .gallery-links .link-arrow {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
+  margin-inline-start: calc(-14px * 5 / 26);
   background: currentColor;
   -webkit-mask: url("../icons/arrow-next.svg") center / contain no-repeat;
   mask: url("../icons/arrow-next.svg") center / contain no-repeat;
@@ -282,7 +275,9 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 }
 .gallery-links a:is(:hover, :focus-visible) .link-arrow { transform: translateX(3px); }
 .gallery-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .gallery-links :is(a, a::before, .link-arrow, .link-domain) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-links :is(a::before, .link-arrow) { transition: none; } }
+/* Narrow sidebars (about 700-1000px windows): the two-column table and link rows cramp and wrap,
+   so collapse them into plain meta lines and one row of inline links. Labels stay for screen readers. */
 .gallery-thumbs {
   display: flex;
   gap: 8px;
@@ -309,8 +304,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-images > img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: 10px; object-fit: contain; opacity: 0; transition: opacity .4s ease; }
 .gallery-images > img.current { opacity: 1; }
 .gallery-images > .project-icon { width: min(40%,160px); height: auto; aspect-ratio: 1; }
-.gallery-caption { display: grid; gap: 6px; margin-top: 18px; }
-.gallery-counter { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+.gallery-caption { display: grid; gap: 6px; margin-top: 24px; }
+.gallery-counter { white-space: nowrap; font-size: var(--type-sm); font-variant-numeric: tabular-nums; }
 .gallery-caption strong { color: var(--fg); }
 @media (max-width: 1280px) {
   .featured-projects .project { grid-column: span 6; }
@@ -333,16 +328,18 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .project-gallery[open] { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; overflow-y: auto; }
   .project-gallery .gallery-close { position: sticky; top: 0; right: auto; order: -1; align-self: end; flex: none; margin-bottom: -60px; }
   .gallery-sidebar, .gallery-sidebar-copy { display: contents; }
-  .gallery-sidebar h2 { order: 0; padding-right: 42px; }
+  .gallery-sidebar-head { order: 0; padding: 0 42px 0 0; }
+  .gallery-sidebar h2 { font-size: var(--type-lg); }
   .gallery-stage { order: 1; padding: 0; flex: none; }
   .gallery-caption { order: 2; margin: 0; }
   .gallery-description { order: 3; margin-top: 0; }
-  .gallery-info dl { margin-top: 0; }
+  .gallery-sidebar > .gallery-links { order: 4; padding: 0; }
   .gallery-images { height: clamp(145px, 32dvh, 340px); }
   .gallery-footer { gap: 8px; padding-top: 8px; }
 }
 @media (max-width: 420px) {
-  .gallery-sidebar h2 { flex-direction: column; align-items: start; gap: 10px; padding-right: 0; }
+  .gallery-sidebar-head { padding-right: 0; }
+  .gallery-sidebar h2 { flex-direction: column; align-items: start; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-gallery[open] { animation: none; }

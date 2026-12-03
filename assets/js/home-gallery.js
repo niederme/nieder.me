@@ -2,6 +2,8 @@
   const dialog = document.querySelector(".project-gallery");
   const heading = dialog.querySelector("h2");
   const description = dialog.querySelector(".gallery-description");
+  const subhead = dialog.querySelector(".gallery-subhead");
+  const links = dialog.querySelector(".gallery-sidebar > .gallery-links");
   const images = dialog.querySelector(".gallery-images");
   const footer = dialog.querySelector(".gallery-footer");
   const thumbs = dialog.querySelector(".gallery-thumbs");
@@ -66,7 +68,15 @@
     const name = link.querySelector("strong").firstChild.textContent.trim();
     opener = link;
     heading.replaceChildren(icon.cloneNode(true), link.dataset.galleryTitle || name);
-    description.replaceChildren(content.querySelector(".gallery-info"));
+    // The subheading sits under the title and the links stay pinned below the scrolling caption.
+    const info = content.querySelector(".gallery-info");
+    const infoSubhead = info.querySelector(".gallery-subhead");
+    const infoLinks = info.querySelector(".gallery-links");
+    subhead.textContent = infoSubhead ? infoSubhead.textContent : "";
+    links.replaceChildren(...(infoLinks ? infoLinks.children : []));
+    infoSubhead?.remove();
+    infoLinks?.remove();
+    description.replaceChildren(...(info.textContent.trim() ? [info] : []));
     images.replaceChildren();
     thumbs.replaceChildren();
     const figures = [...content.querySelectorAll("figure")];

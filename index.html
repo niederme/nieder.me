@@ -354,14 +354,18 @@
     <dialog class="project-gallery" aria-labelledby="gallery-heading">
       <button class="gallery-close" type="button" aria-label="Close gallery" autofocus>×</button>
       <div class="gallery-sidebar">
-        <div class="gallery-sidebar-copy" role="region" aria-labelledby="gallery-heading" tabindex="0">
+        <div class="gallery-sidebar-head">
           <h2 id="gallery-heading"></h2>
+          <p class="gallery-subhead"></p>
+        </div>
+        <div class="gallery-sidebar-copy" role="region" aria-labelledby="gallery-heading" tabindex="0">
           <div class="gallery-caption" aria-live="polite" aria-atomic="true">
             <span class="gallery-counter"></span>
             <p></p>
           </div>
           <div class="gallery-description"></div>
         </div>
+        <div class="gallery-links"></div>
       </div>
       <div class="gallery-stage">
         <div class="gallery-images"></div>
@@ -377,14 +381,10 @@
 
     <template id="gallery-aiquota">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2025–</dd></div>
-          <div><dt>Platform</dt><dd>iOS, iPadOS, macOS</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering, 2025</p>
         <div class="gallery-links">
-          <a href="https://aiquota.app"><span class="link-label">Visit site</span> <span class="link-domain">aiquota.app</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://github.com/niederme/ai-quota"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://aiquota.app"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/ai-quota"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -412,11 +412,7 @@
     </template>
     <template id="gallery-girolle">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Brand identity &amp; design system</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Platform</dt><dd>Brand, digital, print</dd></div>
-        </dl>
+        <p class="gallery-subhead">Brand identity and design system, 2026</p>
       </div>
       <div class="gallery-slides">
         <figure>
@@ -463,11 +459,7 @@
     </template>
     <template id="gallery-resy-discovery">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Product design</dd></div>
-          <div><dt>Year</dt><dd>2024–2025</dd></div>
-          <div><dt>Platform</dt><dd>iOS, Android, Web</dd></div>
-        </dl>
+        <p class="gallery-subhead">Product design, 2024 to 2025</p>
       </div>
       <div class="gallery-slides">
         <figure>
@@ -494,14 +486,10 @@
     </template>
     <template id="gallery-sendmoi">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2025–</dd></div>
-          <div><dt>Platform</dt><dd>iOS, iPadOS, macOS</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering, 2025</p>
         <div class="gallery-links">
-          <a href="https://send.moi"><span class="link-label">Visit site</span> <span class="link-domain">send.moi</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875"><span class="link-label">App Store</span> <span class="link-domain">apps.apple.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://send.moi"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://apps.apple.com/us/app/sendmoi-share-links-to-self/id6760132875"><span class="link-label">App Store</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -529,13 +517,9 @@
     </template>
     <template id="gallery-note-ferry">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Platform</dt><dd>macOS</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering of a Mac app, 2026</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/note-ferry"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/note-ferry"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -551,12 +535,9 @@
     </template>
     <template id="gallery-parcel-scanner">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Platform</dt><dd>macOS, command line</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering of a Mac command-line tool</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/parcel-gmail-scanner"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/parcel-gmail-scanner"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -565,11 +546,7 @@
     </template>
     <template id="gallery-daily-milly">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Platform</dt><dd>Website, daily email</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering of a website and daily email, 2026</p>
       </div>
       <div class="gallery-slides">
         <figure>
@@ -588,13 +565,9 @@
     </template>
     <template id="gallery-niederdaily">
       <div class="gallery-info">
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Platform</dt><dd>Cloud, macOS</dd></div>
-        </dl>
+        <p class="gallery-subhead">Design and engineering, 2026</p>
         <div class="gallery-links">
-          <a href="https://github.com/niederme/NiederDaily"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/NiederDaily"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
@@ -606,17 +579,13 @@
     </template>
     <template id="gallery-wishlist">
       <div class="gallery-info">
+        <p class="gallery-subhead">Design and engineering, 2026</p>
         <p>When I spot something I like, I save it to a <a href="https://raindrop.io" target="_blank" rel="noopener noreferrer">Raindrop.io</a> collection. A small PHP script reads that collection through Raindrop&rsquo;s API and shows it as a gift list.</p>
         <p>Pressing &ldquo;I bought this&rdquo; moves the item to a second collection so nobody doubles up. No database, no sign-in.</p>
         <p>Built with Claude Code.</p>
-        <dl>
-          <div><dt>Role</dt><dd>Design &amp; engineering</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Platform</dt><dd>Website</dd></div>
-        </dl>
         <div class="gallery-links">
           <a href="wishlist/"><span class="link-label">Visit site</span><span class="link-arrow" aria-hidden="true"></span></a>
-          <a href="https://github.com/niederme/raindrop-wishlist"><span class="link-label">GitHub</span> <span class="link-domain">github.com</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/raindrop-wishlist"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
         </div>
       </div>
       <div class="gallery-slides">
