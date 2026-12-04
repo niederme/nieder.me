@@ -484,7 +484,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 
 @media (min-width: 951px) {
   .home .content {
-    padding-bottom: calc(var(--portfolio-footer-height) + 120px);
+    padding-bottom: calc(var(--portfolio-footer-height) + 240px);
     display: grid;
     width: auto;
     margin: 0 0 0 var(--rail-width);

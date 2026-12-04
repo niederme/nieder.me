@@ -201,7 +201,7 @@
     width: auto;
     margin-inline: calc(var(--rail-width) + var(--portfolio-gutter)) var(--portfolio-gutter);
     padding-top: max(150px, 18vh);
-    padding-bottom: calc(var(--portfolio-footer-height) + 120px);
+    padding-bottom: calc(var(--portfolio-footer-height) + 240px);
   }
   .work-index-page .mobile-logo-link { display: none; }
 }
