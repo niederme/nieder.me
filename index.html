@@ -218,7 +218,7 @@
               </span>
             </a>
             <a class="project" href="#gallery/girolle" data-project="girolle" aria-haspopup="dialog" aria-labelledby="girolle-name">
-              <img class="project-cover" src="assets/images/projects/girolle/cover.jpg?v=3" alt="" />
+              <img class="project-cover" src="assets/images/projects/girolle/cover.jpg?v=4" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img class="theme-light" src="assets/images/projects/girolle/girolle-app-icon-oat-256.png" alt="" /><img class="theme-dark" src="assets/images/projects/girolle/girolle-app-icon-forest-256.png" alt="" /></span>
                 <span class="project-copy">
@@ -268,7 +268,7 @@
             </a>
             <a class="project" href="#gallery/parcel-scanner" data-project="parcel-scanner" aria-haspopup="dialog" aria-labelledby="parcel-scanner-name">
               <span class="project-details">
-                <span class="project-icon"><img src="assets/images/projects/parcel-scanner/icon.svg" alt="" /></span>
+                <span class="project-icon"><img src="assets/images/projects/parcel-scanner/icon-256.png?v=1" alt="" /></span>
                 <span class="project-copy">
                   <strong id="parcel-scanner-name">Parcel Scanner</strong>
                   <span>Finds shipping notices in Gmail and adds new deliveries to Parcel, even when the tracking number is behind a button.</span>
@@ -644,24 +644,30 @@
     <template id="gallery-parcel-scanner">
       <div class="gallery-info">
         <p class="gallery-subhead">Design &amp; engineering of a Claude routine, 2026</p>
+        <div class="gallery-links">
+          <a href="https://parcelapp.net/" target="_blank" rel="noopener noreferrer"><span class="link-label">Parcel</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://parcelapp.net/help/api-add-delivery.html" target="_blank" rel="noopener noreferrer"><span class="link-label">API docs</span><span class="link-arrow" aria-hidden="true"></span></a>
+          <a href="https://github.com/niederme/parcel-gmail-scanner" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub (private)</span><span class="link-arrow" aria-hidden="true"></span></a>
+        </div>
       </div>
       <div class="gallery-slides">
         <figure>
-          <img src="assets/images/projects/parcel-scanner/hero.jpg?v=8791dbb3" alt="A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background." />
+          <img src="assets/images/projects/parcel-scanner/hero.jpg?v=16406bed" alt="A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background." />
           <figcaption>
-            <p><strong>By the time I open Parcel, my packages are already there.</strong></p>
-            <p>I used to search Gmail for shipping emails, copy each tracking number, and add it to Parcel by hand. Now Parcel Scanner checks my inbox every hour and automatically adds new shipments, even when my Mac is asleep.</p>
+            <p><strong>New shipments show up in Parcel automatically.</strong></p>
+            <p>Every hour, Parcel Scanner checks Gmail for shipping notices and adds new deliveries to <a href="https://parcelapp.net/" target="_blank" rel="noopener noreferrer">Parcel</a>. There’s no need to copy a tracking number or even open the email.</p>
+            <p>The routine runs in the cloud, so it keeps working while the Mac is asleep.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/parcel-scanner/parcel-mac.jpg?v=5f6cd57b" alt="Parcel for Mac showing a sample Fieldwork Supply delivery, its FedEx tracking history, and a map of the route." />
+          <img src="assets/images/projects/parcel-scanner/parcel-mac.jpg?v=11914a67" alt="Parcel for Mac showing a sample Fieldwork Supply delivery, its FedEx tracking history, and a map of the route." />
           <figcaption>
             <p><strong>When will it get here?</strong></p>
-            <p>I can open Parcel and see that my Fieldwork Supply order just left Edison, New Jersey. It’s due tomorrow morning between 7:30 and 11:30. I still haven’t opened the shipping email.</p>
+            <p>Parcel shows that the Fieldwork Supply order left Edison, New Jersey, at 9:45 a.m. FedEx expects to deliver it tomorrow between 7:30 and 11:30 a.m.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/parcel-scanner/closing.jpg?v=5557d7bc" alt="The Parcel Scanner app icon, a parcel with a red mail envelope, above the name and the line &quot;From Gmail to Parcel, automatically.&quot;" />
+          <img src="assets/images/projects/parcel-scanner/closing.jpg?v=f4b5bf32" alt="The Parcel Scanner app icon, a kraft parcel tied with red string around a sealed envelope, above the name and the line &quot;From Gmail to Parcel, automatically.&quot;" />
           <figcaption>
             <p><strong>Every store writes its shipping emails differently.</strong></p>
             <p>Some stores put the tracking number in the email. Others tuck it behind a “Track package” button. Claude reads the message, follows the link when needed, and figures out which carrier has the package.</p>
