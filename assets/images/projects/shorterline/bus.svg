@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="206 170 612 700">
+  <title>Shorterline coach with wiper eyebrows and Midtown reflected in its windscreen</title>
+  <defs>
+    <linearGradient id="tile" x2="0" y2="1">
+      <stop stop-color="#29292c"/><stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="paint" x2="0.16" y2="1">
+      <stop stop-color="#fff"/><stop offset=".76" stop-color="#fafafa"/><stop offset="1" stop-color="#d8d9dc"/>
+    </linearGradient>
+    <linearGradient id="windshield" x2=".28" y2="1">
+      <stop stop-color="#171e25"/><stop offset="1" stop-color="#54606a"/>
+    </linearGradient>
+    <clipPath id="inside-glass"><use href="#glass-outline"/></clipPath>
+    <path id="shell" d="M281 745 Q276 540 286 321 C290 218 306 189 375 181 Q512 164 649 181 C718 189 734 218 738 321 Q748 540 743 745 Q743 796 710 808 Q673 822 512 824 Q351 822 314 808 Q281 796 281 745Z"/>
+    <clipPath id="shell-clip"><use href="#shell"/></clipPath>
+  </defs>
+    <g fill="#101113">
+    <rect x="312" y="769" width="72" height="84" rx="19"/>
+    <rect x="640" y="769" width="72" height="84" rx="19"/>
+  </g>
+  <!-- Swept mirror arms and compact mirror housings -->
+  <g fill="none" stroke="#cfd0d2" stroke-width="15" stroke-linecap="round">
+    <path d="M300 288 Q244 287 243 335 L241 373"/>
+    <path d="M724 288 Q780 287 781 335 L783 373"/>
+  </g>
+  <g fill="#f0f0f1">
+    <rect x="226" y="347" width="31" height="79" rx="14"/>
+    <rect x="767" y="347" width="31" height="79" rx="14"/>
+  </g>
+  <use href="#shell" fill="url(#paint)"/>
+  <!-- The lower edge of the panoramic glass follows the curve of the nose. -->
+  <path id="glass-outline" fill="url(#windshield)" d="M301 320 Q305 253 350 243 Q419 228 512 228 Q605 228 674 243 Q719 253 723 320 L729 536 Q729 572 702 580 Q632 599 512 601 Q392 599 322 580 Q295 572 295 536Z"/>
+  <path fill="#fff" opacity=".065" d="M312 325 Q314 267 353 259 Q417 246 487 244 Q404 255 366 270 Q332 283 312 325Z"/>
+  <!-- Clearances across the curved roof cap. -->
+  <g id="clearances" fill="#ac7544" stroke="#e6d1ac" stroke-width="2">
+    <rect x="456" y="198" width="23" height="8" rx="4"/>
+    <rect x="500" y="197" width="24" height="8" rx="4"/>
+    <rect x="545" y="198" width="23" height="8" rx="4"/>
+  </g>
+  <!-- A glimpse of reflected sky follows the left A-pillar. -->
+  <path d="M309 452 L315 324 Q319 275 345 267 L358 263 Q334 299 328 365 L318 479 Q314 510 307 525Z" fill="#fff" opacity=".045"/>
+  <!-- Midtown seen across the Hudson, softened by the tinted glass. -->
+  <g clip-path="url(#inside-glass)">
+    <path fill="#39454f" d="M287 449 H306 V420 H325 V430 H339 V397 H355 V405 H371 V418 H386 V389 H405 V400 H424 V377 H436 V384 H447 V409 H462 V418 H479 V380 H500 V399 H521 V385 H540 V367 H551 V382 H563 V418 H580 V395 H591 V372 H599 V354 H604 V343 H607 V353 H612 V371 H621 V389 H637 V380 H653 V402 H672 V394 H690 V360 H708 V376 H720 V359 H739 V581 H287Z"/>
+    <!-- The Empire State spire anchors the middle-distance silhouette. -->
+    <path fill="#273139" d="M287 468 H311 V436 H331 V447 H348 V415 H373 V404 H389 V429 H412 V447 H429 V415 H438 V394 H445 V367 H450 V344 H455 V333 H460 V317 H462 V301 H465 V317 H467 V333 H472 V345 H477 V367 H483 V394 H489 V416 H507 V432 H527 V413 H543 V427 H559 V395 H576 V408 H588 V419 H606 V428 H624 V404 H640 V389 H655 V413 H674 V433 H695 V410 H721 V396 H739 V610 H287Z"/>
+    <path d="M287 536 Q512 573 738 525 V610 H287Z" fill="#222b31"/>
+    <path d="M350 221 L428 221 L318 572 L283 568Z" fill="#fff" opacity=".026"/>
+  </g>
+  <g clip-path="url(#inside-glass)" role="img" aria-label="Destination display: SHORTERLINE">
+    <path d="M286 217H739V303Q512 299 286 305Z" fill="#191b1d"/>
+    <path d="M300 305Q512 300 724 304" fill="none" stroke="#0d1115" stroke-width="5"/>
+    <path transform="translate(345.6 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M20.8 0.0h.15 M0.0 5.5h.15 M0.0 11.0h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M20.8 22.0h.15 M20.8 27.5h.15 M0.0 33.0h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15"/>
+    <path transform="translate(376.8 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M20.8 0.0h.15 M0.0 5.5h.15 M20.8 5.5h.15 M0.0 11.0h.15 M20.8 11.0h.15 M0.0 16.5h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M20.8 16.5h.15 M0.0 22.0h.15 M20.8 22.0h.15 M0.0 27.5h.15 M20.8 27.5h.15 M0.0 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(408.0 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M0.0 5.5h.15 M20.8 5.5h.15 M0.0 11.0h.15 M20.8 11.0h.15 M0.0 16.5h.15 M20.8 16.5h.15 M0.0 22.0h.15 M20.8 22.0h.15 M0.0 27.5h.15 M20.8 27.5h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15"/>
+    <path transform="translate(439.2 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M0.0 5.5h.15 M20.8 5.5h.15 M0.0 11.0h.15 M20.8 11.0h.15 M0.0 16.5h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M0.0 22.0h.15 M10.4 22.0h.15 M0.0 27.5h.15 M15.6 27.5h.15 M0.0 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(470.4 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M20.8 0.0h.15 M10.4 5.5h.15 M10.4 11.0h.15 M10.4 16.5h.15 M10.4 22.0h.15 M10.4 27.5h.15 M10.4 33.0h.15"/>
+    <path transform="translate(501.6 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M20.8 0.0h.15 M0.0 5.5h.15 M0.0 11.0h.15 M0.0 16.5h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M0.0 22.0h.15 M0.0 27.5h.15 M0.0 33.0h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(532.8 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M0.0 5.5h.15 M20.8 5.5h.15 M0.0 11.0h.15 M20.8 11.0h.15 M0.0 16.5h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M0.0 22.0h.15 M10.4 22.0h.15 M0.0 27.5h.15 M15.6 27.5h.15 M0.0 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(564.0 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M0.0 5.5h.15 M0.0 11.0h.15 M0.0 16.5h.15 M0.0 22.0h.15 M0.0 27.5h.15 M0.0 33.0h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(595.2 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M10.4 5.5h.15 M10.4 11.0h.15 M10.4 16.5h.15 M10.4 22.0h.15 M10.4 27.5h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15"/>
+    <path transform="translate(626.4 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M20.8 0.0h.15 M0.0 5.5h.15 M5.2 5.5h.15 M20.8 5.5h.15 M0.0 11.0h.15 M5.2 11.0h.15 M20.8 11.0h.15 M0.0 16.5h.15 M10.4 16.5h.15 M20.8 16.5h.15 M0.0 22.0h.15 M15.6 22.0h.15 M20.8 22.0h.15 M0.0 27.5h.15 M15.6 27.5h.15 M20.8 27.5h.15 M0.0 33.0h.15 M20.8 33.0h.15"/>
+    <path transform="translate(657.6 254)" fill="none" stroke="#ffc36a" stroke-width="4.5" stroke-linecap="round" d="M0.0 0.0h.15 M5.2 0.0h.15 M10.4 0.0h.15 M15.6 0.0h.15 M20.8 0.0h.15 M0.0 5.5h.15 M0.0 11.0h.15 M0.0 16.5h.15 M5.2 16.5h.15 M10.4 16.5h.15 M15.6 16.5h.15 M0.0 22.0h.15 M0.0 27.5h.15 M0.0 33.0h.15 M5.2 33.0h.15 M10.4 33.0h.15 M15.6 33.0h.15 M20.8 33.0h.15"/>
+  </g>
+  <!-- Pivots and articulated arms sit behind the rubber blades. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M335 569 L354 555 L403 503 M689 565 L676 556 L623 551" stroke="#10151a" stroke-width="10"/>
+    <path d="M335 567 L354 553 L403 501 M689 563 L676 554 L623 549" stroke="#737d83" stroke-width="4"/>
+    <path d="M324 517 Q384 484 453 493 M567 539 Q627 541 695 557" stroke="#101317" stroke-width="20"/>
+    <path d="M324 511 Q384 478 453 487 M567 533 Q627 535 695 551" stroke="#a1a7a9" stroke-width="8"/>
+  </g>
+  <g clip-path="url(#shell-clip)">
+    <path d="M270 697 Q512 735 754 697" fill="none" stroke="#d7262e" stroke-width="15"/>
+    <path d="M270 719 Q512 757 754 719" fill="none" stroke="#1d3a8a" stroke-width="15"/>
+    <path d="M273 782 Q512 816 751 782 V834 H273Z" fill="#62646a"/>
+  </g>
+  <!-- Flush nose panel and the intake above the bumper lip. -->
+  <path d="M292 751 Q512 784 732 751" fill="none" stroke="#b8bbbf" stroke-width="3"/>
+  <path d="M424 764 C476 777 547 777 600 761 Q589 785 544 789 Q479 795 440 780 Q430 776 424 764Z" fill="#34363a"/>
+  <g transform="translate(0 -75)">
+  <!-- Paired lamps sit in swept-back housings. -->
+  <path id="lamp" d="M306 691 Q328 695 378 704 Q395 707 401 723 L403 730 Q356 727 326 720 Q311 716 306 705Z" fill="#222327"/>
+  <path id="light" d="M317 699 Q337 703 374 709 Q382 711 385 716 Q351 713 326 708 Q321 707 317 699Z" fill="#f9fafb"/>
+  <g transform="translate(1024) scale(-1 1)"><use href="#lamp"/><use href="#light"/></g>
+  </g>
+</svg>
