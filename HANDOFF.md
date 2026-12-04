@@ -1,5 +1,15 @@
 # Handoff
 
+## 2026-12-04 | Shorterline gallery palette
+
+John likes the Midtown skyline idea and is reviewing the palette. In the [site Figma file](https://www.figma.com/design/KdeI4HyP59Cmr4YQjCQxQg/2026b-nieder.me-Site?node-id=200-4408), compare warm gray and red (200:4408) with the blue original (191:11165). Both are editable backgrounds only. Preview with both schedules at `/Users/niederme/.codex/visualizations/2026/12/03/01a23deb-4f64-7e73-b438-232bfc379adf/shorterline-warm-preview.png` using `assets/images/projects/shorterline/light-and-dark.png`. Await John's palette choice before integrating. No Shorterline site edits in this pass.
+
+## 2026-12-03 | Parcel Scanner
+
+The three-slide gallery is ready for John’s review on `codex/homepage-galleries` in `/Users/niederme/Repos/nieder.me/.worktrees/galleries-preview`. [Preview slide 02](http://niederstudio.tail670acd.ts.net:8001/#gallery/parcel-scanner/2) and [Figma](https://www.figma.com/design/KdeI4HyP59Cmr4YQjCQxQg/2026b-nieder.me-Site?node-id=157-13674). The illustration introduces automatic Gmail scanning, Parcel for Mac shows the result, and the closing caption explains Claude and Python. The gallery check passed and slide 02 was verified in a browser.
+
+Edit `content/galleries/parcel-scanner.md` and use the JPEGs in `assets/images/projects/parcel-scanner/`. Keep the original private screenshots out of the site and Figma. Slide 02 uses fictional shipments and a masked sample number. The watcher generates `index.html`. Await feedback on the new slide. Changes are local, with unrelated edits in the worktree.
+
 ## 2026-12-03 | Resy gallery copy
 
 Read this first for the homepage caption work. John is directing edits one slide at a time. Wait for his next direction.
@@ -19,7 +29,7 @@ The homepage, eight linkable galleries, and resume-only Work page are the refere
 
 The public branch uses placeholders for the Daily Milly and NiederDaily screenshots. The local dev-live preview keeps the originals on `local/2026b-preview`. Keep that branch local.
 
-Before launch, reconcile the downloadable resume with the Work page (the PDF omits Hearst and gives a different start month for independent work). Parcel Scanner still uses the planned imagery placeholder. Girolle shows the brand deck and credits Ben for the product. Its gallery has no external link.
+Before launch, reconcile the downloadable resume with the Work page (the PDF omits Hearst and gives a different start month for independent work). Girolle shows the brand deck and credits Ben for the product. Its gallery has no external link.
 
 ## 2026 live site
 
