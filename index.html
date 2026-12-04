@@ -652,26 +652,32 @@
       </div>
       <div class="gallery-slides">
         <figure>
-          <img src="assets/images/projects/parcel-scanner/hero.jpg?v=16406bed" alt="A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background." />
+          <img src="assets/images/projects/parcel-scanner/hero.jpg?v=78399b46" alt="A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background." />
           <figcaption>
             <p><strong>New shipments show up in Parcel automatically.</strong></p>
-            <p>Every hour, Parcel Scanner checks Gmail for shipping notices and adds new deliveries to <a href="https://parcelapp.net/" target="_blank" rel="noopener noreferrer">Parcel</a>. There’s no need to copy a tracking number or even open the email.</p>
-            <p>The routine runs in the cloud, so it keeps working while the Mac is asleep.</p>
+            <p>An hourly scan of Gmail finds shipping notices and adds new deliveries to <a href="https://parcelapp.net/" target="_blank" rel="noopener noreferrer">Parcel</a>. There’s no need to forward emails or copy tracking numbers by hand.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/parcel-scanner/parcel-mac.jpg?v=11914a67" alt="Parcel for Mac showing a sample Fieldwork Supply delivery, its FedEx tracking history, and a map of the route." />
+          <img src="assets/images/projects/parcel-scanner/parcel-mac.jpg?v=4f7aa6c2" alt="Parcel for Mac showing a sample Fieldwork Supply delivery, its FedEx tracking history, and a map of the route." />
           <figcaption>
             <p><strong>When will it get here?</strong></p>
-            <p>Parcel shows that the Fieldwork Supply order left Edison, New Jersey, at 9:45 a.m. FedEx expects to deliver it tomorrow between 7:30 and 11:30 a.m.</p>
+            <p>The Fieldwork Supply order is already on the map in Parcel. It left Edison, New Jersey, at 9:45 a.m. and is due tomorrow between 7:30 and 11:30 a.m.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/parcel-scanner/closing.jpg?v=f4b5bf32" alt="The Parcel Scanner app icon, a kraft parcel tied with red string around a sealed envelope, above the name and the line &quot;From Gmail to Parcel, automatically.&quot;" />
+          <img src="assets/images/projects/parcel-scanner/delivery-bell.jpg?v=0a039e3d" alt="A red cotton thread ties a brass bell to a miniature cardboard delivery truck on apricot paper." />
           <figcaption>
-            <p><strong>Every store writes its shipping emails differently.</strong></p>
-            <p>Some stores put the tracking number in the email. Others tuck it behind a “Track package” button. Claude reads the message, follows the link when needed, and figures out which carrier has the package.</p>
-            <p>A small Python helper checks the tracking number and adds the delivery to Parcel if it’s new.</p>
+            <p><strong>From “Track package” to “Out for delivery”</strong></p>
+            <p>When a shipping email only offers a “Track package” button, Claude follows the link to find the carrier and tracking number.</p>
+            <p>A Python script checks the number and adds the shipment through Parcel’s API if it’s new. Parcel sends the delivery alerts.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/parcel-scanner/closing.jpg?v=43b13cf7" alt="The Parcel Scanner app icon, a kraft parcel tied with red string around a sealed envelope, above the name and the line &quot;From Gmail to Parcel, automatically.&quot;" />
+          <figcaption>
+            <p><strong>One less thing to keep track of.</strong></p>
+            <p>Parcel Scanner runs in the cloud, even while the Mac is asleep. A delivery update from Parcel can be the first sign that an order has shipped.</p>
           </figcaption>
         </figure>
       </div>
@@ -718,9 +724,6 @@
     <template id="gallery-wishlist">
       <div class="gallery-info">
         <p class="gallery-subhead">Design &amp; engineering, 2026</p>
-        <p>When I spot something I like, I save it to a <a href="https://raindrop.io" target="_blank" rel="noopener noreferrer">Raindrop.io</a> collection. A small PHP script reads that collection through Raindrop’s API and shows it as a gift list.</p>
-        <p>Pressing “I bought this” moves the item to a second collection so nobody doubles up. No database, no sign-in.</p>
-        <p>Built with Claude Code.</p>
         <div class="gallery-links">
           <a href="wishlist/"><span class="link-label">nieder.me/wishlist</span><span class="link-arrow" aria-hidden="true"></span></a>
           <a href="https://github.com/niederme/raindrop-wishlist" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
@@ -728,24 +731,32 @@
       </div>
       <div class="gallery-slides">
         <figure>
-          <img src="assets/images/projects/wishlist/list.jpg?v=34a4f385" alt="The Gift List" />
+          <img src="assets/images/projects/wishlist/list.jpg?v=dbb7f724" alt="The Wishlist page in Safari on a Mac, showing four gift cards with store, price and an I bought this button." />
           <figcaption>
-            <p><strong>The Gift List.</strong> Anything saved to the Raindrop collection shows up here, hearted items first.</p>
-            <p>Each card shows the store and price, and the list can be sorted. Sample items shown.</p>
+            <p><strong>A gift list that starts with a bookmark.</strong></p>
+            <p>Saving a product to the Wishlist collection in <a href="https://raindrop.io" target="_blank" rel="noopener noreferrer">Raindrop.io</a> adds it to the list automatically. Notes come along too, so friends and family know which size and color to get.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/wishlist/bought-form.jpg?v=2e33e215" alt="I Bought This" />
+          <img src="assets/images/projects/wishlist/bought-form.jpg?v=0477bbd2" alt="The Wishlist page on a Mac with the Mark as bought form open on a cashmere scarf, asking for an optional name." />
           <figcaption>
-            <p><strong>I Bought This.</strong> Anyone can mark an item as bought, adding a name if they like.</p>
-            <p>The item moves to a second collection so nobody doubles up.</p>
+            <p><strong>Has anyone bought the red scarf?</strong></p>
+            <p>Alex can select “I bought this” right on the scarf’s card. Adding a name is optional. Once Alex confirms, the scarf moves to “Already bought” so nobody doubles up.</p>
           </figcaption>
         </figure>
         <figure>
-          <img src="assets/images/projects/wishlist/phone.jpg?v=d9d0c089" alt="On a Phone" />
+          <img src="assets/images/projects/wishlist/phone.jpg?v=c1df3386" alt="The Wishlist page on two iPhones, one in dark mode and one in light mode." />
           <figcaption>
-            <p><strong>On a Phone.</strong> Two across, in light or dark mode, for whoever’s shopping on the go.</p>
-            <p>The same list, sorting, and I bought this button, sized for a thumb.</p>
+            <p><strong>Favorites come first.</strong></p>
+            <p>In the “Featured” view, gifts marked with a heart in Raindrop rise to the top. On a phone, the two-column layout makes it easy to compare prices side by side in light or dark mode.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/wishlist/closing.jpg?v=08486db7" alt="The Wishlist app icon, a white ribbon bookmark with a heart on red, above the name and the line &quot;A gift list friends and family can check off.&quot;" />
+          <figcaption>
+            <p><strong>One link for the whole family.</strong></p>
+            <p>Anyone with the link can browse and check off gifts without signing in. A small PHP script moves bookmarks between two Raindrop collections, so the list needs no separate database.</p>
+            <p>Built with Claude Code.</p>
           </figcaption>
         </figure>
       </div>
