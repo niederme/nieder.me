@@ -395,6 +395,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
    the full width, with the caption below in two columns (title and links, then the slide copy) and the
    thumbnails at the bottom. Wide desktops, iPad and phones keep the side-by-side layout. */
 @media (min-width: 1200px) and (max-aspect-ratio: 1/1) {
+  /* The caption has a full-width row to itself here, so give the slide copy the larger body size. */
+  .project-gallery { --gallery-caption-size: var(--type-lg); }
   .project-gallery[open] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -418,6 +420,9 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .gallery-sidebar-head { grid-area: 1 / 1; }
   .gallery-sidebar > .gallery-links { grid-area: 2 / 1; align-self: start; }
   .gallery-sidebar-copy { grid-area: 1 / 2 / 3 / 3; max-width: 44em; margin-top: 0; max-height: 32vh; }
+}
+@media (min-width: 2240px) and (min-height: 1250px) and (max-aspect-ratio: 1/1) {
+  .project-gallery { --gallery-caption-size: var(--type-xl); }
 }
 @media (max-width: 1280px) {
   .featured-projects .project { grid-column: span 6; }
