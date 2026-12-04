@@ -271,8 +271,8 @@
                 <span class="project-icon"><img src="assets/images/projects/parcel-scanner/icon.svg" alt="" /></span>
                 <span class="project-copy">
                   <strong id="parcel-scanner-name">Parcel Scanner</strong>
-                  <span>A small Swift helper that adds verified shipments from Gmail to Parcel, with careful guardrails around keys and personal data.</span>
-                  <span class="project-meta">macOS, command line</span>
+                  <span>Finds shipping notices in Gmail and adds new deliveries to Parcel, even when the tracking number is behind a button.</span>
+                  <span class="project-meta">Claude, Python</span>
                 </span>
               </span>
             </a>
@@ -607,25 +607,35 @@
         <figure>
           <img src="assets/images/projects/note-ferry/transcript.jpg?v=c4b2f134" alt="A Zoom meeting transcript beside the Note Ferry window, which is summarizing the pasted transcript with Codex" />
           <figcaption>
-            <p><strong>Was October 30 a deadline or a target?</strong></p>
-            <p>Before summarizing a meeting, Note Ferry can ask you to clear up details like this one. Each question quotes the transcript so you can see exactly what was said.</p>
-            <p>In the summary you paste into Apple Notes, October 30 is the target for sending the proposal, pending a pricing review.</p>
+            <p><strong>From a Zoom transcript to a note worth keeping.</strong></p>
+            <p>A meeting transcript records every “Can you see my screen?” alongside the decisions you’ll need later. Paste it into Note Ferry and choose a summarizer. Here, Codex is working through a team’s final review of the NOVA proposal.</p>
           </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/clarify.jpg?v=809b7323" alt="The Note Ferry dialog “Let’s clarify a few things,” asking two multiple-choice questions about the meeting, each quoting the transcript" />
+          <figcaption>
+            <p><strong>Was October 30 a deadline or a target?</strong></p>
+            <p>Before writing the summary, Note Ferry can ask about details that could change its meaning. Each question quotes the transcript. You can choose an answer, add your own, or leave the question open.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/summary.jpg?v=f8768cf1" alt="The finished summary in Note Ferry, with key takeaways and action items, ready to copy" />
+          <figcaption>
+            <p><strong>What did the team agree to?</strong></p>
+            <p>The summary keeps October 30 tentative and spells out the next steps. Alex will check the pricing assumptions tomorrow morning. Casey will collect feedback once the pilot team has the proposal.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/apple-notes.jpg?v=960a4901" alt="The summary pasted into Apple Notes as a note titled NOVA pilot proposal, next to the Note Ferry window" />
+          <figcaption>
+            <p><strong>Paste the summary straight into Apple Notes.</strong></p>
+            <p>Note Ferry puts rich text on the clipboard. Choose where to paste it, and the headings, bullets, and bold labels come along. In the NOVA note, you can scan the takeaways and see who’s doing what next.</p>
+          </figcaption>
         </figure>
         <figure>
           <img src="assets/images/projects/note-ferry/closing.jpg?v=d9f2107a" alt="The Note Ferry ferry icon on a blue gradient, above the line Turn your text into notes worth keeping" />
           <figcaption>
-            <p><strong>Already have the words you want?</strong></p>
-            <p>“Format only” keeps your wording and formats the text for Apple Notes right on your Mac. For a summary, choose Apple Intelligence, Codex, or Claude.</p>
+            <p>The ferry’s smokestack is a yellow pencil, right down to the pink eraser.</p>
             <p><a href="https://github.com/niederme/note-ferry/releases/latest" target="_blank" rel="noopener noreferrer">Download Note Ferry for Mac</a>. It’s free and open source.</p>
           </figcaption>
         </figure>
@@ -633,13 +643,31 @@
     </template>
     <template id="gallery-parcel-scanner">
       <div class="gallery-info">
-        <p class="gallery-subhead">Design &amp; engineering of a Mac command-line tool</p>
-        <div class="gallery-links">
-          <a href="https://github.com/niederme/parcel-gmail-scanner" target="_blank" rel="noopener noreferrer"><span class="link-label">GitHub</span><span class="link-arrow" aria-hidden="true"></span></a>
-        </div>
+        <p class="gallery-subhead">Design &amp; engineering of a Claude routine, 2026</p>
       </div>
       <div class="gallery-slides">
-        <figure><figcaption><strong>Imagery to come.</strong> Parcel Scanner adds verified shipments from Gmail to Parcel. Screens and process are on the way.</figcaption></figure>
+        <figure>
+          <img src="assets/images/projects/parcel-scanner/hero.jpg?v=8791dbb3" alt="A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background." />
+          <figcaption>
+            <p><strong>By the time I open Parcel, my packages are already there.</strong></p>
+            <p>I used to search Gmail for shipping emails, copy each tracking number, and add it to Parcel by hand. Now Parcel Scanner checks my inbox every hour and automatically adds new shipments, even when my Mac is asleep.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/parcel-scanner/parcel-mac.jpg?v=5f6cd57b" alt="Parcel for Mac showing a sample Fieldwork Supply delivery, its FedEx tracking history, and a map of the route." />
+          <figcaption>
+            <p><strong>When will it get here?</strong></p>
+            <p>I can open Parcel and see that my Fieldwork Supply order just left Edison, New Jersey. It’s due tomorrow morning between 7:30 and 11:30. I still haven’t opened the shipping email.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/projects/parcel-scanner/closing.jpg?v=5557d7bc" alt="The Parcel Scanner app icon, a parcel with a red mail envelope, above the name and the line &quot;From Gmail to Parcel, automatically.&quot;" />
+          <figcaption>
+            <p><strong>Every store writes its shipping emails differently.</strong></p>
+            <p>Some stores put the tracking number in the email. Others tuck it behind a “Track package” button. Claude reads the message, follows the link when needed, and figures out which carrier has the package.</p>
+            <p>A small Python helper checks the tracking number and adds the delivery to Parcel if it’s new.</p>
+          </figcaption>
+        </figure>
       </div>
     </template>
     <template id="gallery-daily-milly">
