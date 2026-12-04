@@ -256,11 +256,13 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-sidebar-head {
   flex: none;
   display: flex;
-  align-items: center;
+  align-items: start;
   gap: 14px;
   padding: 3px 12px 0 3px;
 }
 .gallery-sidebar-head .project-icon { flex: none; width: var(--gallery-icon-size); height: var(--gallery-icon-size); }
+/* Drop the icon by the title's leading above its capitals (about .21em in Söhne), so the icon's top meets the cap height. */
+.gallery-sidebar-head .project-icon { margin-top: calc(var(--gallery-title-size) * .21); }
 .gallery-sidebar h2 {
   margin: 0;
   font-size: var(--gallery-title-size);
@@ -307,7 +309,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 /* iPad-sized and short windows: a smaller icon with the title and subheading held close to it,
    and a little more air around the rule above the links. Big desktop windows keep the roomier head. */
 @media (max-width: 1376px), (max-height: 860px) {
-  .project-gallery { --gallery-icon-size: 40px; }
+  .project-gallery { --gallery-icon-size: 32px; }
   .gallery-sidebar-head { gap: 16px; }
   .gallery-sidebar .gallery-subhead { margin-top: 6px; }
   .gallery-sidebar > .gallery-links { gap: 10px 24px; margin-top: 24px; padding-top: 24px; }
@@ -406,6 +408,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .gallery-sidebar, .gallery-sidebar-copy { display: contents; }
   .gallery-sidebar-head { --gallery-icon-size: 40px; order: 0; gap: 12px; padding: 0 52px 0 0; }
   .gallery-sidebar h2 { font-size: var(--type-lg); }
+  .gallery-sidebar-head .project-icon { margin-top: calc(var(--type-lg) * .21); }
   .gallery-stage { order: 1; padding: 0; flex: none; }
   .gallery-caption { order: 2; margin: 0; }
   .gallery-description { order: 3; margin-top: 0; }
