@@ -174,10 +174,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .project-gallery {
   --inset: clamp(16px, 2.5vw, 32px);
   --sidebar-width: 340px;
-  --gallery-subhead-gap: 4px;
-  /* The icon spans from the title's cap height to the subheading's baseline: in Söhne the capitals start .21em
-     into a 1.1 title line, and the baseline sits 1.025em into a 1.3 subheading line. */
-  --gallery-icon-size: calc(var(--gallery-title-size) * .89 + var(--gallery-subhead-gap) + var(--gallery-subhead-size) * 1.025);
+  --gallery-subhead-gap: 12px;
   --gallery-title-size: var(--type-xl);
   --gallery-subhead-size: var(--type-sm);
   --gallery-caption-size: var(--type-md);
@@ -271,15 +268,19 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-sidebar-copy.down { --fb: 44px; }
 /* Title, subheading and links stay at the top; only the caption below them scrolls. */
 .gallery-sidebar-head {
+  /* The icon pairs with the title line only, at twice the title size, and the subheading runs full width below. */
+  --gallery-icon-size: calc(var(--gallery-title-size) * 2);
   flex: none;
-  display: flex;
-  align-items: start;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
   padding: 3px 12px 0 3px;
 }
-.gallery-sidebar-head .project-icon { flex: none; width: var(--gallery-icon-size); height: var(--gallery-icon-size); }
-/* Drop the icon by the title's leading above its capitals (about .21em in Söhne), so the icon's top meets the cap height. */
-.gallery-sidebar-head .project-icon { margin-top: calc(var(--gallery-title-size) * .21); }
+.gallery-sidebar-head > div { display: contents; }
+.gallery-sidebar-head .project-icon { grid-column: 1; width: var(--gallery-icon-size); height: var(--gallery-icon-size); }
+.gallery-sidebar-head h2 { grid-column: 2; }
+.gallery-sidebar-head .gallery-subhead { grid-column: 1 / -1; }
 .gallery-sidebar h2 {
   margin: 0;
   font-size: var(--gallery-title-size);
@@ -308,7 +309,6 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 @media (min-width: 1600px) and (min-height: 960px) {
   .project-gallery {
     --sidebar-width: 400px;
-    --gallery-icon-size: 64px;
     --gallery-title-size: var(--type-2xl);
     --gallery-subhead-size: var(--type-md);
     --gallery-caption-size: var(--type-lg);
@@ -328,12 +328,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 /* Project links: one plain row under the subheading, set off by a hairline rule, outside the scrolling caption. */
 .gallery-sidebar > .gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 12px 0 3px; padding-top: 14px; border-top: 1px solid var(--line); }
 .gallery-sidebar > .gallery-links:empty { display: none; }
-/* iPad-sized and short windows: a smaller icon with the title and subheading held close to it,
-   and a little more air around the rule above the links. Big desktop windows keep the roomier head. */
+/* iPad-sized and short windows: a little more air around the rule above the links. */
 @media (max-width: 1376px), (max-height: 860px) {
-  .project-gallery { --gallery-icon-size: 32px; }
-  .gallery-sidebar-head { gap: 16px; }
-  .project-gallery { --gallery-subhead-gap: 6px; }
   .gallery-sidebar > .gallery-links { gap: 10px 24px; margin-top: 16px; padding-top: 16px; }
 }
 .gallery-links a {
@@ -464,9 +460,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .project-gallery { --gallery-grid-gutter: 12px; }
   .project-gallery .gallery-close { position: sticky; top: 0; right: auto; order: -1; align-self: end; flex: none; margin-bottom: -60px; }
   .gallery-sidebar, .gallery-sidebar-copy { display: contents; }
-  .gallery-sidebar-head { --gallery-icon-size: 40px; order: 0; gap: 12px; padding: 0 52px 0 0; }
-  .gallery-sidebar h2 { font-size: var(--type-lg); }
-  .gallery-sidebar-head .project-icon { margin-top: calc(var(--type-lg) * .21); }
+  .gallery-sidebar-head { --gallery-title-size: var(--type-lg); order: 0; column-gap: 12px; padding: 0 52px 0 0; }
   .gallery-stage { order: 1; padding: 0; flex: none; }
   .gallery-caption { order: 2; margin: 0; }
   .gallery-description { order: 3; margin-top: 0; }
