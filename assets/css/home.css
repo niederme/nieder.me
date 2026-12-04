@@ -175,9 +175,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   --inset: clamp(16px, 2.5vw, 32px);
   --sidebar-width: 340px;
   --gallery-subhead-gap: 4px;
-  /* The icon spans from the title's cap height to the subheading's baseline: in Söhne the capitals start .21em
-     into a 1.1 title line, and the baseline sits 1.025em into a 1.3 subheading line. */
-  --gallery-icon-size: calc(var(--gallery-title-size) * .89 + var(--gallery-subhead-gap) + var(--gallery-subhead-size) * 1.025);
+  --gallery-icon-size: 56px;
   --gallery-title-size: var(--type-xl);
   --gallery-subhead-size: var(--type-sm);
   --gallery-caption-size: var(--type-md);
