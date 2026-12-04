@@ -308,7 +308,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 @media (min-width: 1600px) and (min-height: 960px) {
   .project-gallery {
     --sidebar-width: 400px;
-    --gallery-icon-size: 56px;
+    --gallery-icon-size: 64px;
     --gallery-title-size: var(--type-2xl);
     --gallery-subhead-size: var(--type-md);
     --gallery-caption-size: var(--type-lg);
