@@ -19,9 +19,7 @@ links:
 
 **New shipments show up in Parcel automatically.**
 
-Every hour, Parcel Scanner checks Gmail for shipping notices and adds new deliveries to [Parcel](https://parcelapp.net/). There’s no need to copy a tracking number or even open the email.
-
-The routine runs in the cloud, so it keeps working while the Mac is asleep.
+An hourly scan of Gmail finds shipping notices and adds new deliveries to [Parcel](https://parcelapp.net/). There’s no need to forward emails or copy tracking numbers by hand.
 
 ## 02
 
@@ -30,15 +28,24 @@ The routine runs in the cloud, so it keeps working while the Mac is asleep.
 
 **When will it get here?**
 
-Parcel shows that the Fieldwork Supply order left Edison, New Jersey, at 9:45 a.m. FedEx expects to deliver it tomorrow between 7:30 and 11:30 a.m.
+The Fieldwork Supply order is already on the map in Parcel. It left Edison, New Jersey, at 9:45 a.m. and is due tomorrow between 7:30 and 11:30 a.m.
 
 ## 03
+
+- Image: `assets/images/projects/parcel-scanner/delivery-bell.jpg`
+- Alt: A red cotton thread ties a brass bell to a miniature cardboard delivery truck on apricot paper.
+
+**From “Track package” to “Out for delivery”**
+
+When a shipping email only offers a “Track package” button, Claude follows the link to find the carrier and tracking number.
+
+A Python script checks the number and adds the shipment through Parcel’s API if it’s new. Parcel sends the delivery alerts.
+
+## 04
 
 - Image: `assets/images/projects/parcel-scanner/closing.jpg`
 - Alt: The Parcel Scanner app icon, a kraft parcel tied with red string around a sealed envelope, above the name and the line "From Gmail to Parcel, automatically."
 
-**Every store writes its shipping emails differently.**
+**One less thing to keep track of.**
 
-Some stores put the tracking number in the email. Others tuck it behind a “Track package” button. Claude reads the message, follows the link when needed, and figures out which carrier has the package.
-
-A small Python helper checks the tracking number and adds the delivery to Parcel if it’s new.
+Parcel Scanner runs in the cloud, even while the Mac is asleep. A delivery update from Parcel can be the first sign that an order has shipped.

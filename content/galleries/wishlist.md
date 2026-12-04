@@ -10,35 +10,40 @@ links:
     url: "https://github.com/niederme/raindrop-wishlist"
 ---
 
-When I spot something I like, I save it to a [Raindrop.io](https://raindrop.io) collection. A small PHP script reads that collection through Raindrop’s API and shows it as a gift list.
-
-Pressing “I bought this” moves the item to a second collection so nobody doubles up. No database, no sign-in.
-
-Built with Claude Code.
-
 ## 01
 
 - Image: `assets/images/projects/wishlist/list.jpg`
-- Alt: The Gift List
+- Alt: The Wishlist page in Safari on a Mac, showing four gift cards with store, price and an I bought this button.
 
-**The Gift List.** Anything saved to the Raindrop collection shows up here, hearted items first.
+**A gift list that starts with a bookmark.**
 
-Each card shows the store and price, and the list can be sorted. Sample items shown.
+Saving a product to the Wishlist collection in [Raindrop.io](https://raindrop.io) adds it to the list automatically. Notes come along too, so friends and family know which size and color to get.
 
 ## 02
 
 - Image: `assets/images/projects/wishlist/bought-form.jpg`
-- Alt: I Bought This
+- Alt: The Wishlist page on a Mac with the Mark as bought form open on a cashmere scarf, asking for an optional name.
 
-**I Bought This.** Anyone can mark an item as bought, adding a name if they like.
+**Has anyone bought the red scarf?**
 
-The item moves to a second collection so nobody doubles up.
+Alex can select “I bought this” right on the scarf’s card. Adding a name is optional. Once Alex confirms, the scarf moves to “Already bought” so nobody doubles up.
 
 ## 03
 
 - Image: `assets/images/projects/wishlist/phone.jpg`
-- Alt: On a Phone
+- Alt: The Wishlist page on two iPhones, one in dark mode and one in light mode.
 
-**On a Phone.** Two across, in light or dark mode, for whoever’s shopping on the go.
+**Favorites come first.**
 
-The same list, sorting, and I bought this button, sized for a thumb.
+In the “Featured” view, gifts marked with a heart in Raindrop rise to the top. On a phone, the two-column layout makes it easy to compare prices side by side in light or dark mode.
+
+## 04
+
+- Image: `assets/images/projects/wishlist/closing.jpg`
+- Alt: The Wishlist app icon, a white ribbon bookmark with a heart on red, above the name and the line "A gift list friends and family can check off."
+
+**One link for the whole family.**
+
+Anyone with the link can browse and check off gifts without signing in. A small PHP script moves bookmarks between two Raindrop collections, so the list needs no separate database.
+
+Built with Claude Code.
