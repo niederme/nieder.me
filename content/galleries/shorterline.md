@@ -13,23 +13,37 @@ Pick two stops to see the next departures from Coach USA’s ShortLine schedule.
 ## 01
 
 - Image: `assets/images/projects/shorterline/duo.jpg`
-- Alt: Shorterline on a closed phone in dark mode and an iPhone in light mode in Safari, both listing the next buses from Port Authority to Central Valley, in front of a Midtown skyline at dusk.
+- Alt: A closed iPhone Duo in dark mode and an iPhone in light mode show the next three buses from Port Authority to Central Valley against the Midtown skyline at dusk.
 
-**Next buses.** Tap a departure to see the stops along its route, with your boarding and arrival stops in bold.
+**When’s the next bus home?**
+
+It shouldn’t take a dozen taps to find out. I got tired of wrestling with Coach USA’s app and digging through dropdowns, PDFs, and out-of-date timetables on the [ShortLine website](https://www.coachusa.com/shortline).
+
+So I built Shorterline. It opens straight to the next three buses, with departure times and gates pulled live from Coach USA.
 
 ## 02
 
 - Image: `assets/images/projects/shorterline/duo-open.jpg`
-- Alt: Shorterline in dark mode on an open foldable phone, with the next buses on the left and the full day's schedule on the right.
+- Alt: Shorterline on an open iPhone Duo, with the next three departures on the left and the day’s schedule on the right.
+
+**Room for the whole day.**
+
+On a phone, the next three buses come first. Unfold the iPhone Duo and the full schedule opens alongside them, with the next departure highlighted in red.
 
 ## 03
 
 - Image: `assets/images/projects/shorterline/safari.jpg`
 - Alt: Shorterline in light mode in Safari on a Mac, beside an iPhone showing the same trip in dark mode.
 
+**Two buses at 4:58.**
+
+Both get to Central Valley at 6:00. The difference is where to board. Route 500 leaves from Gate 407 and Route 700 from Gate 405.
+
 ## 04
 
 - Image: `assets/images/projects/shorterline/closing.jpg`
-- Alt: A white coach with an amber Shorterline destination sign under the name and the line "ShortLine bus times, one tap away," in front of the Midtown skyline.
+- Alt: A white coach with an amber destination sign against a sunset fading to deep blue, beneath the words “Shorterline” and “ShortLine bus times, one tap away.”
 
-**The app icon.** The windshield wipers give the bus its eyebrows, and the grille gives it a smile.
+**A familiar face.**
+
+The wipers give the bus its eyebrows and the grille gives it a smile. Look closely and you’ll see the Midtown skyline reflected in the windshield.
