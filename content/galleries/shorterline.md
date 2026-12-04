@@ -30,6 +30,6 @@ Pick two stops to see the next departures from Coach USA’s ShortLine schedule.
 ## 04
 
 - Image: `assets/images/projects/shorterline/closing.jpg`
-- Alt: A white coach with an amber Shorterline destination sign under the name and the line "ShortLine bus times, one tap away," in front of the Midtown skyline.
+- Alt: A white coach with an amber Shorterline destination sign under the name and the line "ShortLine bus times, one tap away," on a dusk gradient.
 
 **The app icon.** The windshield wipers give the bus its eyebrows, and the grille gives it a smile.
