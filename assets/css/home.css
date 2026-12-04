@@ -391,6 +391,34 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 .gallery-caption strong { color: var(--fg); font-weight: 700; }
 /* Captions can run to more than one paragraph, spaced by about a line. */
 .gallery-caption-text p + p { margin-top: .8em; }
+/* Tall windows on big screens (a portrait monitor, or a desktop window taller than it is wide): give the slide
+   the full width, with the caption below in two columns (title and links, then the slide copy) and the
+   thumbnails at the bottom. Wide desktops, iPad and phones keep the side-by-side layout. */
+@media (min-width: 1200px) and (max-aspect-ratio: 1/1) {
+  .project-gallery[open] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "images" "caption" "footer";
+    gap: 32px;
+  }
+  .gallery-stage { display: contents; }
+  /* A 16:9 frame the width of the dialog (most slides are 16:9), capped so the caption and thumbnails still fit.
+     The caption sits right under it and the thumbnails stay at the bottom, so nothing shifts between slides. */
+  .gallery-images { grid-area: images; height: auto; aspect-ratio: 16 / 9; max-height: 58vh; margin-top: 32px; }
+  .gallery-footer { grid-area: footer; }
+  .gallery-sidebar {
+    grid-area: caption;
+    display: grid;
+    grid-template-columns: minmax(0, var(--sidebar-width)) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    align-self: start;
+    padding-inline-end: 0;
+  }
+  .gallery-sidebar-head { grid-area: 1 / 1; }
+  .gallery-sidebar > .gallery-links { grid-area: 2 / 1; align-self: start; }
+  .gallery-sidebar-copy { grid-area: 1 / 2 / 3 / 3; max-width: 44em; margin-top: 0; max-height: 32vh; }
+}
 @media (max-width: 1280px) {
   .featured-projects .project { grid-column: span 6; }
 }
