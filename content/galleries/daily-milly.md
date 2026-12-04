@@ -13,7 +13,7 @@ links: []
 
 **What do the boys need for school tomorrow?**
 
-Three boys, two schools, four places to look. I’d check ParentSquare, Google Classroom, eSchoolData, and my inbox just to figure out what needed to go in their backpacks.
+With three boys at two schools, I’d check ParentSquare, Google Classroom, eSchoolData, and my inbox just to figure out what needed to go in their backpacks.
 
 I built Daily Milly to bring it all together in a daily rundown and a 30-day family calendar.
 
@@ -22,37 +22,35 @@ I built Daily Milly to bring it all together in a daily rundown and a 30-day fam
 - Image: `assets/images/projects/daily-milly/kid.jpg`
 - Alt: Ben’s schoolwork in Safari, with the cursor over Mark as Done in the reading journal’s action menu.
 
-**One kid at a time.**
+**Each of the boys has his own page.**
 
-Ben’s page puts today’s work first. We can open his reading journal assignment in Google Classroom, check it off in Milly, and see what’s due next.
+When Ben and I sit down to do homework, we start with what’s due today. We can open his reading journal assignment in Google Classroom and check it off in Milly when he’s done.
 
 ## 03
 
 - Image: `assets/images/projects/daily-milly/flag.jpg`
 - Alt: Two iPhones show Jack’s quiz flagged for review and a Skylight chore ready to assign to James for returning his library books.
 
-**Is the quiz today or Monday?**
+**I can flag a mix-up or send a chore to Skylight.**
 
-Milly says Jack’s fractions quiz is today. His class calendar says Monday. I flag the quiz and ask Milly to double-check the original posts.
+Milly says Jack’s fractions quiz is today, but his class calendar says Monday. I flag the quiz and ask Milly to check the original posts.
 
-James’s library books are easier. I can add “Return library books” to his chores on our Skylight calendar right from Milly.
+From that same menu, I can add “Return library books” to James’s chore list on our Skylight family calendar.
 
 ## 04
 
 - Image: `assets/images/projects/daily-milly/email.jpg`
 - Alt: The 4 PM Daily Milly email in Apple Mail lists tomorrow’s book fair and Monday’s science review, fractions quiz, and library books.
 
-**Monday, it turns out.**
+**At 4 PM, I get one email for all three boys.**
 
-Milly finds the teacher’s update. The quiz moved to Monday.
-
-Every afternoon at 4 PM, I get one email for all three boys. Today it puts Jack’s quiz on Monday’s list alongside Ben’s science review and James’s library books.
+Milly found the teacher’s update. Jack’s quiz moved to Monday, so it’s in Friday’s email alongside Ben’s science review and James’s library books.
 
 ## 05
 
 - Image: `assets/images/projects/daily-milly/closing.jpg`
 - Alt: A green and white dog above “The Daily Milly” and “One place for the whole family’s school day.”
 
-**That’s Katie-Belle.**
+**The dog at the top of every email is Katie-Belle.**
 
-You’ll find her on my home screen and at the top of every afternoon email.
+She’s also the face I tap on my phone to find out what the boys need for school tomorrow.
