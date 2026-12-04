@@ -3,7 +3,13 @@ title: "Parcel Scanner"
 slug: "parcel-scanner"
 subheading: "Design & engineering of a Claude routine, 2026"
 cover: null
-links: []
+links:
+  - label: "Parcel"
+    url: "https://parcelapp.net/"
+  - label: "API docs"
+    url: "https://parcelapp.net/help/api-add-delivery.html"
+  - label: "GitHub (private)"
+    url: "https://github.com/niederme/parcel-gmail-scanner"
 ---
 
 ## 01
@@ -11,9 +17,11 @@ links: []
 - Image: `assets/images/projects/parcel-scanner/hero.jpg`
 - Alt: A magnifying glass over a barcode on a letter in an open envelope, tied with red string to a kraft parcel marked with a location pin, on an apricot background.
 
-**By the time I open Parcel, my packages are already there.**
+**New shipments show up in Parcel automatically.**
 
-I used to search Gmail for shipping emails, copy each tracking number, and add it to Parcel by hand. Now Parcel Scanner checks my inbox every hour and automatically adds new shipments, even when my Mac is asleep.
+Every hour, Parcel Scanner checks Gmail for shipping notices and adds new deliveries to [Parcel](https://parcelapp.net/). There’s no need to copy a tracking number or even open the email.
+
+The routine runs in the cloud, so it keeps working while the Mac is asleep.
 
 ## 02
 
@@ -22,12 +30,12 @@ I used to search Gmail for shipping emails, copy each tracking number, and add i
 
 **When will it get here?**
 
-I can open Parcel and see that my Fieldwork Supply order just left Edison, New Jersey. It’s due tomorrow morning between 7:30 and 11:30. I still haven’t opened the shipping email.
+Parcel shows that the Fieldwork Supply order left Edison, New Jersey, at 9:45 a.m. FedEx expects to deliver it tomorrow between 7:30 and 11:30 a.m.
 
 ## 03
 
 - Image: `assets/images/projects/parcel-scanner/closing.jpg`
-- Alt: The Parcel Scanner app icon, a parcel with a red mail envelope, above the name and the line "From Gmail to Parcel, automatically."
+- Alt: The Parcel Scanner app icon, a kraft parcel tied with red string around a sealed envelope, above the name and the line "From Gmail to Parcel, automatically."
 
 **Every store writes its shipping emails differently.**
 
