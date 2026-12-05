@@ -1,7 +1,39 @@
 # Handoff
 
-## Branch
-- `main`
+## 2026-12-04 | Shorterline gallery palette
+
+John likes the Midtown skyline idea and is reviewing the palette. In the [site Figma file](https://www.figma.com/design/KdeI4HyP59Cmr4YQjCQxQg/2026b-nieder.me-Site?node-id=200-4408), compare warm gray and red (200:4408) with the blue original (191:11165). Both are editable backgrounds only. Preview with both schedules at `/Users/niederme/.codex/visualizations/2026/12/03/01a23deb-4f64-7e73-b438-232bfc379adf/shorterline-warm-preview.png` using `assets/images/projects/shorterline/light-and-dark.png`. Await John's palette choice before integrating. No Shorterline site edits in this pass.
+
+## 2026-12-03 | Parcel Scanner
+
+The three-slide gallery is ready for John’s review on `codex/homepage-galleries` in `/Users/niederme/Repos/nieder.me/.worktrees/galleries-preview`. [Preview slide 02](http://niederstudio.tail670acd.ts.net:8001/#gallery/parcel-scanner/2) and [Figma](https://www.figma.com/design/KdeI4HyP59Cmr4YQjCQxQg/2026b-nieder.me-Site?node-id=157-13674). The illustration introduces automatic Gmail scanning, Parcel for Mac shows the result, and the closing caption explains Claude and Python. The gallery check passed and slide 02 was verified in a browser.
+
+Edit `content/galleries/parcel-scanner.md` and use the JPEGs in `assets/images/projects/parcel-scanner/`. Keep the original private screenshots out of the site and Figma. Slide 02 uses fictional shipments and a masked sample number. The watcher generates `index.html`. Await feedback on the new slide. Changes are local, with unrelated edits in the worktree.
+
+## 2026-12-03 | Resy gallery copy
+
+Read this first for the homepage caption work. John is directing edits one slide at a time. Wait for his next direction.
+
+- Use `/Users/niederme/Repos/nieder.me/.worktrees/galleries-preview` on `codex/homepage-galleries`. [Slide 01](http://niederstudio.local:8001/#gallery/resy-discovery) and [slide 02](http://niederstudio.local:8001/#gallery/resy-discovery/2) both showed the new headlines on port 8001. The gallery build check passed.
+- Edit only `content/galleries/resy-discovery.md` for this gallery. Read the current file first, as John edits it too. The watcher generates the templates in `index.html`. Never edit those by hand. If updates stall, run `node scripts/build-galleries.mjs --watch`. Leave changes uncommitted. No push or merge without John’s go-ahead.
+- Slide 01 is the setup. John approved “Expanding Resy beyond the reservation.” Keep the existing body about growth since 2014, editorial investment, and the biggest app update since launch.
+- Slide 02 is a draft awaiting John’s review. He proposed “we asked ourselves” and three questions about becoming diners’ first stop, helping them choose, and giving them a reason to return. The current draft connects that hypothesis to booking Baroo from the Los Angeles Hit List. Keep the hypothesis distinct from measured outcomes.
+- Slides 03–05 cover navigation, the monthly column, and a direct link to Resy. Leave them until John asks. [Full case study](https://nieder.me/work/resy-discovery/) for context.
+- Use a short bold headline, blank lines between paragraphs, curly quotes and apostrophes, no mid-dots or em dashes. Ground each caption in the image. Keep closing links unbolded. AIQuota and Girolle are already edited.
+
+## 2026B redesign
+
+**2026** is the current live site. **2026B** is the redesign in local preview on `codex/homepage-galleries`. Use **2026B** when referring to its future design system.
+
+The homepage, eight linkable galleries, and resume-only Work page are the references for the 2026B design system. Gallery URLs support individual slides, for example `/#gallery/girolle/3`.
+
+The public branch uses placeholders for the Daily Milly and NiederDaily screenshots. The local dev-live preview keeps the originals on `local/2026b-preview`. Keep that branch local.
+
+Before launch, reconcile the downloadable resume with the Work page (the PDF omits Hearst and gives a different start month for independent work). Girolle shows the brand deck and credits Ben for the product. Its gallery has no external link.
+
+## 2026 live site
+
+Branch `main`.
 
 ## Current Focus
 - **NiederBlog** (11ty + Sveltia static blog) shipped to staging via #137 and is live at `/2026/blog/`. Active design polish (image breakout, listing styles) ahead of the production cutover. The portfolio remains live across the homepage, work index, four case studies (Resy Discovery, Resy AI Search, AIQuota, SendMoi), and policy pages.

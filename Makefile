@@ -165,12 +165,15 @@ dev:
 		echo "Live reload on your network: $$LAN_URL"; \
 		echo "(Ctrl+C to stop)"; \
 		(sleep 0.8; open "$$LOCAL_URL/") >/dev/null 2>&1 & \
+		node scripts/build-galleries.mjs --watch & GALLERIES_PID=$$!; \
+		trap 'kill $$GALLERIES_PID 2>/dev/null' EXIT INT TERM; \
 		npx browser-sync start --server . --files '$(LIVE_FILES)' --host $(BIND) --port $$PORT_TO_USE --no-open; \
 	else \
 		echo "Serving on this Mac: $$LOCAL_URL"; \
 		echo "Serving on your network: $$LAN_URL"; \
 		echo "(Ctrl+C to stop)"; \
 		(sleep 0.8; open "$$LOCAL_URL/") >/dev/null 2>&1 & \
+		if command -v node >/dev/null 2>&1; then node scripts/build-galleries.mjs; fi; \
 		python3 scripts/serve-static.py $$PORT_TO_USE --bind $(BIND); \
 	fi
 
@@ -220,10 +223,13 @@ dev-local:
 	if [ "$$LIVE_MODE" = "1" ]; then \
 		echo "Live reload local-only: $$LOCAL_URL (Ctrl+C to stop)"; \
 		(sleep 0.8; open "$$LOCAL_URL/") >/dev/null 2>&1 & \
+		node scripts/build-galleries.mjs --watch & GALLERIES_PID=$$!; \
+		trap 'kill $$GALLERIES_PID 2>/dev/null' EXIT INT TERM; \
 		npx browser-sync start --server . --files '$(LIVE_FILES)' --host localhost --port $$PORT_TO_USE --no-open; \
 	else \
 		echo "Serving local-only: $$LOCAL_URL (Ctrl+C to stop)"; \
 		(sleep 0.8; open "$$LOCAL_URL/") >/dev/null 2>&1 & \
+		if command -v node >/dev/null 2>&1; then node scripts/build-galleries.mjs; fi; \
 		python3 scripts/serve-static.py $$PORT_TO_USE --bind localhost; \
 	fi
 
