@@ -455,6 +455,9 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .featured-projects { row-gap: 72px; }
   .home-projects { --divider-spacing: 64px; }
   .project-list { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
+}
+/* Phones and portrait tablets share one scrolling gallery, with the artwork above its caption. */
+@media (max-width: 700px), (max-width: 1199px) and (orientation: portrait) {
   .project-gallery[open] { display: flex; flex-direction: column; gap: 16px; padding: 20px 16px; overflow-y: auto; }
   .project-gallery { --gallery-grid-gutter: 12px; }
   .project-gallery .gallery-close { position: sticky; top: 0; right: auto; order: -1; align-self: end; flex: none; margin-bottom: -60px; }
@@ -466,6 +469,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .gallery-links { order: 0; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
   .gallery-images { height: clamp(145px, 32dvh, 340px); }
   .gallery-footer { gap: 8px; padding-top: 8px; }
+}
+@media (min-width: 701px) and (max-width: 1199px) and (orientation: portrait) {
+  .project-gallery[open] { padding: 24px; gap: 20px; }
+  .project-gallery .gallery-close { margin-bottom: -64px; }
+  .gallery-images { height: auto; aspect-ratio: 16 / 9; max-height: 45dvh; }
 }
 @media (max-width: 360px) {
   .gallery-sidebar-head { flex-direction: column; align-items: start; gap: 10px; padding-right: 0; }
