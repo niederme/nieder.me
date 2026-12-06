@@ -1,16 +1,14 @@
 # John Niedermeyer — Product Design & Direction
 # https://nieder.me
 
-> Portfolio of John Niedermeyer, a product design leader based in New York with
-> 20+ years shaping digital products at The New York Times, BuzzFeed, and Resy
-> (American Express Global Dining Network). Seeking a full-time Senior, Staff,
-> or Principal IC Product Design role.
+> John Niedermeyer is Design Director at Hearst Newspapers, where he shapes local
+> news products. He previously designed and led teams at The New York Times,
+> BuzzFeed, and Resy at American Express. He also builds independent apps and tools.
 
 ## Pages
 
-- [Home](https://nieder.me/): Introduction, work experience highlights, and case study promos
-- [Work Experience & Resume](https://nieder.me/work/): Full resume, case studies, and downloadable PDF resume
-- [About & Biography](https://nieder.me/about/): Background, design philosophy, and process
+- [Home](https://nieder.me/): Biography, selected design work, and independent projects
+- [Work Experience & Resume](https://nieder.me/work/): Employment history and downloadable resume
 - [Resy App Discovery Case Study](https://nieder.me/work/resy-discovery/): Evolving in-app restaurant discovery for Resy Consumer App
 - [AIQuota Case Study](https://nieder.me/work/ai-quota/): Native macOS menu bar app for tracking AI tool usage (Codex, Claude Code)
 - [Resy AI Search Case Study](https://nieder.me/work/resy-search-ai/): Intent-led restaurant search exploration using AI

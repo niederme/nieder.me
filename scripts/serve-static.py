@@ -7,6 +7,9 @@ from urllib.parse import urlsplit
 
 
 REDIRECTS = {
+    "/about": "/",
+    "/about/": "/",
+    "/about/index.html": "/",
     "/colophon": "/design-system/",
     "/colophon/": "/design-system/",
     "/colophon-style-guide": "/design-system/",

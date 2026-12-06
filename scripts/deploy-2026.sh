@@ -93,6 +93,7 @@ cat > "$STAGING_DIR/.htaccess" <<HTACCESS
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.nieder\.me$ [NC]
 RewriteRule ^ https://nieder.me%{REQUEST_URI} [R=301,L,NE]
+RewriteRule ^about(/index\.html|/)?$ ${site_path}/ [R=301,L]
 RewriteRule ^portfolio/?$ /2016/portfolio/ [R=301,L]
 RewriteRule ^portfolio/nyt-invisible-child/?$ /2016/portfolio/nyt-invisible-child/ [R=301,L]
 RewriteRule ^portfolio/buzzfeed-social-mission-control/?$ /2016/portfolio/buzzfeed-social-mission-control/ [R=301,L]

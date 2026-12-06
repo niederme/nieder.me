@@ -65,7 +65,6 @@ PY
 
 tagged_pages=(
   "index.html"
-  "about/index.html"
   "accessibility/index.html"
   "design-system/index.html"
   "privacy/index.html"

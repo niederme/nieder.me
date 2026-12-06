@@ -64,7 +64,6 @@ home_pages=(
 )
 
 one_level_pages=(
-  "about/index.html"
   "design-system/index.html"
   "work/index.html"
   "accessibility/index.html"
