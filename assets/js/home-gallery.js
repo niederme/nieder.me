@@ -158,6 +158,8 @@
       // A direct gallery visit has no homepage entry to go back to.
       history.replaceState(history.state, "", location.pathname + location.search);
       syncGallery();
+      // Reveal the card before the close handler restores focus without scrolling.
+      opener.scrollIntoView({ block: "center", behavior: "instant" });
     }
   }
 
