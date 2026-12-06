@@ -110,7 +110,8 @@ def assert_matches_home(state, label):
         fail(f"{label} should align the mobile logo vertically with the homepage shell.", state)
 
 assert_matches_home(work, "Work page")
-assert_matches_home(about, "About page")
+if about["path"] != home["path"]:
+    fail("The retired About URL should redirect to the homepage.", about)
 assert_matches_home(case_study, "Case-study page")
 
 if work.get("maskHeight") != "0px":
