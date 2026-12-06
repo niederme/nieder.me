@@ -2,27 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="/favicon.ico?v=8aef762bbe84" sizes="any" />
-    <link rel="icon" type="image/png" href="/favicon.png?v=8aef762bbe84" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=8aef762bbe84" />
-    <title>About &amp; Biography | John Niedermeyer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Static preview fallback. Deployed sites redirect before serving this file. -->
+    <meta http-equiv="refresh" content="0; url=../" />
+    <meta name="robots" content="noindex" />
+    <title>John Niedermeyer | Product Design &amp; Direction</title>
     <meta
       name="description"
-      content="Biography and background for John Niedermeyer, product design leader based in New York."
+      content="Selected design work and side projects by John Niedermeyer, Design Director at Hearst Newspapers."
     />
-    <link rel="canonical" href="https://nieder.me/about/" />
+    <link rel="canonical" href="https://nieder.me/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="About &amp; Biography | John Niedermeyer" />
+    <meta property="og:title" content="John Niedermeyer | Product Design &amp; Direction" />
     <meta
       property="og:description"
-      content="Biography and background for John Niedermeyer, product design leader based in New York."
+      content="Selected design work and side projects by John Niedermeyer, Design Director at Hearst Newspapers."
     />
-    <meta property="og:url" content="https://nieder.me/about/" />
+    <meta property="og:url" content="https://nieder.me/" />
     <meta property="og:site_name" content="John Niedermeyer" />
     <meta property="og:image" content="https://nieder.me/assets/images/og/og-image-1200x630.png" />
     <meta property="og:image:secure_url" content="https://nieder.me/assets/images/og/og-image-1200x630.png" />
@@ -32,296 +30,16 @@
     <meta property="og:image:alt" content="Preview of John Niedermeyer's product design portfolio." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="About &amp; Biography | John Niedermeyer" />
+    <meta name="twitter:title" content="John Niedermeyer | Product Design &amp; Direction" />
     <meta
       name="twitter:description"
-      content="Biography and background for John Niedermeyer, product design leader based in New York."
+      content="Selected design work and side projects by John Niedermeyer, Design Director at Hearst Newspapers."
     />
-    <meta name="twitter:url" content="https://nieder.me/about/" />
+    <meta name="twitter:url" content="https://nieder.me/" />
     <meta name="twitter:image" content="https://nieder.me/assets/images/og/og-image-1200x630.png" />
     <meta name="twitter:image:alt" content="Preview of John Niedermeyer's product design portfolio." />
-    <script>
-      (() => {
-        try {
-          const storedTheme = window.localStorage.getItem("nieder.theme");
-          const storedGrid = window.localStorage.getItem("nieder.cols-grid-visible");
-          document.documentElement.dataset.grid = storedGrid === "1" ? "visible" : "hidden";
-          if (storedTheme === "light") {
-            document.documentElement.dataset.theme = "light";
-            document.documentElement.style.colorScheme = "light";
-            const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-            if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", "light");
-          }
-        } catch (error) {
-          document.documentElement.dataset.grid = "hidden";
-          // Ignore storage access failures and keep the default state.
-        }
-      })();
-    </script>
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <script>
-      (() => {
-        const hostname = window.location.hostname;
-        const pathname = window.location.pathname;
-        const isLocalPreview =
-          hostname === "localhost" ||
-          hostname === "127.0.0.1" ||
-          hostname === "::1" ||
-          hostname.endsWith(".local") ||
-          /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(hostname);
-        const isDraftPath = pathname.startsWith("/drafts/");
-
-        if (isLocalPreview || isDraftPath) {
-          window.niederAnalyticsSuppressed = true;
-          return;
-        }
-
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function gtag() {
-          window.dataLayer.push(arguments);
-        };
-
-        const googleTag = document.createElement("script");
-        googleTag.async = true;
-        googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-DEFM9FZ25D";
-        document.head.appendChild(googleTag);
-
-        window.gtag("js", new Date());
-        window.gtag("config", "G-DEFM9FZ25D");
-      })();
-    </script>
-    <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
-    <link rel="stylesheet" href="../assets/css/navigation.css" />
   </head>
-  <body id="top" class="policy-page is-subpage about-page">
-    <div class="work-page">
-      <nav class="mobile-nav" aria-label="Primary navigation">
-        <a class="mobile-nav-anchor" href="../" aria-label="Home">
-          <span class="nav-glyph nav-glyph-home" aria-hidden="true"></span>
-          <span class="mobile-nav-label">Home</span>
-        </a>
-        <a class="mobile-nav-anchor" href="../work/" aria-label="Work">
-          <span class="nav-glyph nav-glyph-work" aria-hidden="true"></span>
-          <span class="mobile-nav-label">Work</span>
-        </a>
-        <div class="mobile-nav-toggles">
-          <button class="theme-toggle is-off" type="button" aria-pressed="false" aria-label="Switch to light mode">
-            <span class="rail-theme-icon" aria-hidden="true"></span>
-            <span class="theme-toggle-state" aria-live="polite">Off</span>
-          </button>
-          <button class="cols-toggle is-off" type="button" aria-pressed="false" aria-label="Show column grid">
-            <span class="rail-cols-icon" aria-hidden="true"></span>
-            <span class="cols-toggle-state" aria-live="polite">Off</span>
-          </button>
-        </div>
-      </nav>
-
-      <aside class="rail">
-        <a class="logo-link" href="../" aria-label="Back to homepage">
-          <img class="logo-mark" src="../assets/icons/logo-mark.svg" alt="JN monogram" />
-        </a>
-      </aside>
-
-      <nav class="global-nav" aria-label="Primary navigation">
-        <a class="global-nav-anchor" href="../" aria-label="Back to homepage">
-          <span class="nav-glyph nav-glyph-home" aria-hidden="true"></span>
-          <span class="global-nav-popover" aria-hidden="true">Home</span>
-        </a>
-        <a class="global-nav-anchor" href="../work/" aria-label="Work">
-          <span class="nav-glyph nav-glyph-work" aria-hidden="true"></span>
-          <span class="global-nav-popover" aria-hidden="true">Work Experience &amp; Resume</span>
-        </a>
-        <div class="rail-controls-panel">
-          <button class="theme-toggle is-off" type="button" aria-pressed="false" aria-label="Switch to light mode">
-            <span class="rail-theme-icon" aria-hidden="true"></span>
-            <span class="theme-toggle-state" aria-live="polite">Off</span>
-          </button>
-          <button class="cols-toggle is-off" type="button" aria-pressed="false" aria-label="Show column grid">
-            <span class="rail-cols-icon" aria-hidden="true"></span>
-            <span class="cols-toggle-state" aria-live="polite">Off</span>
-          </button>
-        </div>
-      </nav>
-
-      <main class="work-article">
-        <div class="work-grid-overlay" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <a class="mobile-logo-link" href="../" aria-label="Back to homepage">
-          <img class="mobile-logo-mark" src="../assets/icons/logo-mark.svg" alt="JN monogram" />
-        </a>
-
-        <section class="work-index-header" aria-labelledby="about-title">
-          <div class="rule"></div>
-          <div class="work-index-header-copy">
-            <h1 id="about-title">About</h1>
-            <h2>&amp; Biography</h2>
-          </div>
-        </section>
-
-        <section class="work-article-grid" aria-labelledby="about-sections-title">
-          <h3 id="about-sections-title" class="visually-hidden">About and biography for John Niedermeyer</h3>
-
-          <aside class="work-article-meta case-study-block case-study-block-meta" aria-label="Biography details">
-            <div class="work-article-meta-card">
-              <p class="work-article-meta-label">Based</p>
-              <p class="work-article-meta-value">New York City</p>
-            </div>
-            <div class="work-article-meta-card">
-              <p class="work-article-meta-label">Focus</p>
-              <p class="work-article-meta-value">Product design, direction, and brand-informed digital experiences</p>
-            </div>
-            <div class="work-article-meta-card">
-              <p class="work-article-meta-label">Background</p>
-              <p class="work-article-meta-value">Startups, newsrooms, enterprise platforms, and independent product work</p>
-            </div>
-            <div class="work-article-meta-card">
-              <p class="work-article-meta-label">Availability</p>
-              <p class="work-article-meta-value">Seeking a Senior, Staff, or Principal IC Product Design role</p>
-            </div>
-          </aside>
-
-          <div class="about-intro">
-            <p class="about-lede">
-              As a Product Design leader based in New York the past two decades, I’ve shaped products and brands
-              across startups, newsrooms, and scaled platforms, including nearly eight years at The New York Times
-              and, most recently, as Principal Designer at Resy, where I worked across the full product suite from
-              consumer to operator.
-            </p>
-            <p class="about-lede">
-              I’ve spent my career in the fuzzy overlap between product, editorial, brand, and implementation:
-              evolving brands, shaping experiences, and understanding how they’re built. Along the way, I’ve moved
-              between Individual Contributor and People Leadership roles, helping teams build trust, alignment, and
-              shared ownership.
-            </p>
-          </div>
-
-          <figure class="about-portrait">
-            <img
-              src="../assets/images/about/portrait_3_4_hp5_2400h.jpg"
-              alt="Black-and-white portrait of John Niedermeyer"
-              width="1600"
-              height="2400"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="case-study-caption">The author, shot digitally and processed with nostalgia.</figcaption>
-          </figure>
-
-          <article class="about-body">
-            <section class="work-article-section">
-              <h2>Philosophy</h2>
-              <p>
-                The best teams I’ve worked on shared ownership across disciplines. Designers contributed product
-                ideas, Engineers shaped the user experience, and Product Managers influenced the craft. Titles
-                mattered less than curiosity, trust, and a shared commitment to making the work better. I’ve found
-                that the strongest products emerge from the same conditions: clear thinking, thoughtful collaboration,
-                and a willingness to stay close to both the people using a product, and the people building it.
-              </p>
-            </section>
-
-            <section class="work-article-section">
-              <h2>Process</h2>
-              <p>
-                Years ago, I helped develop a
-                <a href="https://medium.com/buzzfeed-design/introducing-buzzfeeds-design-process-4fefbdcd83ea" target="_blank" rel="noopener noreferrer">design
-                process at BuzzFeed</a> built around defining problems, exploring
-                possibilities, refining solutions, building, and learning from what shipped. I still work that way
-                today, though less as a framework and more as a reminder that good design is iterative. The goal isn’t
-                to follow a process perfectly: it’s to learn quickly, make progress visible, and keep improving the
-                work.
-              </p>
-            </section>
-
-            <section class="work-article-section" id="today">
-              <h2>Today</h2>
-              <p>
-                Right now, I’m working independently while exploring what’s next. I’m drawn to complex product
-                ecosystems, collaborative teams, and environments where design can influence not just the interface,
-                but the strategy and systems behind it. The work is important, but so are the people doing it.
-              </p>
-            </section>
-
-            <p class="about-recirc-wrap">
-              <a class="work-index-card-cta" href="../work/">
-                Work Experience &amp; Resume
-                <img src="../assets/icons/arrow-case-study-red.svg" alt="" aria-hidden="true" />
-              </a>
-            </p>
-          </article>
-        </section>
-
-        <footer class="site-footer" aria-label="Site footer">
-          <div class="rule"></div>
-          <div class="site-footer-grid">
-            <div class="site-footer-brand">
-              <p class="site-footer-name">John Niedermeyer</p>
-              <p class="site-footer-role">Product Design &amp; Direction</p>
-              <nav class="site-footer-connect" aria-label="Connect links">
-                <ul class="site-footer-social">
-                  <li>
-                    <a href="https://chatgpt.com/?hints=search&amp;prompt=Who%20is%20John%20Niedermeyer%2C%20designer%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about John" title="Ask ChatGPT about John">
-                      <span class="social-icon social-icon-chatgpt" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                      <span class="social-icon social-icon-github" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.linkedin.com/in/niederme/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                      <span class="social-icon social-icon-linkedin" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://x.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                      <span class="social-icon social-icon-x" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://instagram.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                      <span class="social-icon social-icon-instagram" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a data-email-link aria-label="Send email">
-                      <span class="social-icon social-icon-email" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                </ul>
-              </nav>
-              <p class="site-footer-meta">© 2026 John Niedermeyer</p>
-              <p class="site-footer-utility-links">
-                <a href="../accessibility/">Accessibility</a>
-                <a href="../privacy/">Privacy</a>
-              </p>
-            </div>
-
-            <nav class="site-footer-column site-footer-column-site" aria-label="Site sections">
-              <h3>Site</h3>
-              <ul class="site-footer-links">
-                <li><a href="../">Home</a></li>
-                <li><a href="../work/">Work Experience &amp; Resume</a></li>
-                <li><a href="../about/" aria-current="page">About &amp; Biography</a></li>
-                <li><a href="../design-system/">Design System</a></li>
-              </ul>
-            </nav>
-
-            <nav class="site-footer-column site-footer-column-work" aria-label="Case studies sitemap">
-              <h3>Case Studies</h3>
-              <ul class="site-footer-links">
-                <li><a href="../work/resy-discovery/">Resy App Discovery</a></li>
-                <li><a href="../work/ai-quota/">AIQuota for macOS</a></li>
-                <li><a href="../work/resy-search-ai/">Resy AI Exploration</a></li>
-                <li><a href="../work/sendmoi/">SendMoi for iOS &amp; macOS</a></li>
-              </ul>
-            </nav>
-          </div>
-        </footer>
-      </main>
-    </div>
-    <script src="../assets/js/main.js" defer></script>
+  <body>
+    <a href="../">John Niedermeyer’s homepage</a>
   </body>
 </html>
