@@ -70,8 +70,15 @@
     copy.scrollTop = 0;
     updateCopyEdges();
     counter.textContent = [index + 1, slides.length].map(n => String(n).padStart(2, "0")).join(" / ");
+    // Disabling the focused arrow can drop keyboard focus out of the dialog.
+    const focused = document.activeElement;
     previous.disabled = index === 0;
     next.disabled = index === slides.length - 1;
+    if (focused === next && next.disabled && !previous.disabled) {
+      previous.focus({ preventScroll: true });
+    } else if (focused === previous && previous.disabled && !next.disabled) {
+      next.focus({ preventScroll: true });
+    }
     // Reveal the selection within the strip without moving the description or the page.
     const selectedThumb = slides[index].thumbnail;
     if (selectedThumb) {
