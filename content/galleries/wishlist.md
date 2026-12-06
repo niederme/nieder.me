@@ -4,8 +4,6 @@ slug: "wishlist"
 subheading: "Design & engineering, 2026"
 cover: null
 links:
-  - label: "nieder.me/wishlist"
-    url: "wishlist/"
   - label: "GitHub"
     url: "https://github.com/niederme/raindrop-wishlist"
 ---
