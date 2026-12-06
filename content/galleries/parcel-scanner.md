@@ -8,8 +8,6 @@ links:
     url: "https://parcelapp.net/"
   - label: "API docs"
     url: "https://parcelapp.net/help/api-add-delivery.html"
-  - label: "GitHub (private)"
-    url: "https://github.com/niederme/parcel-gmail-scanner"
 ---
 
 ## 01

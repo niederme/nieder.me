@@ -1,4 +1,7 @@
 /* Homepage and project galleries */
+.home { --link-accent: var(--accent); }
+/* Small text needs more contrast, including over the gallery link hover tint. */
+:root[data-theme="light"] .home { --link-accent: #c82920; }
 .home .content {
   --grid-gutter: 40px;
   display: block;
@@ -26,7 +29,7 @@
 }
 .home-intro strong { font-weight: 700; }
 .home-intro a, .gallery-info p a {
-  color: var(--accent);
+  color: var(--link-accent);
   font-weight: 700;
   text-decoration: none;
 }
@@ -34,7 +37,7 @@
 /* Caption links use the site's prose link style (work and about pages):
    accent text, with a thin underline that fades in on hover or focus. */
 .gallery-caption a {
-  color: var(--accent);
+  color: var(--link-accent);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .16em;
@@ -123,14 +126,14 @@
 }
 .project:focus-visible { outline: none; }
 body:not(.gallery-pointer-input) .project:focus-visible strong {
-  color: var(--accent);
+  color: var(--link-accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: .2em;
 }
 body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity: 1; }
 @media (hover: hover) {
-  .project:hover strong { color: var(--accent); }
+  .project:hover strong { color: var(--link-accent); }
   .project:hover strong::after { opacity: 1; }
 }
 .new-badge {
@@ -337,7 +340,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   gap: .2em;
   position: relative;
   isolation: isolate;
-  color: var(--accent);
+  color: var(--link-accent);
   font-size: var(--gallery-subhead-size);
   line-height: 1.4;
   font-weight: 500;
