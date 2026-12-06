@@ -6,7 +6,7 @@
   const heading = dialog.querySelector("h2");
   const description = dialog.querySelector(".gallery-description");
   const subhead = dialog.querySelector(".gallery-subhead");
-  const links = dialog.querySelector(".gallery-sidebar > .gallery-links");
+  const links = dialog.querySelector(".gallery-sidebar-copy > .gallery-links");
   const images = dialog.querySelector(".gallery-images");
   const footer = dialog.querySelector(".gallery-footer");
   const thumbs = dialog.querySelector(".gallery-thumbs");
@@ -36,7 +36,7 @@
   thumbs.addEventListener("scroll", updateThumbEdges, { passive: true });
   new ResizeObserver(updateThumbEdges).observe(thumbs);
 
-  // Fade the caption at whichever edge has more to scroll to (the same treatment as Shorterline's schedule).
+  // Fade the links and caption at whichever edge has more to scroll to (the same treatment as Shorterline's schedule).
   const copy = dialog.querySelector(".gallery-sidebar-copy");
   function updateCopyEdges() {
     copy.classList.toggle("up", copy.scrollTop > 1);
@@ -45,6 +45,7 @@
   copy.addEventListener("scroll", updateCopyEdges, { passive: true });
   const copyObserver = new ResizeObserver(updateCopyEdges);
   copyObserver.observe(copy);
+  copyObserver.observe(links);
   copyObserver.observe(dialog.querySelector(".gallery-caption"));
   copyObserver.observe(description);
 
@@ -99,7 +100,7 @@
     opener = link;
     headerIcon.replaceChildren(...icon.cloneNode(true).children);
     heading.textContent = name;
-    // The subheading and links sit under the title, above the scrolling caption.
+    // The subheading stays with the title. Project links scroll with the caption.
     const info = content.querySelector(".gallery-info");
     const infoSubhead = info.querySelector(".gallery-subhead");
     const infoLinks = info.querySelector(".gallery-links");
