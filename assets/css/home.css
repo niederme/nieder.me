@@ -243,12 +243,12 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   padding-inline-end: 12px;
 }
 .gallery-sidebar-copy {
-    flex: 0 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: auto;
-  scrollbar-gutter: stable;
-  margin-inline-end: -12px;
-  padding: 0 24px 4px 3px;
+  margin: 16px 12px 0 3px;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
 }
@@ -263,10 +263,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   mask-image: linear-gradient(transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent);
 }
 .gallery-sidebar-copy.up { --ft: 44px; }
-/* The gap under the subheading sits outside the scroller, so scrolled text fades out below it. */
-.gallery-sidebar-copy { margin-top: 24px; }
 .gallery-sidebar-copy.down { --fb: 44px; }
-/* Title, subheading and links stay at the top; only the caption below them scrolls. */
+/* The title and subheading stay above the scrolling links and caption. */
 .gallery-sidebar-head {
   /* The icon pairs with the title line only, at twice the title size, and the subheading runs full width below. */
   --gallery-icon-size: calc(var(--gallery-title-size) * 2);
@@ -309,11 +307,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 @media (min-width: 1600px) and (min-height: 960px) {
   .project-gallery {
     --sidebar-width: 400px;
+    --gallery-links-gap: 32px;
     --gallery-title-size: var(--type-2xl);
     --gallery-subhead-size: var(--type-md);
     --gallery-caption-size: var(--type-lg);
   }
-  .gallery-sidebar-copy { margin-top: 32px; }
 }
 @media (min-width: 2240px) and (min-height: 1250px) {
   .project-gallery {
@@ -325,13 +323,13 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 }
 .gallery-info p + p { margin-top: 12px; }
 .gallery-counter { color: var(--footer-meta); }
-/* Project links: one plain row under the subheading, set off by a hairline rule, outside the scrolling caption. */
-.gallery-sidebar > .gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 12px 0 3px; padding-top: 14px; border-top: 1px solid var(--line); }
-.gallery-sidebar > .gallery-links:empty { display: none; }
-/* iPad-sized and short windows: a little more air around the rule above the links. */
+.gallery-links { flex: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: var(--gallery-links-gap, 24px); }
+.gallery-links:empty { display: none; }
 @media (max-width: 1376px), (max-height: 860px) {
-  .gallery-sidebar > .gallery-links { gap: 10px 24px; margin-top: 16px; padding-top: 16px; }
+  .gallery-sidebar-copy { padding-top: 16px; }
+  .gallery-links { row-gap: 10px; }
 }
+.gallery-sidebar-copy:where(:has(.gallery-links:empty)) { margin-top: 24px; padding-top: 0; border: 0; }
 .gallery-links a {
   display: inline-flex;
   align-items: center;
@@ -406,7 +404,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
 /* Captions can run to more than one paragraph, spaced by about a line. */
 .gallery-caption-text p + p { margin-top: .8em; }
 /* Tall windows on big screens (a portrait monitor, or a desktop window taller than it is wide): give the slide
-   the full width, with the caption below in two columns (title and links, then the slide copy) and the
+   the full width, with the caption below in two columns (title, then links and slide copy) and the
    thumbnails at the bottom. Wide desktops, iPad and phones keep the side-by-side layout. */
 @media (min-width: 1200px) and (max-aspect-ratio: 1/1) {
   /* The caption has a full-width row to itself here, so give the slide copy the larger body size. */
@@ -426,14 +424,12 @@ html:has(.project-gallery[open]) { overflow: hidden; }
     grid-area: caption;
     display: grid;
     grid-template-columns: minmax(0, var(--sidebar-width)) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
     column-gap: 48px;
     align-self: start;
     padding-inline-end: 0;
   }
   .gallery-sidebar-head { grid-area: 1 / 1; }
-  .gallery-sidebar > .gallery-links { grid-area: 2 / 1; align-self: start; }
-  .gallery-sidebar-copy { grid-area: 1 / 2 / 3 / 3; max-width: 44em; margin-top: 0; max-height: 32vh; }
+  .gallery-sidebar-copy { grid-area: 1 / 2; max-width: 44em; margin: 0; padding-top: 0; border: 0; max-height: 32vh; }
 }
 @media (min-width: 2240px) and (min-height: 1250px) and (max-aspect-ratio: 1/1) {
   .project-gallery { --gallery-caption-size: var(--type-xl); }
@@ -464,7 +460,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .gallery-stage { order: 1; padding: 0; flex: none; }
   .gallery-caption { order: 2; margin: 0; }
   .gallery-description { order: 3; margin-top: 0; }
-  .gallery-sidebar > .gallery-links { order: 0; margin: 0; padding-top: 14px; }
+  .gallery-links { order: 0; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
   .gallery-images { height: clamp(145px, 32dvh, 340px); }
   .gallery-footer { gap: 8px; padding-top: 8px; }
 }
