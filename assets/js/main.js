@@ -530,11 +530,8 @@ if (themeToggles.length > 0) {
     themeToggles.forEach((toggle) => {
       toggle.classList.toggle("is-on", isLight);
       toggle.classList.toggle("is-off", !isLight);
+      // One fixed name plus aria-pressed, so screen readers hear "Light mode, pressed".
       toggle.setAttribute("aria-pressed", String(isLight));
-      toggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-      );
       const state = toggle.querySelector(".theme-toggle-state");
       if (state) state.textContent = isLight ? "On" : "Off";
     });
@@ -573,10 +570,6 @@ if (colsToggles.length > 0) {
       toggle.classList.toggle("is-on", visible);
       toggle.classList.toggle("is-off", !visible);
       toggle.setAttribute("aria-pressed", String(visible));
-      toggle.setAttribute(
-        "aria-label",
-        visible ? "Hide column grid" : "Show column grid"
-      );
       const state = toggle.querySelector(".cols-toggle-state");
       if (state) state.textContent = visible ? "On" : "Off";
     });

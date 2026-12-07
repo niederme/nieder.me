@@ -280,8 +280,8 @@
     row-gap: 0;
   }
   .home-footer-info { align-items: center; column-gap: 12px; }
-  .home-footer-info,
-  .home-footer .site-footer-social { justify-content: center; }
+  /* Left-aligned like the page above. The 44px tap targets inset each icon 11px, so pull the row back to the text edge. */
+  .home-footer .site-footer-social { justify-content: flex-start; margin-left: -11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

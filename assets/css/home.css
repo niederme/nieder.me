@@ -228,11 +228,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: color-mix(in srgb, var(--fg) 8%, var(--bg));
-  font-size: 27px;
-  line-height: 1;
-  font-weight: 300;
 }
+.gallery-close img { width: 26px; filter: var(--nav-icon-filter); }
 .gallery-close:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
