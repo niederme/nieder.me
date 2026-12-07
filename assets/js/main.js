@@ -530,13 +530,9 @@ if (themeToggles.length > 0) {
     themeToggles.forEach((toggle) => {
       toggle.classList.toggle("is-on", isLight);
       toggle.classList.toggle("is-off", !isLight);
+      // A fixed name with aria-pressed carrying the state: screen readers
+      // announce "Light mode, toggle button, pressed / not pressed".
       toggle.setAttribute("aria-pressed", String(isLight));
-      toggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-      );
-      const state = toggle.querySelector(".theme-toggle-state");
-      if (state) state.textContent = isLight ? "On" : "Off";
     });
 
     if (persist) {
