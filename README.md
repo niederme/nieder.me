@@ -226,7 +226,7 @@ The script:
 - stages a temporary copy of `index.html` and `assets/`
 - includes allowlisted top-level sections when present
 - generates a fresh `sitemap.xml` directly in the temporary staging tree
-- generates `.htaccess` with the canonical-host redirect (`www.nieder.me` → `nieder.me`), the legacy About redirect to the homepage, `/portfolio/*` → `/2016/portfolio/*` redirects, `/work/somm-ai/` and `/resy-ai-demo.html` → `/work/resy-search-ai/`, `/sendmoi/*` and `/mailmoi/*` → `send.moi`, the `/colophon`, `/colophon-style-guide`, and `/styleguide` → `/design-system/` redirects, and the env-aware `ErrorDocument 404` directive (so staging serves `/2026b/404.html`)
+- generates `.htaccess` with the canonical-host redirect (`www.nieder.me` → `nieder.me`), the legacy About redirect to the homepage, `/portfolio/*` → `/2016/portfolio/*` redirects, `/work/somm-ai/` and `/resy-ai-demo.html` → `/work/resy-search-ai/`, `/sendmoi/{privacy,terms,accessibility}` and `/mailmoi/*` → `send.moi`, the gallery clean paths (`/<path>/` and `/<path>/<n>` serve `share/<path>.html`, and old `/?gallery=` links redirect; see `docs/gallery-urls.md`), the `/colophon`, `/colophon-style-guide`, and `/styleguide` → `/design-system/` redirects, and the env-aware `ErrorDocument 404` directive (so staging serves `/2026b/404.html`)
 - rewrites `404.html` asset paths to match the deploy prefix (staging vs prod)
 - excludes `drafts/`
 - rewrites the staged homepage site URL

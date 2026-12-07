@@ -91,9 +91,23 @@ if [[ "$error_document_path" != /* ]]; then
 fi
 design_system_redirect_path="${site_path}/design-system/"
 styleguide_redirect_path="${site_path}/design-system/#principles"
-# Gallery links are /?gallery=<slug>. Serve that gallery's share page (the homepage
-# with the gallery's title and social image) so link previews show the gallery.
-gallery_slugs="$(find share -maxdepth 1 -name '*.html' -exec basename {} .html \; 2>/dev/null | sort | paste -sd '|' -)"
+# Galleries live at /<path>/ and /<path>/<n> (docs/gallery-urls.md). Both serve the
+# gallery's share page (the homepage with the gallery's title and social image),
+# which opens the gallery and slide. share/routes.json maps each gallery's slug to
+# its path, so old /?gallery=<slug> links can be sent to the new address.
+gallery_paths="$(python3 -c 'import json,sys; print("|".join(r["path"] for r in json.load(open(sys.argv[1]))))' share/routes.json)"
+gallery_legacy_rules="$(python3 - share/routes.json "$site_path" <<'PY'
+import json
+import sys
+
+routes = json.load(open(sys.argv[1]))
+site_path = sys.argv[2]
+for route in routes:
+    # Keep the query: the gallery script reads ?slide=n, then tidies the address.
+    print(f"RewriteCond %{{QUERY_STRING}} (^|&)gallery={route['slug']}(&|$)")
+    print(f"RewriteRule ^(index\\.html)?$ {site_path}/{route['path']}/ [R=301,L]")
+PY
+)"
 cat > "$STAGING_DIR/.htaccess" <<HTACCESS
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.nieder\.me$ [NC]
@@ -104,7 +118,6 @@ RewriteRule ^portfolio/nyt-invisible-child/?$ /2016/portfolio/nyt-invisible-chil
 RewriteRule ^portfolio/buzzfeed-social-mission-control/?$ /2016/portfolio/buzzfeed-social-mission-control/ [R=301,L]
 RewriteRule ^work/somm-ai/?$ ${site_path}/work/resy-search-ai/ [R=301,L]
 RewriteRule ^resy-ai-demo\.html$ ${site_path}/work/resy-search-ai/ [R=301,L]
-RewriteRule ^sendmoi/?$ https://send.moi/ [R=301,L,NE]
 RewriteRule ^sendmoi/(accessibility|privacy|terms)/?$ https://send.moi/\$1/ [R=301,L,NE]
 RewriteRule ^mailmoi/?$ https://send.moi/ [R=301,L,NE]
 RewriteRule ^mailmoi/(accessibility|privacy|terms)/?$ https://send.moi/\$1/ [R=301,L,NE]
@@ -112,9 +125,11 @@ RewriteRule ^colophon/?$ ${design_system_redirect_path} [R=301,L]
 RewriteRule ^colophon-style-guide/?$ ${design_system_redirect_path} [R=301,L]
 RewriteRule ^styleguide/?$ ${styleguide_redirect_path} [R=301,L,NE]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^share/([a-z0-9-]+)\.html$ ${site_path}/?gallery=\$1 [R=301,L]
-RewriteCond %{QUERY_STRING} (^|&)gallery=(${gallery_slugs:-none})(&|$)
-RewriteRule ^(index\.html)?$ ${site_path}/share/%2.html [L]
+RewriteRule ^share/(${gallery_paths:-none})\.html$ ${site_path}/\$1/ [R=301,L]
+${gallery_legacy_rules}
+RewriteRule ^(${gallery_paths:-none})$ ${site_path}/\$1/ [R=301,L]
+RewriteRule ^(${gallery_paths:-none})/([0-9]+)/$ ${site_path}/\$1/\$2 [R=301,L]
+RewriteRule ^(${gallery_paths:-none})/([0-9]+)?$ ${site_path}/share/\$1.html [L]
 ErrorDocument 404 ${error_document_path}
 HTACCESS
 for file in "${ROOT_PUBLIC_FILES[@]}"; do

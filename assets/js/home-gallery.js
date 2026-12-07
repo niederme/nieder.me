@@ -19,20 +19,35 @@
   let index = 0;
   let opener;
 
-  // Galleries live at ?gallery=slug&slide=n. Link-preview crawlers never see a #fragment,
-  // so the query form lets the server hand them each gallery's own preview image.
-  function galleryUrl(slug, number) {
-    return location.pathname + "?gallery=" + slug + (number > 1 ? "&slide=" + number : "");
+  // Galleries live at clean paths: /<path>/ for the first slide and /<path>/<n> for the others,
+  // under whatever folder serves the homepage (/, /2026b/, a local preview). See docs/gallery-urls.md.
+  // The page's <base> is that folder, and each project card links to its gallery's path.
+  const basePath = new URL(document.baseURI).pathname;
+  const galleryPath = link => new URL(link.href).pathname.slice(basePath.length).replace(/\/$/, "");
+
+  function galleryUrl(link, number) {
+    return basePath + galleryPath(link) + "/" + (number > 1 ? number : "");
   }
 
   function currentRoute() {
-    // Old #gallery/slug/n links still work; they're rewritten to the query form.
-    const legacy = location.hash.match(/^#gallery\/([\w-]+)(?:\/(\d+))?$/);
-    if (legacy) {
-      history.replaceState(history.state, "", galleryUrl(legacy[1], Number(legacy[2] || 1)));
-    }
+    const bySlug = slug => projectLinks.find(link => link.dataset.project === slug || galleryPath(link) === slug);
+    let route;
+    // Older links still work and are rewritten to the clean path: /?gallery=slug&slide=n and #gallery/slug/n.
+    const legacyHash = location.hash.match(/^#gallery\/([\w-]+)(?:\/(\d+))?$/);
     const params = new URLSearchParams(location.search);
-    return { slug: params.get("gallery"), slide: Number(params.get("slide") || 1) };
+    if (legacyHash) {
+      route = { link: bySlug(legacyHash[1]), slide: Number(legacyHash[2] || 1), legacy: true };
+    } else if (params.has("gallery")) {
+      route = { link: bySlug(params.get("gallery")), slide: Number(params.get("slide") || 1), legacy: true };
+    } else {
+      const path = location.pathname.startsWith(basePath) ? location.pathname.slice(basePath.length) : "";
+      const match = path.match(/^([\w-]+)\/?(?:(\d+)\/?)?$/);
+      route = { link: match && projectLinks.find(link => galleryPath(link) === match[1]), slide: Number(match?.[2] || 1) };
+    }
+    if (route.legacy && route.link) {
+      history.replaceState(history.state, "", galleryUrl(route.link, route.slide));
+    }
+    return route;
   }
 
   // Dialog autofocus and focus restoration can match :focus-visible after a touch.
@@ -105,7 +120,8 @@
       else if (item.left < strip.left + 14) thumbs.scrollLeft += item.left - strip.left - 14;
       updateThumbEdges();
     }
-    const url = galleryUrl(opener.dataset.project, index + 1);
+    // Out-of-range slide numbers (/girolle/0, /girolle/99) land on the nearest slide, and the address follows.
+    const url = galleryUrl(opener, index + 1);
     if (location.pathname + location.search + location.hash !== url) history.replaceState(history.state, "", url);
   }
 
@@ -157,7 +173,7 @@
 
   function syncGallery() {
     const route = currentRoute();
-    const link = projectLinks.find(link => link.dataset.project === route.slug);
+    const link = route.link;
     if (link) {
       if (!dialog.open || opener !== link) openGallery(link);
       const number = Math.max(1, Math.min(slides.length, route.slide || 1));
@@ -172,7 +188,7 @@
       history.back();
     } else {
       // A direct gallery visit has no homepage entry to go back to.
-      history.replaceState(null, "", location.pathname);
+      history.replaceState(null, "", basePath);
       syncGallery();
       // Reveal the card before the close handler restores focus without scrolling.
       opener.scrollIntoView({ block: "center", behavior: "instant" });
@@ -183,7 +199,7 @@
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.pushState({ galleryFromHome: link.dataset.project }, "", galleryUrl(link.dataset.project, 1));
+      history.pushState({ galleryFromHome: link.dataset.project }, "", galleryUrl(link, 1));
       syncGallery();
     });
   });

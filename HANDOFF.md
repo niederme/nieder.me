@@ -25,7 +25,7 @@ Read this first for the homepage caption work. John is directing edits one slide
 
 **2026** is the current live site. **2026B** is the redesign in local preview on `codex/homepage-galleries`. Use **2026B** when referring to its future design system.
 
-The homepage, eight linkable galleries, and resume-only Work page are the references for the 2026B design system. Gallery URLs support individual slides, for example `/?gallery=girolle&slide=3` (old `/#gallery/girolle/3` links redirect in the browser). Each gallery also gets a generated `share/<slug>.html` homepage copy with its own preview image, served for `?gallery=` URLs by the deploy .htaccess.
+The homepage, eight linkable galleries, and resume-only Work page are the references for the 2026B design system. Gallery URLs are clean paths, for example `/girolle/` and `/girolle/3` (see `docs/gallery-urls.md`). Old `/?gallery=girolle&slide=3` and `/#gallery/girolle/3` links still work. Each gallery gets a generated `share/<path>.html` homepage copy with its own preview image, served for its paths by the deploy .htaccess and the dev servers.
 
 The public branch uses placeholders for the Daily Milly and NiederDaily screenshots. The local dev-live preview keeps the originals on `local/2026b-preview`. Keep that branch local.
 
