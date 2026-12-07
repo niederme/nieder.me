@@ -7,6 +7,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
+import re
 from pathlib import Path
 
 
@@ -24,6 +25,11 @@ def is_excluded(path: Path) -> bool:
 def is_redirect(path: Path) -> bool:
   contents = path.read_text(encoding="utf-8")
   return 'http-equiv="refresh"' in contents.lower()
+
+
+def is_noindex(path: Path) -> bool:
+  contents = path.read_text(encoding="utf-8").lower()
+  return re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', contents) is not None
 
 
 def page_url(path: Path, site_url: str) -> str:
@@ -58,7 +64,7 @@ def lastmod(path: Path) -> str:
 def discover_pages(site_url: str) -> list[tuple[str, str]]:
   pages: list[tuple[str, str]] = []
   for path in sorted(ROOT.rglob("index.html")):
-    if is_excluded(path) or is_redirect(path):
+    if is_excluded(path) or is_redirect(path) or is_noindex(path):
       continue
     pages.append((page_url(path, site_url), lastmod(path)))
   return pages

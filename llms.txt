@@ -2,14 +2,26 @@
 # https://nieder.me
 
 > John Niedermeyer is Design Director at Hearst Newspapers, where he shapes local
-> news products. He previously designed and led teams at The New York Times,
-> BuzzFeed, and Resy at American Express. He also builds independent apps and tools.
+> news products with the designers who make them. He previously designed and led
+> teams at The New York Times, BuzzFeed, and Resy at American Express. He also
+> builds independent apps and tools.
 
 ## Pages
 
-- [Home](https://nieder.me/): Biography, selected design work, and independent projects
+- [Home](https://nieder.me/): Biography, selected work, and independent projects, each with an image gallery
 - [Work Experience & Resume](https://nieder.me/work/): Employment history and downloadable resume
-- [Resy App Discovery Case Study](https://nieder.me/work/resy-discovery/): Evolving in-app restaurant discovery for Resy Consumer App
-- [AIQuota Case Study](https://nieder.me/work/ai-quota/): Native macOS menu bar app for tracking AI tool usage (Codex, Claude Code)
-- [Resy AI Search Case Study](https://nieder.me/work/resy-search-ai/): Intent-led restaurant search exploration using AI
-- [SendMoi Case Study](https://nieder.me/work/sendmoi/): iOS & macOS app designed and built with Codex and Claude Code
+
+## Selected work
+
+- [AIQuota](https://aiquota.app): A heads-up view of Claude and Codex usage on Mac, iPhone, and iPad. Design and engineering. Source on [GitHub](https://github.com/niederme/ai-quota)
+- [Girolle](https://girolleapp.com/enter): Brand identity and design system for a restaurant operating system built by chefs
+- Resy App Discovery: In-app restaurant discovery for the Resy consumer app on iOS, Android, and web. Product design
+- [SendMoi](https://send.moi): A share utility for emailing yourself links on iPhone, iPad, and Mac. Design and engineering
+
+## Projects
+
+- [Note Ferry](https://github.com/niederme/note-ferry): A Mac app that turns any text into notes formatted for Apple Notes, with an optional summary
+- Parcel Scanner: Finds shipping notices in Gmail and adds new deliveries to the Parcel app
+- Daily Milly: A family hub that brings scattered school data together, with a daily email
+- [NiederDaily](https://github.com/niederme/NiederDaily): A personal morning briefing email from Calendar, Reminders, Photos, weather, and the news
+- [Shorterline](https://shorterline.nieder.me/): A pocket bus schedule for Coach USA ShortLine riders

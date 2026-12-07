@@ -133,7 +133,7 @@ def prefix_root_url(match):
     return f'{attr}="{prefix}{url}"'
 
 html = re.sub(r'(href|src)="(/(?:assets|favicon|apple-touch-icon)[^"]*)"', prefix_root_url, html)
-html = re.sub(r'(href)="(/(?:work|about|design-system)/?)"', prefix_root_url, html)
+html = re.sub(r'(href)="(/(?:work|about|design-system|accessibility|privacy)/?)"', prefix_root_url, html)
 html = html.replace('href="/"', f'href="{prefix}/"')
 path.write_text(html)
 PY
