@@ -20,7 +20,7 @@ NiederDaily is a personal briefing delivered by email each morning. It opens wit
 ## 02
 
 - Image: `assets/images/projects/niederdaily/mobile.jpg`
-- Alt: Three iPhones show the same email scrolled from the morning briefing to reminders, deliveries, and a snowy photo of Bow Bridge in Central Park.
+- Alt: Three iPhones show the same email scrolled from the morning briefing to reminders, deliveries, and a photo of a bronze statue reaching into a blue sky.
 
 **“Take the library books with you.”**
 
@@ -31,7 +31,7 @@ Claude draws on Calendar, Reminders, and the forecast to suggest what to bring a
 ## 03
 
 - Image: `assets/images/projects/niederdaily/archive.jpg`
-- Alt: A photo of Midtown Manhattan and John Niedermeyer’s tweet about Mailplane adding support for Gmail’s colored labels, both from December 4, 2007.
+- Alt: An On This Day photo of a bronze statue reaching into a blue sky from November 21, 2016, above John Niedermeyer’s tweet “watching the cats play” from November 21, 2007.
 
 **Two hours apart, nineteen years ago.**
 
