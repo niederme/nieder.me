@@ -93,20 +93,25 @@
     </script>
     <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
     <link rel="stylesheet" href="../assets/css/navigation.css" />
-    <link rel="stylesheet" href="wishlist.css?v=15" />
+    <link rel="stylesheet" href="wishlist.css?v=16" />
   </head>
-  <body id="top" class="wishlist-page is-subpage">
+  <body id="top" class="wishlist-page is-subpage portfolio-page portfolio-subpage">
     <div class="work-page">
-      <nav class="mobile-nav" aria-label="Primary navigation">
-        <a class="mobile-nav-anchor" href="../" aria-label="Home">
-          <span class="nav-glyph nav-glyph-home" aria-hidden="true"></span>
-          <span class="mobile-nav-label">Home</span>
+      <aside class="rail">
+        <a class="logo-link" href="../" aria-label="Back to homepage">
+          <img class="logo-mark" src="../assets/icons/logo-mark.svg" alt="JN monogram" />
         </a>
-        <a class="mobile-nav-anchor" href="../work/" aria-label="Work">
-          <span class="nav-glyph nav-glyph-work" aria-hidden="true"></span>
-          <span class="mobile-nav-label">Work</span>
-        </a>
-        <div class="mobile-nav-toggles">
+        <nav class="global-nav" aria-label="Primary navigation">
+          <a class="global-nav-anchor" href="../" aria-label="Home">
+            <span class="nav-glyph nav-glyph-home" aria-hidden="true"></span>
+            <span class="global-nav-popover" aria-hidden="true">Home</span>
+          </a>
+          <a class="global-nav-anchor" href="../work/" aria-label="Work Experience &amp; Resume">
+            <span class="nav-glyph nav-glyph-work" aria-hidden="true"></span>
+            <span class="global-nav-popover" aria-hidden="true">Work Experience &amp; Resume</span>
+          </a>
+        </nav>
+        <div class="rail-controls-panel">
           <button class="theme-toggle is-off" type="button" aria-pressed="false" aria-label="Switch to light mode">
             <span class="rail-theme-icon" aria-hidden="true"></span>
             <span class="theme-toggle-state" aria-live="polite">Off</span>
@@ -116,24 +121,17 @@
             <span class="cols-toggle-state" aria-live="polite">Off</span>
           </button>
         </div>
-      </nav>
-
-      <aside class="rail">
-        <a class="logo-link" href="../" aria-label="Back to homepage">
-          <img class="logo-mark" src="../assets/icons/logo-mark.svg" alt="JN monogram" />
-        </a>
       </aside>
 
-      <nav class="global-nav" aria-label="Primary navigation">
-        <a class="global-nav-anchor" href="../" aria-label="Back to homepage">
+      <nav class="mobile-nav" aria-label="Primary navigation">
+        <a class="mobile-nav-anchor" href="../" aria-label="Home">
           <span class="nav-glyph nav-glyph-home" aria-hidden="true"></span>
-          <span class="global-nav-popover" aria-hidden="true">Home</span>
         </a>
-        <a class="global-nav-anchor" href="../work/" aria-label="Work">
+        <a class="mobile-nav-anchor" href="../work/" aria-label="Work">
           <span class="nav-glyph nav-glyph-work" aria-hidden="true"></span>
-          <span class="global-nav-popover" aria-hidden="true">Work</span>
+          <span class="mobile-nav-label">Work</span>
         </a>
-        <div class="rail-controls-panel">
+        <div class="mobile-nav-toggles">
           <button class="theme-toggle is-off" type="button" aria-pressed="false" aria-label="Switch to light mode">
             <span class="rail-theme-icon" aria-hidden="true"></span>
             <span class="theme-toggle-state" aria-live="polite">Off</span>
@@ -154,13 +152,8 @@
           <img class="mobile-logo-mark" src="../assets/icons/logo-mark.svg" alt="JN monogram" />
         </a>
 
-        <section class="work-index-header blog-index-header wishlist-header" aria-labelledby="wishlist-title">
-          <div class="rule"></div>
-          <div class="work-index-header-copy blog-index-header-copy">
-            <h1 id="wishlist-title" class="blog-index-title">
-              <span class="blog-index-title-line">My <span class="blog-index-title-accent">Wishlist</span></span>
-            </h1>
-          </div>
+        <header class="resume-intro wishlist-header">
+          <h1 id="wishlist-title">My <span>Wishlist</span></h1>
           <div class="wishlist-intro-row">
             <p class="wishlist-intro">
               Things I&rsquo;m saving up for, and gift ideas if you&rsquo;re ever stuck. If you pick something
@@ -179,7 +172,7 @@
               </label>
             </div>
           </div>
-        </section>
+        </header>
 
         <section class="wishlist-shell" aria-labelledby="wishlist-title" aria-busy="true">
           <p class="wishlist-status" data-wishlist-status role="status">Loading the list…</p>
@@ -239,64 +232,47 @@
           </li>
         </template>
 
-        <footer class="site-footer" aria-label="Site footer">
-          <div class="rule"></div>
-          <div class="site-footer-grid">
-            <div class="site-footer-brand">
-              <p class="site-footer-name">John Niedermeyer</p>
-              <p class="site-footer-role">Product Design &amp; Direction</p>
-              <nav class="site-footer-connect" aria-label="Connect links">
-                <ul class="site-footer-social">
-                  <li>
-                    <a href="https://chatgpt.com/?hints=search&amp;prompt=Who%20is%20John%20Niedermeyer%2C%20designer%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about John" title="Ask ChatGPT about John">
-                      <span class="social-icon social-icon-chatgpt" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
-                      <span class="social-icon social-icon-github" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.linkedin.com/in/niederme/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                      <span class="social-icon social-icon-linkedin" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://x.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="X profile">
-                      <span class="social-icon social-icon-x" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://instagram.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                      <span class="social-icon social-icon-instagram" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                  <li>
-                    <a data-email-link aria-label="Send email">
-                      <span class="social-icon social-icon-email" aria-hidden="true"></span>
-                    </a>
-                  </li>
-                </ul>
-              </nav>
-              <p class="site-footer-meta">© 2026 John Niedermeyer</p>
-              <p class="site-footer-utility-links">
-                <a href="../accessibility/">Accessibility</a>
-                <a href="../privacy/">Privacy</a>
-              </p>
-            </div>
-
-            <nav class="site-footer-column site-footer-column-site" aria-label="Site sections">
-              <h3>Site</h3>
-              <ul class="site-footer-links">
-                <li><a href="../">Home</a></li>
-                <li><a href="../work/">Work Experience &amp; Resume</a></li>
-              </ul>
-            </nav>
-
-          </div>
-        </footer>
       </main>
+      <footer class="home-footer" aria-label="Site footer">
+        <div class="home-footer-info">
+          <p>© 2026 John Niedermeyer</p>
+          <p class="site-footer-utility-links"><a href="../accessibility/"><span>Accessibility</span></a> <a href="../privacy/"><span>Privacy</span></a></p>
+        </div>
+        <nav class="site-footer-connect" aria-label="Connect links">
+          <ul class="site-footer-social">
+            <li>
+              <a href="https://chatgpt.com/?hints=search&amp;prompt=Who%20is%20the%20designer%20John%20Niedermeyer%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about John" title="Ask ChatGPT about John">
+                <span class="social-icon social-icon-chatgpt" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <span class="social-icon social-icon-github" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/niederme/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <span class="social-icon social-icon-linkedin" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="X profile">
+                <span class="social-icon social-icon-x" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/niederme/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+                <span class="social-icon social-icon-instagram" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a data-email-link aria-label="Send email">
+                <span class="social-icon social-icon-email" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
     <script src="wishlist.js?v=10" defer></script>
