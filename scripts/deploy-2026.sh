@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Deploy static site files to a remote /2026 directory over SSH + rsync.
+# Deploy static site files to a remote staging (/2026b) directory over SSH + rsync.
 # Defaults are set for this project and can be overridden via env vars:
 #   DEPLOY_HOST
 #   DEPLOY_USER
@@ -9,15 +9,15 @@ set -euo pipefail
 # Optional env vars:
 #   DEPLOY_PORT   e.g. 22 (default: 22)
 #   DRY_RUN       set to 1 for preview mode
-#   SITE_URL      defaults to https://nieder.me/2026
+#   SITE_URL      defaults to https://nieder.me/2026b
 
 DEPLOY_HOST="${DEPLOY_HOST:-ssh.suckahs.org}"
 DEPLOY_USER="${DEPLOY_USER:-suckahs}"
-DEPLOY_PATH="${DEPLOY_PATH:-/home2/suckahs/public_html/nieder/2026}"
+DEPLOY_PATH="${DEPLOY_PATH:-/home2/suckahs/public_html/nieder/2026b}"
 
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
 DRY_RUN="${DRY_RUN:-0}"
-SITE_URL="${SITE_URL:-https://nieder.me/2026}"
+SITE_URL="${SITE_URL:-https://nieder.me/2026b}"
 DEPLOY_IDENTITY_FILE="${DEPLOY_IDENTITY_FILE:-}"
 
 RSYNC_DELETE_ARGS=(
