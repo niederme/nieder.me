@@ -97,8 +97,10 @@ def local_image_path(url: str) -> Path | None:
   if parsed.scheme != "https" or parsed.netloc != "nieder.me":
     return None
   relative = parsed.path.lstrip("/")
-  if relative.startswith("2026/"):
-    relative = relative[len("2026/"):]
+  for prefix in ("2026b/", "2026/"):
+    if relative.startswith(prefix):
+      relative = relative[len(prefix):]
+      break
   return ROOT / relative
 
 

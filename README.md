@@ -211,7 +211,9 @@ git worktree add .worktrees/my-feature -b codex/my-feature
 Merging to `main` triggers the GitHub Actions staging deploy workflow automatically. The workflow:
 
 - installs `lightningcss` and `terser` and minifies all CSS and JS with source maps
-- syncs the managed site files to `https://nieder.me/2026` over SSH using the `SSH_PRIVATE_KEY` secret
+- syncs the managed site files to `https://nieder.me/2026b` (staging) over SSH using the `SSH_PRIVATE_KEY` secret
+
+The earlier 2026 site is frozen at `https://nieder.me/2026` and only re-published by hand (the **Deploy 2026 Archive** workflow). See [docs/environments.md](docs/environments.md) for all three environments.
 
 For manual or local staging deploys, use the shell script directly:
 
@@ -224,7 +226,7 @@ The script:
 - stages a temporary copy of `index.html` and `assets/`
 - includes allowlisted top-level sections when present
 - generates a fresh `sitemap.xml` directly in the temporary staging tree
-- generates `.htaccess` with the canonical-host redirect (`www.nieder.me` → `nieder.me`), the legacy About redirect to the homepage, `/portfolio/*` → `/2016/portfolio/*` redirects, `/work/somm-ai/` and `/resy-ai-demo.html` → `/work/resy-search-ai/`, `/sendmoi/*` and `/mailmoi/*` → `send.moi`, the `/colophon`, `/colophon-style-guide`, and `/styleguide` → `/design-system/` redirects, and the env-aware `ErrorDocument 404` directive (so staging serves `/2026/404.html`)
+- generates `.htaccess` with the canonical-host redirect (`www.nieder.me` → `nieder.me`), the legacy About redirect to the homepage, `/portfolio/*` → `/2016/portfolio/*` redirects, `/work/somm-ai/` and `/resy-ai-demo.html` → `/work/resy-search-ai/`, `/sendmoi/*` and `/mailmoi/*` → `send.moi`, the `/colophon`, `/colophon-style-guide`, and `/styleguide` → `/design-system/` redirects, and the env-aware `ErrorDocument 404` directive (so staging serves `/2026b/404.html`)
 - rewrites `404.html` asset paths to match the deploy prefix (staging vs prod)
 - excludes `drafts/`
 - rewrites the staged homepage site URL
