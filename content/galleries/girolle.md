@@ -20,7 +20,7 @@ links:
 ## 02
 
 - Image: `assets/images/projects/girolle/girolle-02.jpg`
-- Alt: The mushroom and wordmark in four colourways: Forest on Oat, Oat on Forest, Forest on Sage, and Forest on Straw
+- Alt: The mushroom and wordmark in four colorways: Forest on Oat, Oat on Forest, Forest on Sage, and Forest on Straw
 
 **There’s a fold in the wordmark.**
 
@@ -29,7 +29,7 @@ The “r” tucks behind the “o” to echo the folds in the paper mushroom. Ag
 ## 03
 
 - Image: `assets/images/projects/girolle/girolle-03.jpg`
-- Alt: Seven colour swatches with their print values, above primary, secondary, and tertiary button styles
+- Alt: Seven color swatches with their print values, above primary, secondary, and tertiary button styles
 
 **Girolle’s palette pairs deep greens with warm neutrals.**
 
@@ -51,7 +51,7 @@ Each folded paper illustration represents a task in Girolle. A weekly schedule s
 ## 05
 
 - Image: `assets/images/projects/girolle/girolle-05.jpg`
-- Alt: Three panels comparing a product card, a marketing panel, and the shared wordmark, colour, and button shape
+- Alt: Three panels comparing a product card, a marketing panel, and the shared wordmark, color, and button shape
 
 **One design system flexes from quieter utility to an expressive brand identity.**
 
@@ -105,6 +105,6 @@ The launch invitations and business cards pair Oat with one accent color at a ti
 ## 11
 
 - Image: `assets/images/projects/girolle/girolle-11.jpg`
-- Alt: The paper mushroom centred on Forest, with the wordmark in Oat at top left
+- Alt: The paper mushroom centered on Forest, with the wordmark in Oat at top left
 
 See how Girolle helps restaurant teams manage orders, deliveries, and shifts at [girolleapp.com](https://girolleapp.com/enter).

@@ -60,6 +60,6 @@ Knowing you’ve used 85% of your Codex allowance is more useful when you know h
 ## 06
 
 - Image: `assets/images/projects/aiquota/closing.jpg`
-- Alt: The AIQuota gauge logo centred on purple, above the line Claude Code and Codex Usage Tracking
+- Alt: The AIQuota gauge logo centered on purple, above the line Claude Code and Codex Usage Tracking
 
 Get AIQuota on the App Store, the Mac App Store, or at [aiquota.app](https://aiquota.app).
