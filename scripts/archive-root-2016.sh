@@ -46,6 +46,7 @@ mkdir -p "$archive"
 rsync -a --delete \
   --exclude '/2016/' \
   --exclude '/2026/' \
+  --exclude '/2026b/' \
   "$root"/ \
   "$archive"/
 
