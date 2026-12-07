@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "aiquota",
+    "path": "aiquota"
+  },
+  {
+    "slug": "daily-milly",
+    "path": "daily-milly"
+  },
+  {
+    "slug": "girolle",
+    "path": "girolle"
+  },
+  {
+    "slug": "niederdaily",
+    "path": "niederdaily"
+  },
+  {
+    "slug": "note-ferry",
+    "path": "note-ferry"
+  },
+  {
+    "slug": "parcel-scanner",
+    "path": "parcel-scanner"
+  },
+  {
+    "slug": "resy-discovery",
+    "path": "resy-discovery"
+  },
+  {
+    "slug": "sendmoi",
+    "path": "sendmoi"
+  },
+  {
+    "slug": "shorterline",
+    "path": "shorterline"
+  },
+  {
+    "slug": "wishlist",
+    "path": "raindrop-wishlist"
+  }
+]

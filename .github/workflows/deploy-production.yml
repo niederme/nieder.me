@@ -28,10 +28,14 @@ jobs:
       - name: Minify CSS and JS
         run: |
           npm install -g lightningcss-cli terser
-          lightningcss --minify --sourcemap assets/css/styles.css -o assets/css/styles.css
-          lightningcss --minify --sourcemap assets/css/work-case-study.css -o assets/css/work-case-study.css
-          lightningcss --minify --sourcemap assets/css/styleguide.css -o assets/css/styleguide.css
-          terser assets/js/main.js -o assets/js/main.js --sourcemap "url='main.js.map'" --compress --mangle
+          # Without targets, lightningcss drops -webkit-backdrop-filter, which Safari 17 and earlier need.
+          CSS_TARGETS="safari >= 15, ios_saf >= 15, chrome >= 100, firefox >= 100"
+          for css in assets/css/styles.css assets/css/home.css assets/css/navigation.css assets/css/work-case-study.css assets/css/styleguide.css wishlist/wishlist.css; do
+            lightningcss --minify --sourcemap --targets "$CSS_TARGETS" "$css" -o "$css"
+          done
+          for js in assets/js/main.js assets/js/home-gallery.js wishlist/wishlist.js; do
+            terser "$js" -o "$js" --source-map "url='$(basename "$js").map'" --compress --mangle
+          done
 
       - name: Set up SSH
         run: |

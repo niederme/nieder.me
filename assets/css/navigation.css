@@ -197,23 +197,23 @@
 }
 
 @media (min-width: 951px) {
-  .work-index-page .work-article {
+  :is(.work-index-page, .portfolio-subpage) .work-article {
     width: auto;
     margin-inline: calc(var(--rail-width) + var(--portfolio-gutter)) var(--portfolio-gutter);
     padding-top: max(150px, 18vh);
     padding-bottom: calc(var(--portfolio-footer-height) + 240px);
   }
-  .work-index-page .mobile-logo-link { display: none; }
+  :is(.work-index-page, .portfolio-subpage) .mobile-logo-link { display: none; }
 }
 
 /* Match the homepage intro: same top spacing and side insets, so the page
    heading lands in the same spot on both pages (see home.css .home .content). */
-.work-index-page .resume-intro { margin-top: 0; }
+:is(.work-index-page, .portfolio-subpage) .resume-intro { margin-top: 0; }
 @media (max-width: 950px) {
-  .work-index-page .work-article { width: calc(100% - 48px); padding-top: 32px; }
+  :is(.work-index-page, .portfolio-subpage) .work-article { width: calc(100% - 48px); padding-top: 32px; }
 }
 @media (max-width: 700px) {
-  .work-index-page .work-article { width: calc(100% - 36px); }
+  :is(.work-index-page, .portfolio-subpage) .work-article { width: calc(100% - 36px); }
 }
 
 @media (max-width: 950px) {
@@ -271,7 +271,7 @@
     background: var(--line);
     pointer-events: none;
   }
-  .work-index-page .home-footer { margin-inline: 0; padding-inline: 16px; }
+  :is(.work-index-page, .portfolio-subpage) .home-footer { margin-inline: 0; padding-inline: 16px; }
 }
 
 @media (max-width: 700px) {
@@ -280,10 +280,30 @@
     row-gap: 0;
   }
   .home-footer-info { align-items: center; column-gap: 12px; }
-  .home-footer-info,
-  .home-footer .site-footer-social { justify-content: center; }
+  /* Left-aligned like the page above. The 44px tap targets inset each icon 11px, so pull the row back to the text edge. */
+  .home-footer .site-footer-social { justify-content: flex-start; margin-left: -11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-page .mobile-nav { transition: none; }
 }
+
+/* Accessibility, Privacy, Wishlist and 404 share the Work page shell: the same
+   rail, header lockup and footer. The header's rule is the only one above the content. */
+.portfolio-subpage .resume-intro + .work-article-grid { border-top: 0; }
+.portfolio-subpage .error-intro { border-bottom: 0; }
+.portfolio-subpage .work-article-meta-label { font-size: var(--type-xs); }
+.portfolio-subpage .work-article-meta-value { font-size: var(--type-sm); }
+
+/* Light mode: the bright red and the secondary grey fall below 4.5:1 on white for small
+   text, so subpages use the homepage's darker link red. Large page headings keep the bright red. */
+:root[data-theme="light"] :is(.work-index-page, .portfolio-subpage) {
+  --accent: #c82920;
+  --accent-hover: #a8221a;
+  --label-secondary: rgba(60, 60, 67, 0.85);
+}
+:root[data-theme="light"] :is(.work-index-page, .portfolio-subpage) .resume-intro h1 span { color: #ff453a; }
+
+/* Work page sidebar and download link share the 14 meta size instead of a one-off 15. */
+.work-index-page .work-index-sidebar-section p,
+.work-index-page .work-index-download { font-size: var(--type-sm); }

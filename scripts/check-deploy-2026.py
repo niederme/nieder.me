@@ -25,7 +25,10 @@ required_tokens = [
     'RewriteRule ^portfolio/buzzfeed-social-mission-control/?$ /2016/portfolio/buzzfeed-social-mission-control/ [R=301,L]',
     'RewriteRule ^work/somm-ai/?$ ${site_path}/work/resy-search-ai/ [R=301,L]',
     'RewriteRule ^resy-ai-demo\\.html$ ${site_path}/work/resy-search-ai/ [R=301,L]',
-    'RewriteRule ^sendmoi/?$ https://send.moi/ [R=301,L,NE]',
+    # /sendmoi/ is the SendMoi gallery now (docs/gallery-urls.md); its policy pages still go to send.moi.
+    'RewriteRule ^(${gallery_paths:-none})/([0-9]+)?$ ${site_path}/share/\\$1.html [L]',
+    'RewriteRule ^share/(${gallery_paths:-none})\\.html$ ${site_path}/\\$1/ [R=301,L]',
+    'cp -R share "$STAGING_DIR/"',
     'RewriteRule ^sendmoi/(accessibility|privacy|terms)/?$ https://send.moi/\\$1/ [R=301,L,NE]',
     'RewriteRule ^mailmoi/?$ https://send.moi/ [R=301,L,NE]',
     'RewriteRule ^mailmoi/(accessibility|privacy|terms)/?$ https://send.moi/\\$1/ [R=301,L,NE]',

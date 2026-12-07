@@ -1,6 +1,8 @@
 ---
 title: "Wishlist"
 slug: "wishlist"
+# /wishlist/ is the gift list itself, so the gallery lives at /raindrop-wishlist/.
+path: "raindrop-wishlist"
 subheading: "Design & engineering, 2026"
 cover: null
 links:

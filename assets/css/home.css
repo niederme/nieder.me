@@ -56,6 +56,14 @@
 .home-name p { color: var(--accent); }
 /* Keep the name on one line; at the narrowest desktop width it borrows a few px of the gutter. */
 .home-name h1 { white-space: nowrap; }
+.home-intro .home-work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--type-md);
+  font-weight: 600;
+  text-underline-offset: .18em;
+}
 .home-selected { margin-top: clamp(56px, 9vh, 88px); }
 /* The section heading hangs off its rule, like the hero off the rail and the gallery meta off theirs. */
 .home-selected h2 {
@@ -150,7 +158,8 @@ body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity:
   --divider-spacing: clamp(40px, 5vh, 56px);
   margin-top: var(--divider-spacing);
   border-top: 1px solid var(--line);
-  padding-top: calc(var(--divider-spacing) - 1px);
+  /* The first row's text hangs 24px off this rule, like Selected Work: 19 + the row's 16px padding and 1px rule, less the list's 12px pull-up. */
+  padding-top: 19px;
 }
 /* One list that fills the left column first; with an odd count the left column runs
    one row longer. The row count is ceil(items / 2), set by the :has() rules below.
@@ -211,7 +220,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   background-attachment: local, local;
 }
 :root[data-grid="hidden"] .project-gallery, body.grid-hidden .project-gallery { --gallery-grid-fill: transparent; }
-.project-gallery::backdrop { background: rgb(0 0 0 / 55%); backdrop-filter: blur(6px); }
+.project-gallery::backdrop { background: rgb(0 0 0 / 55%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .project-gallery[open] {
   display: grid;
   grid-template-columns: minmax(220px, min(27%, var(--sidebar-width))) minmax(0, 1fr);
@@ -228,11 +237,11 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  display: grid;
+  place-items: center;
   background: color-mix(in srgb, var(--fg) 8%, var(--bg));
-  font-size: 27px;
-  line-height: 1;
-  font-weight: 300;
 }
+.gallery-close img { width: 26px; filter: var(--nav-icon-filter); }
 .gallery-close:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 2px;
@@ -358,7 +367,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   transition: opacity .18s ease;
 }
 .gallery-links a:is(:hover, :focus-visible)::before { opacity: 1; }
-.gallery-links .link-arrow {
+.gallery-links .link-arrow, .home-work-link .link-arrow {
   flex: none;
   width: 1em;
   height: 1em;
@@ -368,9 +377,10 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   mask: url("../icons/arrow-next.svg") center / contain no-repeat;
   transition: transform .18s ease;
 }
-.gallery-links a:is(:hover, :focus-visible) .link-arrow { transform: translateX(3px); }
+.gallery-links a:is(:hover, :focus-visible) .link-arrow,
+.home-work-link:is(:hover, :focus-visible) .link-arrow { transform: translateX(3px); }
 .gallery-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .gallery-links :is(a::before, .link-arrow) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-links :is(a::before, .link-arrow), .home-work-link .link-arrow { transition: none; } }
 /* Narrow sidebars (about 700-1000px windows): the two-column table and link rows cramp and wrap,
    so collapse them into plain meta lines and one row of inline links. Labels stay for screen readers. */
 .gallery-thumbs {

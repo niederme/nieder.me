@@ -2,8 +2,10 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
+import json
 import os
-from urllib.parse import urlsplit
+import re
+from urllib.parse import parse_qs, urlsplit
 
 
 REDIRECTS = {
@@ -19,9 +21,52 @@ REDIRECTS = {
 }
 
 
+def gallery_routes():
+    """Gallery slugs and paths from share/routes.json (written by scripts/build-galleries.mjs)."""
+    try:
+        return json.loads((Path(os.getcwd()) / "share" / "routes.json").read_text())
+    except (OSError, ValueError):
+        return []
+
+
+def gallery_target(raw_path):
+    """Mirror the deploy .htaccess gallery rules (docs/gallery-urls.md).
+
+    Returns ("redirect", location), ("serve", path) or None.
+    """
+    url = urlsplit(raw_path)
+    query = f"?{url.query}" if url.query else ""
+    routes = gallery_routes()
+    by_slug = {route["slug"]: route["path"] for route in routes}
+    paths = set(by_slug.values())
+
+    legacy = parse_qs(url.query).get("gallery", [None])[0]
+    if legacy in by_slug and url.path in ("/", "/index.html"):
+        return "redirect", f"/{by_slug[legacy]}/{query}"
+
+    share = re.fullmatch(r"/share/([a-z0-9-]+)\.html", url.path)
+    if share and share.group(1) in paths:
+        return "redirect", f"/{share.group(1)}/{query}"
+
+    match = re.fullmatch(r"/([a-z0-9-]+)(?:/(\d+))?(/?)", url.path)
+    if not match or match.group(1) not in paths:
+        return None
+    path, slide, slash = match.groups()
+    if not slide and not slash:
+        return "redirect", f"/{path}/{query}"
+    if slide and slash:
+        return "redirect", f"/{path}/{slide}{query}"
+    return "serve", f"/share/{path}.html"
+
+
 class SiteRequestHandler(SimpleHTTPRequestHandler):
     def send_head(self):
         redirect_target = REDIRECTS.get(urlsplit(self.path).path)
+        gallery = gallery_target(self.path)
+        if gallery and gallery[0] == "redirect":
+            redirect_target = gallery[1]
+        elif gallery:
+            self.path = gallery[1]
         if redirect_target:
             self.send_response(301)
             self.send_header("Location", redirect_target)
