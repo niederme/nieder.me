@@ -18,13 +18,13 @@ John wanted that earlier site kept, so:
 - Staging now deploys to `/2026b`. `scripts/deploy-2026.sh` defaults to
   `DEPLOY_PATH=.../nieder/2026b` and `SITE_URL=https://nieder.me/2026b`, and the
   Makefile, `.eleventy.cjs` and `scripts/release.sh` use the same base.
-- `/2026` was restored from the tag `archive-2026` (commit `fb9532a`, "Hide
+- `/2026` was restored from commit `fb9532a` ("Hide
   NiederBlog from the 2026 homepage and site navigation", November 29, 2026), the
   last `main` commit before PR 237. It's deployed with that commit's own build and
   deploy script, so it looks exactly as it did.
 - Nothing deploys to `/2026` automatically any more. To re-publish the archive,
-  run **Deploy 2026 Archive** from the Actions tab. Don't move the
-  `archive-2026` tag.
+  run **Deploy 2026 Archive** from the Actions tab. The workflow pins that
+  commit by its full SHA.
 
 The production deploy only syncs the site's own paths, so it never touches the
 `2026/`, `2026b/` or `2016/` folders.
