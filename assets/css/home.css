@@ -158,7 +158,8 @@ body:not(.gallery-pointer-input) .project:focus-visible strong::after { opacity:
   --divider-spacing: clamp(40px, 5vh, 56px);
   margin-top: var(--divider-spacing);
   border-top: 1px solid var(--line);
-  padding-top: calc(var(--divider-spacing) - 1px);
+  /* The first row's text hangs 24px off this rule, like Selected Work: 19 + the row's 16px padding and 1px rule, less the list's 12px pull-up. */
+  padding-top: 19px;
 }
 /* One list that fills the left column first; with an odd count the left column runs
    one row longer. The row count is ceil(items / 2), set by the :has() rules below.
