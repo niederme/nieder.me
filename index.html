@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Galleries live at /<path>/ and /<path>/<n> (docs/gallery-urls.md). The base keeps relative URLs pointing at the homepage's folder as the address changes. -->
+    <base href="./" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
@@ -207,7 +209,7 @@
         <section class="home-selected" id="selected-work" aria-labelledby="selected-heading">
           <h2 id="selected-heading">Selected Work</h2>
           <div class="featured-projects">
-            <a class="project" href="?gallery=aiquota" data-project="aiquota" aria-haspopup="dialog" aria-labelledby="aiquota-name">
+            <a class="project" href="aiquota/" data-project="aiquota" aria-haspopup="dialog" aria-labelledby="aiquota-name">
               <img class="project-cover" src="assets/images/projects/aiquota/aiquota-menu.jpg?v=5" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/aiquota/logo-aiquota.png" alt="" /></span>
@@ -218,7 +220,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=girolle" data-project="girolle" aria-haspopup="dialog" aria-labelledby="girolle-name">
+            <a class="project" href="girolle/" data-project="girolle" aria-haspopup="dialog" aria-labelledby="girolle-name">
               <img class="project-cover" src="assets/images/projects/girolle/cover.jpg?v=5" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img class="theme-light" src="assets/images/projects/girolle/girolle-app-icon-oat-256.png" alt="" /><img class="theme-dark" src="assets/images/projects/girolle/girolle-app-icon-forest-256.png" alt="" /></span>
@@ -229,7 +231,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=resy-discovery" data-project="resy-discovery" aria-haspopup="dialog" aria-labelledby="resy-discovery-name">
+            <a class="project" href="resy-discovery/" data-project="resy-discovery" aria-haspopup="dialog" aria-labelledby="resy-discovery-name">
               <img class="project-cover" src="assets/images/projects/resy-discovery/cover-43.jpg?v=4" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/resy-discovery/icon-r-256.png" alt="" /></span>
@@ -240,7 +242,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=sendmoi" data-project="sendmoi" aria-haspopup="dialog" aria-labelledby="sendmoi-name">
+            <a class="project" href="sendmoi/" data-project="sendmoi" aria-haspopup="dialog" aria-labelledby="sendmoi-name">
               <img class="project-cover" src="assets/images/projects/sendmoi/sendmoi-cover.jpg?v=4" alt="" />
               <span class="project-details">
                 <span class="project-icon"><img class="theme-light" src="assets/images/projects/sendmoi/app-icon-dark.png" alt="" /><img class="theme-dark" src="assets/images/projects/sendmoi/app-icon-light.png" alt="" /></span>
@@ -257,7 +259,7 @@
         <section class="home-projects" aria-labelledby="projects-heading">
           <h2 class="visually-hidden" id="projects-heading">Projects</h2>
           <div class="project-list">
-            <a class="project" href="?gallery=note-ferry" data-project="note-ferry" aria-haspopup="dialog" aria-labelledby="note-ferry-name">
+            <a class="project" href="note-ferry/" data-project="note-ferry" aria-haspopup="dialog" aria-labelledby="note-ferry-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/note-ferry/app-icon-256.png" alt="" /></span>
                 <span class="project-copy">
@@ -267,7 +269,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=parcel-scanner" data-project="parcel-scanner" aria-haspopup="dialog" aria-labelledby="parcel-scanner-name">
+            <a class="project" href="parcel-scanner/" data-project="parcel-scanner" aria-haspopup="dialog" aria-labelledby="parcel-scanner-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/parcel-scanner/icon-256.png?v=1" alt="" /></span>
                 <span class="project-copy">
@@ -277,7 +279,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=wishlist" data-project="wishlist" aria-haspopup="dialog" aria-labelledby="wishlist-name">
+            <a class="project" href="raindrop-wishlist/" data-project="wishlist" aria-haspopup="dialog" aria-labelledby="wishlist-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/wishlist/icon.svg" alt="" /></span>
                 <span class="project-copy">
@@ -287,7 +289,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=daily-milly" data-project="daily-milly" aria-haspopup="dialog" aria-labelledby="daily-milly-name">
+            <a class="project" href="daily-milly/" data-project="daily-milly" aria-haspopup="dialog" aria-labelledby="daily-milly-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/daily-milly/icon-256.png" alt="" /></span>
                 <span class="project-copy">
@@ -297,7 +299,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=niederdaily" data-project="niederdaily" aria-haspopup="dialog" aria-labelledby="niederdaily-name">
+            <a class="project" href="niederdaily/" data-project="niederdaily" aria-haspopup="dialog" aria-labelledby="niederdaily-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/niederdaily/icon.svg" alt="" /></span>
                 <span class="project-copy">
@@ -307,7 +309,7 @@
                 </span>
               </span>
             </a>
-            <a class="project" href="?gallery=shorterline" data-project="shorterline" aria-haspopup="dialog" aria-labelledby="shorterline-name">
+            <a class="project" href="shorterline/" data-project="shorterline" aria-haspopup="dialog" aria-labelledby="shorterline-name">
               <span class="project-details">
                 <span class="project-icon"><img src="assets/images/projects/shorterline/icon.svg" alt="" /></span>
                 <span class="project-copy">

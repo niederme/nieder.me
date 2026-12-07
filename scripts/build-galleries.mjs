@@ -11,14 +11,19 @@
 //                                             or a gallery image changes
 //   node scripts/build-galleries.mjs --check  exit 1 if index.html is stale
 //
-// It also writes share/<slug>.html: a copy of the homepage whose title,
-// description and social image are the gallery's own. Link previews never see
-// a URL's #fragment, so gallery links are /?gallery=<slug>, and the deploy's
-// .htaccess serves share/<slug>.html for those requests. The page is otherwise
-// the homepage, so the gallery script opens the right gallery as usual.
+// It also writes share/<path>.html: a copy of the homepage whose title,
+// description and social image are the gallery's own. Galleries live at clean
+// paths, /<path>/ for the first slide and /<path>/<n> for the others (see
+// docs/gallery-urls.md). The deploy's .htaccess and the dev servers serve
+// share/<path>.html for those paths, and the gallery script opens the right
+// gallery and slide. <path> is the gallery's slug unless its front matter sets
+// `path:` (Wishlist does, so the gift list itself keeps /wishlist/).
+//
+// share/routes.json lists every gallery's slug and path, for the deploy's
+// .htaccess and the dev servers (scripts/dev-routes.cjs, scripts/serve-static.py).
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, watch } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync, watch } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -176,11 +181,15 @@ function renderShare(html, g) {
   const [width, height] = imageSize(slide.image);
   const title = `${escAttr(g.title)} | John Niedermeyer`;
   const description = cardDescription(html, g.slug);
-  const url = `${SITE}/?gallery=${g.slug}`;
+  const url = `${SITE}/${g.path}/`;
   const image = `${SITE}/${versioned(slide.image)}`;
   const type = /\.png$/i.test(slide.image) ? "image/png" : "image/jpeg";
   const alt = escAttr(slide.alt);
-  let out = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  // Served at /<path>/ and /<path>/<n>, one level below the homepage, so relative
+  // URLs resolve against the homepage's folder (here, under /2026b/ or locally).
+  if (!/<base href="\.\/" \/>/.test(html)) throw new Error('index.html has no <base href="./" />');
+  let out = html.replace(/<base href="\.\/" \/>/, '<base href="../" />');
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
   out = out.replace(
     /(<meta name="viewport"[^>]*>\n)/,
     `$1    <meta name="robots" content="noindex" />\n`
@@ -218,26 +227,42 @@ function build() {
   for (const f of files) {
     const g = parseGallery(join(CONTENT, f));
     if (g.slug !== f.replace(/\.md$/, "")) throw new Error(`${f}: slug "${g.slug}" doesn't match the file name`);
+    g.path = g.path || g.slug;
+    if (!/^[a-z0-9-]+$/.test(g.path)) throw new Error(`${f}: path "${g.path}" must be lowercase letters, digits and hyphens`);
+    const card = html.match(new RegExp(`<a class="project" href="([^"]*)"[^>]*data-project="${g.slug}"`));
+    if (!card || card[1] !== `${g.path}/`) throw new Error(`${f}: index.html's project card for "${g.slug}" must link to "${g.path}/"`);
     const re = new RegExp(`^ *<template id="gallery-${g.slug}">[\\s\\S]*?</template>`, "m");
     if (!re.test(html)) throw new Error(`${f}: index.html has no <template id="gallery-${g.slug}">`);
     html = html.replace(re, () => renderGallery(g));
     galleries.push(g);
   }
   const shares = [];
+  const routes = [];
+  const keep = new Set(["routes.json"]);
   for (const g of galleries) {
     const page = renderShare(html, g);
     if (!page) continue;
-    const file = join(SHARE, `${g.slug}.html`);
+    routes.push({ slug: g.slug, path: g.path });
+    keep.add(`${g.path}.html`);
+    const file = join(SHARE, `${g.path}.html`);
     const current = existsSync(file) ? readFileSync(file, "utf8") : null;
     if (current !== page) shares.push({ file, page });
   }
-  return { html, changed: html !== before || shares.length > 0, indexChanged: html !== before, shares, count: files.length };
+  const routesFile = join(SHARE, "routes.json");
+  const routesJson = JSON.stringify(routes, null, 2) + "\n";
+  if ((existsSync(routesFile) ? readFileSync(routesFile, "utf8") : null) !== routesJson) {
+    shares.push({ file: routesFile, page: routesJson });
+  }
+  // Share pages for galleries that were removed or moved to another path.
+  const stale = existsSync(SHARE) ? readdirSync(SHARE).filter((f) => !keep.has(f)).map((f) => join(SHARE, f)) : [];
+  const changed = html !== before || shares.length > 0 || stale.length > 0;
+  return { html, changed, indexChanged: html !== before, shares, stale, count: files.length };
 }
 
 const args = new Set(process.argv.slice(2));
 
 function run() {
-  const { html, changed, indexChanged, shares, count } = build();
+  const { html, changed, indexChanged, shares, stale, count } = build();
   if (args.has("--check")) {
     if (changed) {
       console.error("index.html galleries or share pages are out of date: run node scripts/build-galleries.mjs");
@@ -249,6 +274,7 @@ function run() {
   if (indexChanged) writeFileSync(INDEX, html);
   if (shares.length) mkdirSync(SHARE, { recursive: true });
   for (const s of shares) writeFileSync(s.file, s.page);
+  for (const file of stale) rmSync(file);
   console.log(changed ? `Rebuilt ${count} galleries into index.html and share/.` : `Galleries unchanged (${count}).`);
 }
 
