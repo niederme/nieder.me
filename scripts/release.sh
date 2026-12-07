@@ -135,7 +135,7 @@ if gh release view "$TAG" >/dev/null 2>&1; then
   exit 1
 fi
 
-STAGING_URL="${STAGING_URL:-https://nieder.me/2026/}"
+STAGING_URL="${STAGING_URL:-https://nieder.me/2026b/}"
 PROD_URL="${PROD_URL:-https://nieder.me/}"
 TARGET_URL="$STAGING_URL"
 if [[ "$ENVIRONMENT" == "prod" ]]; then

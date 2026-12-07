@@ -8,7 +8,7 @@ const PROD_URL = "https://nieder.me";
 
 // Environment-aware base. Staging default matches the rest of the repo.
 function siteUrl() {
-  return (process.env.SITE_URL || "https://nieder.me/2026").replace(/\/+$/, "");
+  return (process.env.SITE_URL || "https://nieder.me/2026b").replace(/\/+$/, "");
 }
 
 function absUrl(p) {

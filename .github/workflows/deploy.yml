@@ -22,7 +22,7 @@ jobs:
           npm ci
           npm run build
         env:
-          SITE_URL: https://nieder.me/2026
+          SITE_URL: https://nieder.me/2026b
 
       - name: Check social metadata
         run: ./scripts/check-social-metadata.py

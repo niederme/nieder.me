@@ -10,7 +10,7 @@ LIVE ?= 0
 LIVE_FILES ?= **/*.html,assets/css/**/*.css,assets/js/**/*.js
 BLOG_PORT ?= 8080
 PREVIEW_ENV ?= $(HOME)/.codex/bin/codex-preview-env
-SITE_URL ?= https://nieder.me/2026
+SITE_URL ?= https://nieder.me/2026b
 ISSUE_TITLE ?=
 ISSUE_BODY_FILE ?=
 RELEASE_VERSION ?=
@@ -22,7 +22,7 @@ RELEASE_NOTES_FILE ?=
 site-url:
 	@./scripts/set-site-url.sh "$(SITE_URL)"
 
-site-url-stage: SITE_URL := https://nieder.me/2026
+site-url-stage: SITE_URL := https://nieder.me/2026b
 site-url-stage: site-url
 
 site-url-prod: SITE_URL := https://nieder.me
