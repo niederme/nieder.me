@@ -303,3 +303,9 @@
   --label-secondary: rgba(60, 60, 67, 0.85);
 }
 :root[data-theme="light"] :is(.work-index-page, .portfolio-subpage) .resume-intro h1 span { color: #ff453a; }
+
+/* Work page type on the fixed scale: roles at 18, sidebar and download link at 14, no fluid in-between sizes. */
+.work-index-page .resume-role,
+.work-index-page .resume-role > span { font-size: var(--type-lg); }
+.work-index-page .work-index-sidebar-section p,
+.work-index-page .work-index-download { font-size: var(--type-sm); }
