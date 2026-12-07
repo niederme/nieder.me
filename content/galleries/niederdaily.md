@@ -33,9 +33,9 @@ Claude draws on Calendar, Reminders, and the forecast to suggest what to bring a
 - Image: `assets/images/projects/niederdaily/archive.jpg`
 - Alt: An On This Day photo of a bronze statue reaching into a blue sky from November 21, 2016, above John Niedermeyer’s tweet “watching the cats play” from November 21, 2007.
 
-**Two hours apart, nineteen years ago.**
+**The same day, nine years apart.**
 
-This photo of Midtown was taken at 9:32 AM on December 4, 2007. The [tweet about colored labels in Gmail](https://twitter.com/niederme/status/468921502) followed at 11:35.
+The November 21 edition pairs a photo of a statue reaching for the sky in 2016 with a [four-word tweet from 2007](https://twitter.com/niederme/status/431131312) about watching the cats play.
 
 NiederDaily searches Apple Photos and a personal Twitter archive for moments from the same date in earlier years.
 
