@@ -60,12 +60,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--fg);
   font-size: var(--type-md);
   font-weight: 600;
   text-underline-offset: .18em;
 }
-.home-work-link .link-arrow { color: var(--accent); }
 .home-selected { margin-top: clamp(56px, 9vh, 88px); }
 /* The section heading hangs off its rule, like the hero off the rail and the gallery meta off theirs. */
 .home-selected h2 {
