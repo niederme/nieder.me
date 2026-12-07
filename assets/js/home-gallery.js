@@ -19,6 +19,22 @@
   let index = 0;
   let opener;
 
+  // Galleries live at ?gallery=slug&slide=n. Link-preview crawlers never see a #fragment,
+  // so the query form lets the server hand them each gallery's own preview image.
+  function galleryUrl(slug, number) {
+    return location.pathname + "?gallery=" + slug + (number > 1 ? "&slide=" + number : "");
+  }
+
+  function currentRoute() {
+    // Old #gallery/slug/n links still work; they're rewritten to the query form.
+    const legacy = location.hash.match(/^#gallery\/([\w-]+)(?:\/(\d+))?$/);
+    if (legacy) {
+      history.replaceState(history.state, "", galleryUrl(legacy[1], Number(legacy[2] || 1)));
+    }
+    const params = new URLSearchParams(location.search);
+    return { slug: params.get("gallery"), slide: Number(params.get("slide") || 1) };
+  }
+
   // Dialog autofocus and focus restoration can match :focus-visible after a touch.
   document.addEventListener("pointerdown", event => {
     if (event.target.closest(".project, .project-gallery")) {
@@ -89,8 +105,8 @@
       else if (item.left < strip.left + 14) thumbs.scrollLeft += item.left - strip.left - 14;
       updateThumbEdges();
     }
-    const hash = index === 0 ? opener.hash : opener.hash + "/" + (index + 1);
-    if (location.hash !== hash) history.replaceState(history.state, "", hash);
+    const url = galleryUrl(opener.dataset.project, index + 1);
+    if (location.pathname + location.search + location.hash !== url) history.replaceState(history.state, "", url);
   }
 
   function openGallery(link) {
@@ -140,11 +156,11 @@
   }
 
   function syncGallery() {
-    const route = location.hash.match(/^(#gallery\/[\w-]+)(?:\/(\d+))?$/);
-    const link = projectLinks.find(link => link.hash === route?.[1]);
+    const route = currentRoute();
+    const link = projectLinks.find(link => link.dataset.project === route.slug);
     if (link) {
       if (!dialog.open || opener !== link) openGallery(link);
-      const number = Math.max(1, Math.min(slides.length, Number(route[2] || 1)));
+      const number = Math.max(1, Math.min(slides.length, route.slide || 1));
       selectSlide(number - 1);
     } else if (dialog.open) {
       dialog.close();
@@ -152,11 +168,11 @@
   }
 
   function closeGallery() {
-    if (history.state?.galleryFromHome === opener.hash) {
+    if (history.state?.galleryFromHome === opener.dataset.project) {
       history.back();
     } else {
       // A direct gallery visit has no homepage entry to go back to.
-      history.replaceState(history.state, "", location.pathname + location.search);
+      history.replaceState(null, "", location.pathname);
       syncGallery();
       // Reveal the card before the close handler restores focus without scrolling.
       opener.scrollIntoView({ block: "center", behavior: "instant" });
@@ -167,10 +183,11 @@
     link.addEventListener("click", event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      history.pushState({ galleryFromHome: link.hash }, "", link.hash);
+      history.pushState({ galleryFromHome: link.dataset.project }, "", galleryUrl(link.dataset.project, 1));
       syncGallery();
     });
   });
+  window.addEventListener("popstate", syncGallery);
   window.addEventListener("hashchange", syncGallery);
   window.addEventListener("pageshow", syncGallery);
   syncGallery();
