@@ -1,6 +1,6 @@
 name: Deploy 2026 Archive
 
-# Manual only. Re-publishes the pre-redesign 2026 site (tag archive-2026, the
+# Manual only. Re-publishes the pre-redesign 2026 site (commit fb9532a, the
 # last main commit before the 2026b redesign merge, PR 237) to nieder.me/2026.
 # Staging now lives at nieder.me/2026b (see deploy.yml), so nothing else
 # writes to /2026. Run it again only if the archive needs re-publishing.
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: archive-2026
+          ref: fb9532a01b795d24f8a599096586993e11e8ba4f  # last main commit before PR 237
           fetch-depth: 0
 
       - uses: actions/setup-node@v6
