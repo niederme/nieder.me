@@ -56,6 +56,25 @@
 .home-name p { color: var(--accent); }
 /* Keep the name on one line; at the narrowest desktop width it borrows a few px of the gutter. */
 .home-name h1 { white-space: nowrap; }
+.home-intro .home-work-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--fg);
+  font-size: var(--type-md);
+  font-weight: 600;
+  line-height: 1.3;
+  text-underline-offset: .18em;
+}
+.home-work-link .link-arrow { color: var(--accent); }
+@media (min-width: 951px) {
+  .home-intro { grid-template-rows: auto 1fr; }
+  .home-intro .home-name { grid-area: 1 / 1 / 2 / 5; }
+  .home-intro > div:not(.home-name) { grid-row: 1 / 3; }
+  .home-work-link { grid-area: 2 / 1 / 3 / 5; margin-top: -2px; }
+}
 .home-selected { margin-top: clamp(56px, 9vh, 88px); }
 /* The section heading hangs off its rule, like the hero off the rail and the gallery meta off theirs. */
 .home-selected h2 {
@@ -358,7 +377,7 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   transition: opacity .18s ease;
 }
 .gallery-links a:is(:hover, :focus-visible)::before { opacity: 1; }
-.gallery-links .link-arrow {
+.gallery-links .link-arrow, .home-work-link .link-arrow {
   flex: none;
   width: 1em;
   height: 1em;
@@ -368,9 +387,10 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   mask: url("../icons/arrow-next.svg") center / contain no-repeat;
   transition: transform .18s ease;
 }
-.gallery-links a:is(:hover, :focus-visible) .link-arrow { transform: translateX(3px); }
+.gallery-links a:is(:hover, :focus-visible) .link-arrow,
+.home-work-link:is(:hover, :focus-visible) .link-arrow { transform: translateX(3px); }
 .gallery-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .gallery-links :is(a::before, .link-arrow) { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gallery-links :is(a::before, .link-arrow), .home-work-link .link-arrow { transition: none; } }
 /* Narrow sidebars (about 700-1000px windows): the two-column table and link rows cramp and wrap,
    so collapse them into plain meta lines and one row of inline links. Labels stay for screen readers. */
 .gallery-thumbs {
@@ -446,6 +466,8 @@ html:has(.project-gallery[open]) { overflow: hidden; }
   .home .grid-overlay > span:nth-child(n) { display: block; }
   .home .mobile-logo-link { width: fit-content; margin-bottom: 24px; }
   .home-intro { row-gap: 18px; }
+  .home-work-link { grid-column: 1 / -1; margin-top: -10px; }
+  .home-selected { margin-top: clamp(24px, 9vh - 52px, 36px); }
   .home-intro .home-name { grid-column: 1 / -1; }
   .home-intro > div { grid-column: span 6; }
 }
