@@ -7,11 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 DEPLOY_SCRIPT = ROOT / "scripts" / "deploy-2026.sh"
 
 contents = DEPLOY_SCRIPT.read_text()
-public_dirs = sorted(path.parent.name for path in ROOT.glob("*/index.html"))
+public_dirs = sorted(
+    path.parent.name for path in ROOT.glob("*/index.html") if not path.parent.name.startswith(".")
+)
 
 required_tokens = [
     'cp index.html "$STAGING_DIR/"',
-    'cp -R assets "$STAGING_DIR/"',
+    'stage_public_dir assets',
+    "rsync -a --include '.htaccess' --exclude '.*' \"$1\" \"$STAGING_DIR/\"",
+    "--exclude '.*/'",
+    "Refusing to deploy hidden files or directories from staging",
     'PUBLIC_DIRS=(',
     'ROOT_PUBLIC_FILES=(',
     'RSYNC_DELETE_ARGS=(',
@@ -28,7 +33,7 @@ required_tokens = [
     # /sendmoi/ is the SendMoi gallery now (docs/gallery-urls.md); its policy pages still go to send.moi.
     'RewriteRule ^(${gallery_paths:-none})/([0-9]+)?$ ${site_path}/share/\\$1.html [L]',
     'RewriteRule ^share/(${gallery_paths:-none})\\.html$ ${site_path}/\\$1/ [R=301,L]',
-    'cp -R share "$STAGING_DIR/"',
+    'stage_public_dir share',
     'RewriteRule ^sendmoi/(accessibility|privacy|terms)/?$ https://send.moi/\\$1/ [R=301,L,NE]',
     'RewriteRule ^mailmoi/?$ https://send.moi/ [R=301,L,NE]',
     'RewriteRule ^mailmoi/(accessibility|privacy|terms)/?$ https://send.moi/\\$1/ [R=301,L,NE]',
@@ -53,7 +58,7 @@ required_tokens = [
     'SYNC_PATHS+=("$STAGING_DIR/$file")',
     'for dir in "${PUBLIC_DIRS[@]}"; do',
     'if [[ -d "$dir" ]]; then',
-    'cp -R "$dir" "$STAGING_DIR/"',
+    'stage_public_dir "$dir"',
     'if [[ -d "$STAGING_DIR/$dir" ]]; then',
     'SYNC_PATHS+=("$STAGING_DIR/$dir")',
     'if [[ "$dir" == "work" ]]; then',
@@ -62,7 +67,7 @@ required_tokens = [
     'Sync work/ without --delete',
     'resume_pdf_cache_bust=',
     'assets/files/John-Niedermeyer-Resume.pdf',
-    './scripts/update-sitemap.py --site-url "$SITE_URL" --output "$STAGING_DIR/sitemap.xml"',
+    './scripts/update-sitemap.py --site-url "$SITE_URL" --site-root "$STAGING_DIR" --source-root . --output "$STAGING_DIR/sitemap.xml"',
 ]
 
 for token in required_tokens:
@@ -81,6 +86,14 @@ for line in match.group("body").splitlines():
     if not stripped or stripped.startswith("#"):
         continue
     listed_dirs.append(stripped)
+
+# The sitemap must be generated from the staged site, after every public
+# directory is copied in, not from a scan of the checkout.
+sitemap_at = contents.find("./scripts/update-sitemap.py")
+dirs_copied_at = contents.find('stage_public_dir "$dir"')
+if sitemap_at < dirs_copied_at:
+    print("sitemap must be generated after public directories are staged")
+    sys.exit(1)
 
 listed_set = set(listed_dirs)
 public_set = set(public_dirs)
