@@ -25,6 +25,11 @@ jobs:
       - name: Check social metadata
         run: ./scripts/check-social-metadata.py
 
+      - name: Check deploy scope and sitemap
+        run: |
+          python3 scripts/check-deploy-2026.py
+          python3 scripts/test-sitemap.py
+
       - name: Minify CSS and JS
         run: |
           npm install -g lightningcss-cli terser
