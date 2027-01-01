@@ -48,6 +48,8 @@ The deploy does **not** ship the token. Do this once on the host:
    return [
        'raindrop_token' => 'PASTE_TEST_TOKEN',
        'secret' => 'PASTE_A_LONG_RANDOM_STRING', // e.g. output of: openssl rand -hex 32
+       // Optional: shared passphrase for "I bought this". Leave it out and the button stays open.
+       // 'buy_passphrase' => 'blue whale',
        // Optional overrides:
        // 'wishlist_collection' => 71964337,
        // 'bought_collection' => 77608075,
@@ -55,6 +57,8 @@ The deploy does **not** ship the token. Do this once on the host:
    ```
 
 3. Run `chmod 700 /home2/suckahs/nieder-private` and `chmod 600 /home2/suckahs/nieder-private/wishlist-config.php`.
+
+**Passphrase:** with `buy_passphrase` set, anyone can still view the list, but "Mark as bought" asks for the passphrase and the server checks it. The match ignores case and extra spaces. Wrong guesses count against the same rate limits as presses. A correct passphrase is remembered in that browser's localStorage, so family only type it once. Undo needs no passphrase, because it already needs the buyer's own undo token. To change the passphrase, edit the config file; there's no deploy.
 
 `api.php` finds this folder by walking up from its own location to `public_html`. Set the `WISHLIST_PRIVATE_DIR` environment variable to use a different folder (handy for local testing). Rate-limit and undo state goes in `nieder-private/wishlist-data/<hash>/`, with separate state for staging (`/2026`) and production.
 

@@ -14,6 +14,7 @@
  * Endpoints:
  *   GET  api.php                 -> { items: [...], formToken }
  *   POST api.php action=buy      -> { ok, item, undoToken, undoExpiresAt }
+ *     (needs "passphrase" when the config sets buy_passphrase; GET reports needsPassphrase)
  *   POST api.php action=undo     -> { ok, item }
  *
  * Written for PHP 7.2+ so it runs on older shared hosting.
@@ -92,6 +93,32 @@ function wl_config(): array
         'api_base' => 'https://api.raindrop.io/rest/v1',
     ], $loaded);
     return $config;
+}
+
+/** The shared passphrase for "I bought this", or '' when none is set (button stays open). */
+function wl_passphrase(): string
+{
+    return trim((string) (wl_config()['buy_passphrase'] ?? ''));
+}
+
+/** Case- and spacing-insensitive, so "Blue Whale" and "blue  whale" both match. */
+function wl_normalize_passphrase(string $value): string
+{
+    $value = trim(preg_replace('/\s+/u', ' ', $value) ?? '');
+    return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
+}
+
+function wl_check_passphrase(string $given): void
+{
+    $expected = wl_passphrase();
+    if ($expected === '') {
+        return;
+    }
+    // Wrong guesses count against the same limits as presses, so it can't be brute-forced.
+    wl_rate_limit();
+    if (!hash_equals(wl_normalize_passphrase($expected), wl_normalize_passphrase(substr($given, 0, 200)))) {
+        wl_fail(403, 'bad_passphrase', "That passphrase doesn't match. Ask John for it.");
+    }
 }
 
 /** Data dir per deployment, so staging (/2026) and production keep separate state. */
@@ -668,6 +695,8 @@ function wl_buy(array $input): void
         wl_fail(400, 'bad_request', 'Missing item.');
     }
     $name = wl_clean_name((string) ($input['from'] ?? ''));
+    $guarded = wl_passphrase() !== '';
+    wl_check_passphrase((string) ($input['passphrase'] ?? ''));
 
     $raw = wl_get_raindrop($id);
     $collection = wl_collection_of($raw);
@@ -680,7 +709,9 @@ function wl_buy(array $input): void
         wl_fail(404, 'not_found', 'That item is no longer on the list.');
     }
 
-    wl_rate_limit();
+    if (!$guarded) {
+        wl_rate_limit(); // guarded presses were already counted in wl_check_passphrase()
+    }
 
     $line = 'Bought' . ($name !== '' ? ' by ' . $name : '') . ' · ' . gmdate('Y-m-d') . ' · ' . WL_NOTE_MARKER;
     $note = wl_strip_bought_line((string) ($raw['note'] ?? ''));
@@ -757,7 +788,7 @@ if ($method === 'GET') {
     if (isset($_GET['refresh_prices'])) {
         wl_respond(200, ['ok' => true] + wl_refresh_prices());
     }
-    wl_respond(200, ['ok' => true, 'items' => wl_apply_prices(wl_items()), 'formToken' => wl_form_token()]);
+    wl_respond(200, ['ok' => true, 'items' => wl_apply_prices(wl_items()), 'formToken' => wl_form_token(), 'needsPassphrase' => wl_passphrase() !== '']);
 }
 
 if ($method !== 'POST') {

@@ -63,6 +63,23 @@
 
   let items = [];
   let formToken = "";
+  let needsPassphrase = false;
+  const PASSPHRASE_KEY = "wishlist-passphrase";
+  const savedPassphrase = () => {
+    try {
+      return window.localStorage.getItem(PASSPHRASE_KEY) || "";
+    } catch (error) {
+      return "";
+    }
+  };
+  const savePassphrase = (value) => {
+    try {
+      if (value) window.localStorage.setItem(PASSPHRASE_KEY, value);
+      else window.localStorage.removeItem(PASSPHRASE_KEY);
+    } catch (error) {
+      // Private browsing: they'll just type it again next time.
+    }
+  };
   let toastTimer = 0;
   let toastUndoId = 0;
 
@@ -190,6 +207,10 @@
     const undoButton = node.querySelector('[data-action="undo"]');
     const boughtText = node.querySelector(".wishlist-item-bought");
     const form = node.querySelector(".wishlist-buy-form");
+    const passphraseField = form.querySelector("[data-passphrase]");
+    passphraseField.hidden = !needsPassphrase;
+    form.elements.passphrase.required = needsPassphrase;
+    form.elements.passphrase.value = needsPassphrase ? savedPassphrase() : "";
     buyButton.setAttribute("aria-label", `I bought this: ${item.title}`);
 
     if (item.bought) {
@@ -277,6 +298,7 @@
     }
     items = Array.isArray(result.items) ? result.items : [];
     formToken = result.formToken || "";
+    needsPassphrase = Boolean(result.needsPassphrase);
     render();
     return true;
   };
@@ -288,11 +310,13 @@
       action: "buy",
       id: item.id,
       from: form.elements.from.value,
+      passphrase: needsPassphrase ? form.elements.passphrase.value : "",
       website: form.elements.website.value,
     });
     buttons.forEach((button) => (button.disabled = false));
 
     if (result.ok && result.item) {
+      if (needsPassphrase) savePassphrase(form.elements.passphrase.value);
       setUndo(item.id, result.undoToken, result.undoExpiresAt);
       replaceItem(result.item);
       render();
@@ -304,6 +328,10 @@
       await load();
       showToast(result.message || "Someone already marked this one.");
       return;
+    }
+    if (result.error === "bad_passphrase") {
+      savePassphrase("");
+      form.elements.passphrase.select();
     }
     showToast(result.message || "That didn't go through. Try again.");
   };
