@@ -16,6 +16,9 @@
  *   POST api.php action=buy      -> { ok, item, undoToken, undoExpiresAt }
  *     (needs "passphrase" when the config sets buy_passphrase; GET reports needsPassphrase)
  *   POST api.php action=undo     -> { ok, item }
+ *   GET  api.php?refresh_prices=1        -> refreshes a few stale store prices
+ *   GET  api.php?refresh_prices=1&deep=1 -> refreshes up to 15 in one call
+ *   GET  api.php?price_report=1          -> store price history and drops, for sale alerts
  *
  * Written for PHP 7.2+ so it runs on older shared hosting.
  */
@@ -31,6 +34,13 @@ const WL_PRICE_TTL = 86400;            // re-check a store page's price once a d
 const WL_PRICE_RETRY = 21600;          // after a failed fetch, wait 6 hours
 const WL_PRICE_BATCH = 4;              // store pages fetched per refresh call
 const WL_PRICE_REFRESH_GAP = 45;       // seconds between refresh calls site-wide
+const WL_PRICE_DEEP_MAX = 15;          // store pages a deep refresh may fetch
+const WL_PRICE_DEEP_BUDGET = 20;       // seconds a deep refresh may spend fetching
+const WL_PRICE_HISTORY_DAYS = 120;     // daily price points kept per item
+const WL_PRICE_USUAL_DAYS = 60;        // a drop is measured from the high of this window
+const WL_ALERT_DROP = 15;              // percent below the usual price that counts as a sale
+const WL_AMAZON_TTL = 259200;          // Amazon prices (via Canopy) are checked every 3 days
+const WL_CANOPY_MONTHLY_CAP = 90;      // stay under Canopy's 100 free lookups a month
 const WL_NOTE_MARKER = 'Bought via nieder.me/wishlist';
 
 // Spam limits: [max actions, window in seconds]
@@ -91,6 +101,7 @@ function wl_config(): array
         'wishlist_collection' => 71964337,
         'bought_collection' => 77608075,
         'api_base' => 'https://api.raindrop.io/rest/v1',
+        'canopy_base' => 'https://rest.canopyapi.co',
     ], $loaded);
     return $config;
 }
@@ -398,11 +409,16 @@ function wl_items(): array
 
 // ---------------------------------------------------------------------------
 // Store prices. Raindrop has no price field, so prices come from:
-//   1. a price typed into the Raindrop note (always wins), else
-//   2. the product page's own structured data (JSON-LD, Open Graph or
+//   1. the product page's own structured data (JSON-LD, Open Graph or
 //      schema.org microdata), fetched a few at a time and cached for a day.
 // Many shops (Amazon especially) block automated requests; those items just
-// show no price unless one is typed into the note.
+// show no price unless one is typed into the note. When the config has a
+// canopy_api_key, Amazon prices come from the Canopy API instead, capped at
+// WL_CANOPY_MONTHLY_CAP lookups a month.
+//
+// Store prices are also fetched for items with a note price. A live store
+// price replaces a single note price on the page; note ranges and "$25+" stay. Each item keeps one price
+// point a day, for the price report that feeds John's private sale alerts.
 // ---------------------------------------------------------------------------
 
 function wl_prices_path(): string
@@ -534,8 +550,138 @@ function wl_fetch_page(string $url): string
     return $status >= 200 && $status < 300 ? $body : '';
 }
 
-/** Refreshes a few stale store prices. Called by the page in the background. */
-function wl_refresh_prices(): array
+/** A plain amount from a single price such as "$1,299.99", or null for ranges and "$25+". */
+function wl_price_amount(string $price): ?float
+{
+    if (!preg_match('/^(?:[A-Z]{2,3}\s?|CA\$|A\$|[$€£¥])?\s?([\d,]+(?:\.\d+)?)$/u', trim($price), $m)) {
+        return null;
+    }
+    $value = (float) str_replace(',', '', $m[1]);
+    return $value > 0 ? $value : null;
+}
+
+function wl_is_amazon(string $link): bool
+{
+    $host = strtolower((string) parse_url($link, PHP_URL_HOST));
+    return (bool) preg_match('/(^|\.)amazon\.[a-z.]+$|^(www\.)?a\.co$|^(www\.)?amzn\.(to|com)$/', $host);
+}
+
+function wl_canopy_key(): string
+{
+    return trim((string) (wl_config()['canopy_api_key'] ?? ''));
+}
+
+/** Follows a short link (a.co, amzn.to) to the product page's address. */
+function wl_resolve_url(string $url): string
+{
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_NOBODY => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 5,
+        CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_TIMEOUT => 6,
+        CURLOPT_CONNECTTIMEOUT => 3,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => ['User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'],
+    ]);
+    curl_exec($ch);
+    $final = (string) curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
+    curl_close($ch);
+    return $final !== '' ? $final : $url;
+}
+
+function wl_amazon_asin(string $link): string
+{
+    $pattern = '#/(?:dp|gp/product|gp/aw/d|product)/([A-Z0-9]{10})(?:[/?&]|$)#i';
+    if (preg_match($pattern, $link, $m)) {
+        return strtoupper($m[1]);
+    }
+    if (preg_match($pattern, wl_resolve_url($link), $m)) {
+        return strtoupper($m[1]);
+    }
+    return '';
+}
+
+/**
+ * Looks up an Amazon price with the Canopy API. Every call counts against the
+ * monthly cap, kept in $prices['_canopy']. Returns null when the cap is spent.
+ */
+function wl_canopy_price(string $asin, array &$prices): ?string
+{
+    $month = gmdate('Y-m');
+    $usage = $prices['_canopy'] ?? [];
+    if (($usage['month'] ?? '') !== $month) {
+        $usage = ['month' => $month, 'count' => 0];
+    }
+    if ((int) $usage['count'] >= WL_CANOPY_MONTHLY_CAP) {
+        return null;
+    }
+    $usage['count'] = (int) $usage['count'] + 1;
+    $prices['_canopy'] = $usage;
+
+    $ch = curl_init(rtrim((string) wl_config()['canopy_base'], '/') . '/api/amazon/product?' . http_build_query(['asin' => $asin, 'domain' => 'US']));
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT => 10,
+        CURLOPT_CONNECTTIMEOUT => 4,
+        CURLOPT_HTTPHEADER => ['API-KEY: ' . wl_canopy_key(), 'Accept: application/json'],
+    ]);
+    $body = (string) curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    if ($status !== 200) {
+        return '';
+    }
+    $price = json_decode($body, true)['data']['amazonProduct']['price'] ?? null;
+    if (!is_array($price) || !isset($price['value'])) {
+        return '';
+    }
+    return wl_format_price((string) $price['value'], (string) ($price['currency'] ?? 'USD'));
+}
+
+/** Fetches one item's store price and adds it to the item's daily history. */
+function wl_price_entry(string $link, array $old, array &$prices): array
+{
+    $entry = ['source' => 'page'];
+    if (wl_is_amazon($link) && wl_canopy_key() !== '') {
+        $asin = (string) ($old['asin'] ?? '');
+        if ($asin === '') {
+            $asin = wl_amazon_asin($link);
+        }
+        $price = $asin !== '' ? wl_canopy_price($asin, $prices) : '';
+        if ($price === null) {
+            // Monthly cap spent: keep the last price and try again after the TTL.
+            return ['at' => time()] + $old;
+        }
+        $entry = ['source' => 'canopy', 'asin' => $asin];
+    } else {
+        $price = wl_extract_price(wl_fetch_page($link));
+    }
+
+    $history = (array) ($old['history'] ?? []);
+    $amount = wl_price_amount($price);
+    if ($amount !== null) {
+        $day = gmdate('Y-m-d');
+        $last = end($history);
+        if ($last && $last[0] === $day) {
+            array_pop($history);
+        }
+        $history[] = [$day, $amount];
+        $cutoff = gmdate('Y-m-d', time() - WL_PRICE_HISTORY_DAYS * 86400);
+        $history = array_values(array_filter($history, function ($point) use ($cutoff) {
+            return $point[0] >= $cutoff;
+        }));
+    }
+    return ['price' => $price, 'at' => time()] + $entry + ['history' => $history];
+}
+
+/**
+ * Refreshes stale store prices. The page calls this in the background and
+ * fetches a few; deep=1 (used by the daily sale check) fetches up to 15.
+ */
+function wl_refresh_prices(bool $deep = false): array
 {
     $lockPath = wl_data_dir() . '/prices.lock';
     $lock = fopen($lockPath, 'c');
@@ -551,37 +697,127 @@ function wl_refresh_prices(): array
     $prices['_last_run'] = $now;
     file_put_contents(wl_prices_path(), json_encode($prices), LOCK_EX);
 
+    $canopy = wl_canopy_key() !== '';
     $stale = [];
     foreach (wl_items() as $item) {
-        if ($item['bought'] || ($item['price'] ?? '') !== '') {
-            continue; // bought items and note prices never need fetching
+        if ($item['bought']) {
+            continue; // bought items never need fetching
         }
         $entry = $prices[$item['link']] ?? null;
         $age = $entry ? $now - (int) $entry['at'] : PHP_INT_MAX;
-        $ttl = $entry && $entry['price'] !== '' ? WL_PRICE_TTL : WL_PRICE_RETRY;
+        $ttl = $canopy && wl_is_amazon($item['link']) ? WL_AMAZON_TTL : WL_PRICE_TTL;
+        if ($entry && ($entry['price'] ?? '') === '') {
+            $ttl = min($ttl, WL_PRICE_RETRY);
+        }
         if ($age >= $ttl) {
             $stale[] = $item['link'];
         }
     }
-    $stale = array_slice(array_unique($stale), 0, WL_PRICE_BATCH);
+    $stale = array_values(array_unique($stale));
+    $max = $deep ? WL_PRICE_DEEP_MAX : WL_PRICE_BATCH;
+    $started = microtime(true);
+    $done = 0;
     foreach ($stale as $link) {
-        $prices[$link] = ['price' => wl_extract_price(wl_fetch_page($link)), 'at' => time()];
+        if ($done >= $max || ($deep && microtime(true) - $started > WL_PRICE_DEEP_BUDGET)) {
+            break;
+        }
+        $prices[$link] = wl_price_entry($link, (array) ($prices[$link] ?? []), $prices);
+        $done++;
     }
-    if ($stale) {
+    if ($done) {
         file_put_contents(wl_prices_path(), json_encode($prices), LOCK_EX);
     }
     flock($lock, LOCK_UN);
     fclose($lock);
-    return ['refreshed' => count($stale), 'busy' => false];
+    return ['refreshed' => $done, 'remaining' => count($stale) - $done, 'busy' => false];
 }
 
-/** Fills in fetched store prices where the note doesn't give one. */
+/**
+ * Store price history for every wanted item, with drops measured from the
+ * item's usual price: the highest of its note price and its store prices over
+ * the last WL_PRICE_USUAL_DAYS days. "since" is the day the current low began,
+ * so a daily check can tell a new sale from one it already reported.
+ */
+function wl_price_report(): array
+{
+    $prices = wl_read_prices();
+    $cutoff = gmdate('Y-m-d', time() - WL_PRICE_USUAL_DAYS * 86400);
+    $items = [];
+    foreach (wl_items() as $item) {
+        if ($item['bought']) {
+            continue;
+        }
+        $entry = (array) ($prices[$item['link']] ?? []);
+        $history = (array) ($entry['history'] ?? []);
+        $current = wl_price_amount((string) ($entry['price'] ?? ''));
+        $noteAmount = wl_price_amount((string) $item['price']);
+        $window = [];
+        foreach ($history as $point) {
+            if ($point[0] >= $cutoff) {
+                $window[] = (float) $point[1];
+            }
+        }
+        if ($noteAmount !== null) {
+            $window[] = $noteAmount;
+        }
+        $usual = $window ? max($window) : null;
+        $drop = $current !== null && $usual !== null && $usual > $current
+            ? round(($usual - $current) / $usual * 100, 1) : 0.0;
+        $since = null;
+        if ($current !== null) {
+            for ($i = count($history) - 1; $i >= 0 && (float) $history[$i][1] <= $current * 1.005; $i--) {
+                $since = $history[$i][0];
+            }
+        }
+        $lowest = $history ? min(array_map(function ($p) { return (float) $p[1]; }, $history)) : null;
+        $items[] = [
+            'title' => $item['title'],
+            'link' => $item['link'],
+            'store' => $item['store'],
+            'note_price' => $item['price'],
+            'store_price' => (string) ($entry['price'] ?? ''),
+            'source' => (string) ($entry['source'] ?? ''),
+            'checked_at' => isset($entry['at']) ? gmdate('c', (int) $entry['at']) : null,
+            'usual' => $usual,
+            'current' => $current,
+            'drop_pct' => $drop,
+            'since' => $since,
+            'lowest' => $lowest,
+            'history' => $history,
+        ];
+    }
+    $sales = array_values(array_filter($items, function ($i) {
+        return $i['drop_pct'] >= WL_ALERT_DROP;
+    }));
+    $usage = $prices['_canopy'] ?? [];
+    return [
+        'ok' => true,
+        'generated' => gmdate('c'),
+        'threshold_pct' => WL_ALERT_DROP,
+        'canopy' => [
+            'configured' => wl_canopy_key() !== '',
+            'used_this_month' => ($usage['month'] ?? '') === gmdate('Y-m') ? (int) $usage['count'] : 0,
+            'monthly_cap' => WL_CANOPY_MONTHLY_CAP,
+        ],
+        'sales' => $sales,
+        'items' => $items,
+    ];
+}
+
+/**
+ * Puts the live store price on each card. A store price replaces a single
+ * typed note price (so a sale that ended shows the full price again), but
+ * never a note range or "$25+", and the note price is the fallback whenever
+ * the store page gives none.
+ */
 function wl_apply_prices(array $items): array
 {
     $prices = wl_read_prices();
     foreach ($items as &$item) {
-        if (($item['price'] ?? '') === '' && !empty($prices[$item['link']]['price'])) {
-            $item['price'] = $prices[$item['link']]['price'];
+        $store = (string) ($prices[$item['link']]['price'] ?? '');
+        $note = (string) ($item['price'] ?? '');
+        if ($store !== '' && ($note === '' || wl_price_amount($note) !== null)) {
+            $item['price'] = $store;
         }
     }
     unset($item);
@@ -786,7 +1022,10 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
     if (isset($_GET['refresh_prices'])) {
-        wl_respond(200, ['ok' => true] + wl_refresh_prices());
+        wl_respond(200, ['ok' => true] + wl_refresh_prices(isset($_GET['deep'])));
+    }
+    if (isset($_GET['price_report'])) {
+        wl_respond(200, wl_price_report());
     }
     wl_respond(200, ['ok' => true, 'items' => wl_apply_prices(wl_items()), 'formToken' => wl_form_token(), 'needsPassphrase' => wl_passphrase() !== '']);
 }

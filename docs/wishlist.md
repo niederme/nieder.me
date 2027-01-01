@@ -17,12 +17,21 @@ Raindrop.io is the source of truth, so nothing is stored in this repo:
 
 Each card also shows the item's Raindrop excerpt, cut to two lines, and a price when one is known:
 
-- **A price in the Raindrop note wins.** Type it anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30`, `price: 120`, `$25+` or a range like `$25-$1,000` (ranges sort by their low end).
+- **The live store price wins over a single note price**, so a sale that ends shows the full price again. Note ranges and `$25+` (gift cards) always stay, and a note price is the fallback when the store page gives none. Type a note price anywhere in the note, for example `$89`, `$1,299.99`, `€45`, `£30`, `price: 120`, `$25+` or a range like `$25-$1,000` (ranges sort by their low end).
 - **Otherwise the server reads the store page's own structured data:** JSON-LD `offers.price`, the `product:price:amount` / `og:price:amount` tags, or microdata `itemprop="price"`. While the page is open, it refreshes 4 pages at a time, at most once every 45 seconds site-wide, and caches each price in `prices.json` for a day. A failed fetch is retried after 6 hours. Amazon and some other shops block these requests, so those items show no price unless you put one in the note.
 
 Any other text in the note, such as size or color, shows on the card as its own line, after the store description and just above the button. The price and the "Bought by…" line are taken out of it, and separate note lines are joined with " · ".
 
 A **Sort** menu above the grid offers Featured (the default: hearted items first, then the collection's manual drag order in Raindrop), Newest first, Oldest first, Lowest price first, and Highest price first. Items without a price count as $0, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`). The "Already bought" section starts collapsed; clicking its heading opens or closes it, and that choice is remembered too (`nieder.wishlist.boughtOpen`).
+
+## Sale alerts
+
+John gets private sale alerts in his Claude project, not on the page. The server keeps one store price a day per wanted item (120 days) in `prices.json`, including items with a note price, so a sale shows up and the page shows the current price.
+
+- `api.php?refresh_prices=1&deep=1` fetches up to 15 stale prices in one call (20-second budget, same 45-second site-wide gap).
+- `api.php?price_report=1` returns every wanted item's note price, store price, history, its *usual* price (the highest of the note price and the last 60 days of store prices), `drop_pct` from that, and `since`, the day the current low began. `sales` lists items at least 15% below usual.
+- A daily Claude scheduled task calls the deep refresh a few times, reads the report and posts in the project only when a sale is new (its `since` is today or yesterday).
+- **Amazon:** with `canopy_api_key` in the config, Amazon items (amazon.com, a.co and amzn.to links; short links are resolved to the ASIN once) are priced through Canopy's `GET /api/amazon/product`, every 3 days, capped at 90 lookups a calendar month (Canopy's free tier is 100). Usage is in the report's `canopy` block. Without a key, Amazon pages are fetched directly as before, which Amazon usually blocks.
 
 A "How does this work?" section at the bottom of the page explains the setup for curious visitors in plain language. Keep it in sync if the Featured order, the undo window or the price sources change.
 
@@ -50,6 +59,8 @@ The deploy does **not** ship the token. Do this once on the host:
        'secret' => 'PASTE_A_LONG_RANDOM_STRING', // e.g. output of: openssl rand -hex 32
        // Optional: shared passphrase for "I bought this". Leave it out and the button stays open.
        // 'buy_passphrase' => 'blue whale',
+       // Optional: Canopy API key (canopyapi.co) for Amazon prices. See "Sale alerts".
+       // 'canopy_api_key' => 'PASTE_CANOPY_KEY',
        // Optional overrides:
        // 'wishlist_collection' => 71964337,
        // 'bought_collection' => 77608075,
