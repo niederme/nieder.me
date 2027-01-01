@@ -24,6 +24,15 @@ Any other text in the note, such as size or color, shows on the card as its own 
 
 A **Sort** menu above the grid offers Featured (the default: hearted items first, then the collection's manual drag order in Raindrop), Newest first, Oldest first, Lowest price first, and Highest price first. Items without a price count as $0, bought items always stay at the bottom, and each visitor's choice is remembered in their own browser (`nieder.wishlist.sort`). The "Already bought" section starts collapsed; clicking its heading opens or closes it, and that choice is remembered too (`nieder.wishlist.boughtOpen`).
 
+## Sale alerts
+
+John gets private sale alerts in his Claude project, not on the page. The server keeps one store price a day per wanted item (120 days) in `prices.json`, including items with a note price: the note still wins on the page, but the store price is tracked so a sale shows up.
+
+- `api.php?refresh_prices=1&deep=1` fetches up to 15 stale prices in one call (20-second budget, same 45-second site-wide gap).
+- `api.php?price_report=1` returns every wanted item's note price, store price, history, its *usual* price (the highest of the note price and the last 60 days of store prices), `drop_pct` from that, and `since`, the day the current low began. `sales` lists items at least 15% below usual.
+- A daily Claude scheduled task calls the deep refresh a few times, reads the report and posts in the project only when a sale is new (its `since` is today or yesterday).
+- **Amazon:** with `canopy_api_key` in the config, Amazon items (amazon.com, a.co and amzn.to links; short links are resolved to the ASIN once) are priced through Canopy's `GET /api/amazon/product`, every 3 days, capped at 90 lookups a calendar month (Canopy's free tier is 100). Usage is in the report's `canopy` block. Without a key, Amazon pages are fetched directly as before, which Amazon usually blocks.
+
 A "How does this work?" section at the bottom of the page explains the setup for curious visitors in plain language. Keep it in sync if the Featured order, the undo window or the price sources change.
 
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
@@ -50,6 +59,8 @@ The deploy does **not** ship the token. Do this once on the host:
        'secret' => 'PASTE_A_LONG_RANDOM_STRING', // e.g. output of: openssl rand -hex 32
        // Optional: shared passphrase for "I bought this". Leave it out and the button stays open.
        // 'buy_passphrase' => 'blue whale',
+       // Optional: Canopy API key (canopyapi.co) for Amazon prices. See "Sale alerts".
+       // 'canopy_api_key' => 'PASTE_CANOPY_KEY',
        // Optional overrides:
        // 'wishlist_collection' => 71964337,
        // 'bought_collection' => 77608075,
