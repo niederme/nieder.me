@@ -517,14 +517,16 @@ if (themeToggles.length > 0) {
   const applyTheme = (theme, persist = true) => {
     const nextTheme = theme === "light" ? "light" : "dark";
     const isLight = nextTheme === "light";
+    // "only" keeps Safari Adaptive Dark Mode from darkening the light theme.
+    const nextColorScheme = isLight ? "light only" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    document.documentElement.style.colorScheme = nextTheme;
+    document.documentElement.style.colorScheme = nextColorScheme;
 
     if (themeColorMeta) {
       themeColorMeta.setAttribute("content", isLight ? "#ffffff" : "#000000");
     }
     if (colorSchemeMeta) {
-      colorSchemeMeta.setAttribute("content", nextTheme);
+      colorSchemeMeta.setAttribute("content", nextColorScheme);
     }
 
     themeToggles.forEach((toggle) => {
