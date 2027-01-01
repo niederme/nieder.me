@@ -261,20 +261,20 @@
       </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=12" defer></script>
+    <script src="wishlist.js?v=13" defer></script>
     <dialog class="wishlist-dialog" data-buy-dialog aria-labelledby="wishlist-buy-title">
-      <form class="wishlist-dialog-form" novalidate>
+      <form class="wishlist-dialog-form" novalidate autocomplete="off">
         <div class="wishlist-dialog-head">
           <h2 class="wishlist-dialog-title" id="wishlist-buy-title">Mark as bought</h2>
           <p class="wishlist-dialog-text" data-buy-item></p>
         </div>
-        <label class="wishlist-field">
-          <span class="wishlist-field-label">From <span class="wishlist-field-optional">(optional)</span></span>
-          <input type="text" name="from" maxlength="60" autocomplete="name" placeholder="Your name" />
-        </label>
         <label class="wishlist-field" data-buy-passphrase hidden>
           <span class="wishlist-field-label">Passphrase</span>
-          <input type="password" name="passphrase" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input type="password" name="passphrase" maxlength="200" autocomplete="current-password" autocapitalize="off" spellcheck="false" />
+        </label>
+        <label class="wishlist-field">
+          <span class="wishlist-field-label">From <span class="wishlist-field-optional">(optional)</span></span>
+          <input type="text" name="from" maxlength="60" autocomplete="off" autocorrect="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" placeholder="Your name" />
         </label>
         <label class="wishlist-hp" aria-hidden="true">
           Website
