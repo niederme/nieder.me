@@ -510,7 +510,7 @@
     passphraseField.hidden = !show;
   };
 
-  // "I bought this" opens the modal: From, plus the passphrase when it's needed and not yet remembered.
+  // "I bought this" opens the modal: From, then the passphrase when it's needed and not yet remembered.
   const openBuy = (item) => {
     buyingItem = item;
     dialogItem.textContent = item.title;
@@ -521,7 +521,7 @@
     showPassphraseField(needsPassphrase && !savedPassphrase());
     dialogForm.querySelectorAll("button").forEach((button) => (button.disabled = false));
     dialog.showModal();
-    (passphraseField.hidden ? dialogForm.elements.from : dialogForm.elements.passphrase).focus();
+    dialogForm.elements.from.focus();
   };
 
   dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.close());

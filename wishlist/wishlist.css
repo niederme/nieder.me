@@ -300,6 +300,29 @@
   display: none;
 }
 
+.wishlist-passphrase {
+  position: relative;
+}
+
+.wishlist-passphrase[hidden] {
+  display: none;
+}
+
+/* Kept in the layout (not display:none) so Safari still sees it as the login's username. */
+.wishlist-login-name {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  pointer-events: none;
+}
+
 .wishlist-field-label {
   font-size: 14px;
   font-weight: 700;

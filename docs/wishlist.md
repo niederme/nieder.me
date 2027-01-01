@@ -34,6 +34,8 @@ John gets private sale alerts in his Claude project, not on the page. The server
 - A daily Claude scheduled task calls the deep refresh a few times, reads the report and posts in the project only when a sale is new (its `since` is today or yesterday).
 - **Amazon:** with `canopy_api_key` in the config, Amazon items (amazon.com, a.co and amzn.to links; short links are resolved to the ASIN once) are priced through Canopy's `GET /api/amazon/product`, every 3 days, capped at 90 lookups a calendar month (Canopy's free tier is 100). Usage is in the report's `canopy` block. Without a key, Amazon pages are fetched directly as before, which Amazon usually blocks.
 
+- **Browser backup:** stores that block the server (Shopify stores behind bot checks, SSENSE and the like) are read by a real browser on Niederstudio. `scripts/wishlist-prices/wishlist_prices.py` runs from a launchd job at 12:45 PM, before the sale check, in Daily Milly's Playwright Chromium with its own profile (`~/.wishlist-prices/profile`). It reads the price report, opens each wanted item the server can't price (not Amazon, not gift cards), reads the Shopify product JSON, JSON-LD or price meta tags, and posts `{action: "prices", prices: [{link, amount, currency}]}` with the `X-Wishlist-Key` header set to `price_submit_key` from the config (the Mac keeps it in Keychain, service `nieder-wishlist-prices`). Those entries have source `browser`, and the server's own refresh leaves them alone for 3 days. Setup steps are at the top of the script.
+
 A "How does this work?" section at the bottom of the page explains the setup for curious visitors in plain language. Keep it in sync if the Featured order, the undo window or the price sources change.
 
 Moving an item between the collections by hand in Raindrop works too. The page picks up the change within about 90 seconds.
@@ -62,6 +64,8 @@ The deploy does **not** ship the token. Do this once on the host:
        // 'buy_passphrase' => 'blue whale',
        // Optional: Canopy API key (canopyapi.co) for Amazon prices. See "Sale alerts".
        // 'canopy_api_key' => 'PASTE_CANOPY_KEY',
+       // Optional: key for prices sent by the Mac's browser check. See "Sale alerts".
+       // 'price_submit_key' => 'PASTE_A_LONG_RANDOM_STRING',
        // Optional overrides:
        // 'wishlist_collection' => 71964337,
        // 'bought_collection' => 77608075,
