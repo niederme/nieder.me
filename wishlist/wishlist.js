@@ -481,7 +481,7 @@
     showPassphraseField(needsPassphrase && !savedPassphrase());
     dialogForm.querySelectorAll("button").forEach((button) => (button.disabled = false));
     dialog.showModal();
-    dialogForm.elements.from.focus();
+    (passphraseField.hidden ? dialogForm.elements.from : dialogForm.elements.passphrase).focus();
   };
 
   dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.close());
