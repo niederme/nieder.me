@@ -648,8 +648,115 @@
   stroke-linejoin: round;
 }
 
+/* Matches the project gallery modal on the home page: tinted surface, 16px corners, round X at top right. */
 .wishlist-history-dialog {
-  width: min(440px, calc(100vw - 32px));
+  --history-surface: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  width: min(480px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 36px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--history-surface);
+  color: var(--fg);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+.wishlist-history-dialog[open] {
+  animation: wishlist-history-in 0.28s ease-out;
+}
+
+@keyframes wishlist-history-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+}
+
+.wishlist-history-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.wishlist-history-close {
+  appearance: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  cursor: pointer;
+}
+
+.wishlist-history-close img {
+  width: 26px;
+  filter: var(--nav-icon-filter);
+}
+
+.wishlist-history-close:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.wishlist-history-body {
+  display: grid;
+  gap: 24px;
+}
+
+.wishlist-history-head {
+  display: grid;
+  gap: 8px;
+  padding-right: 48px;
+}
+
+.wishlist-history-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.wishlist-history-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--label-secondary);
+}
+
+.wishlist-history-text:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .wishlist-history-dialog {
+    padding: 24px;
+  }
+
+  .wishlist-history-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-history-dialog[open] {
+    animation: none;
+  }
 }
 
 .wishlist-history-store {
