@@ -206,7 +206,6 @@
     const buyButton = node.querySelector('[data-action="open"]');
     const undoButton = node.querySelector('[data-action="undo"]');
     const boughtText = node.querySelector(".wishlist-item-bought");
-    const form = node.querySelector(".wishlist-buy-form");
     buyButton.setAttribute("aria-label", `I bought this: ${item.title}`);
 
     if (item.bought) {
@@ -217,22 +216,7 @@
       undoButton.setAttribute("aria-label", `Undo bought: ${item.title}`);
     }
 
-    buyButton.addEventListener("click", () => {
-      buyButton.hidden = true;
-      form.hidden = false;
-      form.querySelector('input[name="from"]').focus();
-    });
-
-    form.querySelector('[data-action="cancel"]').addEventListener("click", () => {
-      form.hidden = true;
-      buyButton.hidden = false;
-      buyButton.focus();
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      markBought(item, form);
-    });
+    buyButton.addEventListener("click", () => openBuy(item));
 
     undoButton.addEventListener("click", () => undoBought(item.id, undoButton));
     return node;
@@ -299,58 +283,76 @@
     return true;
   };
 
-  const dialog = document.querySelector("[data-passphrase-dialog]");
+  const dialog = document.querySelector("[data-buy-dialog]");
+  const dialogForm = dialog.querySelector("form");
+  const dialogItem = dialog.querySelector("[data-buy-item]");
+  const dialogError = dialog.querySelector("[data-buy-error]");
+  const passphraseField = dialog.querySelector("[data-buy-passphrase]");
+  let buyingItem = null;
+  let lastFrom = "";
 
-  // Opens the passphrase modal; resolves with what they typed, or null if they cancel.
-  const askPassphrase = (errorText = "") =>
-    new Promise((resolve) => {
-      const dialogForm = dialog.querySelector("form");
-      const input = dialogForm.elements.passphrase;
-      const error = dialog.querySelector("[data-passphrase-error]");
-      const cancel = dialog.querySelector('[data-action="cancel"]');
-      error.textContent = errorText;
-      error.hidden = !errorText;
-      let value = null;
-      const onSubmit = () => {
-        value = input.value;
-      };
-      const onCancel = () => dialog.close();
-      const onClose = () => {
-        dialogForm.removeEventListener("submit", onSubmit);
-        cancel.removeEventListener("click", onCancel);
-        dialog.removeEventListener("close", onClose);
-        resolve(value);
-      };
-      dialogForm.addEventListener("submit", onSubmit);
-      cancel.addEventListener("click", onCancel);
-      dialog.addEventListener("close", onClose);
-      dialog.showModal();
-      if (errorText) input.select();
-      else input.focus();
-    });
+  const showDialogError = (text) => {
+    dialogError.textContent = text;
+    dialogError.hidden = !text;
+  };
 
-  const markBought = async (item, form, passphraseError = "") => {
-    let passphrase = "";
-    if (needsPassphrase) {
-      passphrase = !passphraseError && savedPassphrase() ? savedPassphrase() : await askPassphrase(passphraseError);
-      if (passphrase === null) {
-        form.querySelector('button[type="submit"]').focus();
-        return;
-      }
+  const showPassphraseField = (show) => {
+    passphraseField.hidden = !show;
+  };
+
+  // "I bought this" opens the modal: From, plus the passphrase when it's needed and not yet remembered.
+  const openBuy = (item) => {
+    buyingItem = item;
+    dialogItem.textContent = item.title;
+    dialogForm.elements.from.value = lastFrom;
+    dialogForm.elements.passphrase.value = "";
+    dialogForm.elements.website.value = "";
+    showDialogError("");
+    showPassphraseField(needsPassphrase && !savedPassphrase());
+    dialogForm.querySelectorAll("button").forEach((button) => (button.disabled = false));
+    dialog.showModal();
+    dialogForm.elements.from.focus();
+  };
+
+  dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.close());
+
+  dialog.addEventListener("close", () => {
+    const id = buyingItem?.id;
+    buyingItem = null;
+    if (id) grid.querySelector(`[data-id="${id}"] [data-action="open"]`)?.focus();
+  });
+
+  dialogForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (buyingItem) markBought(buyingItem);
+  });
+
+  const markBought = async (item) => {
+    const typed = !passphraseField.hidden;
+    const passphrase = needsPassphrase ? (typed ? dialogForm.elements.passphrase.value : savedPassphrase()) : "";
+    if (typed && !passphrase.trim()) {
+      showDialogError("Enter the passphrase.");
+      dialogForm.elements.passphrase.focus();
+      return;
     }
-    const buttons = form.querySelectorAll("button");
+    const from = dialogForm.elements.from.value;
+    const buttons = dialogForm.querySelectorAll("button");
     buttons.forEach((button) => (button.disabled = true));
+    showDialogError("");
     const result = await api({
       action: "buy",
       id: item.id,
-      from: form.elements.from.value,
+      from,
       passphrase,
-      website: form.elements.website.value,
+      website: dialogForm.elements.website.value,
     });
     buttons.forEach((button) => (button.disabled = false));
 
     if (result.ok && result.item) {
       if (needsPassphrase) savePassphrase(passphrase);
+      lastFrom = from.trim();
+      buyingItem = null;
+      dialog.close();
       setUndo(item.id, result.undoToken, result.undoExpiresAt);
       replaceItem(result.item);
       render();
@@ -359,16 +361,19 @@
       return;
     }
     if (result.status === 409) {
+      dialog.close();
       await load();
       showToast(result.message || "Someone already marked this one.");
       return;
     }
     if (result.error === "bad_passphrase") {
       savePassphrase("");
-      markBought(item, form, result.message || "That passphrase doesn't match.");
+      showPassphraseField(true);
+      showDialogError(result.message || "That passphrase doesn't match.");
+      dialogForm.elements.passphrase.select();
       return;
     }
-    showToast(result.message || "That didn't go through. Try again.");
+    showDialogError(result.message || "That didn't go through. Try again.");
   };
 
   const undoBought = async (id, button) => {
