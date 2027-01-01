@@ -843,10 +843,12 @@
   stroke-width: 1;
 }
 
-.wishlist-history-chart .note {
+.wishlist-history-chart .ahead {
   stroke: var(--label-secondary);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+  opacity: 0.6;
 }
 
 .wishlist-history-chart .line {
@@ -977,4 +979,10 @@
     width: 36px;
     height: 36px;
   }
+}
+
+/* The dialog takes focus on open, so the X doesn't show a focus ring until someone tabs to it. */
+.wishlist-dialog:focus,
+.wishlist-history-dialog:focus {
+  outline: none;
 }
