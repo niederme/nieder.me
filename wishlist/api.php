@@ -19,6 +19,8 @@
  *   GET  api.php?refresh_prices=1        -> refreshes a few stale store prices
  *   GET  api.php?refresh_prices=1&deep=1 -> refreshes up to 15 in one call
  *   GET  api.php?price_report=1          -> store price history and drops, for sale alerts
+ *   POST api.php action=prices   -> prices read by a real browser on John's Mac
+ *     (needs the X-Wishlist-Key header to match price_submit_key in the config)
  *
  * Written for PHP 7.2+ so it runs on older shared hosting.
  */
@@ -39,6 +41,7 @@ const WL_PRICE_DEEP_BUDGET = 20;       // seconds a deep refresh may spend fetch
 const WL_PRICE_HISTORY_DAYS = 120;     // daily price points kept per item
 const WL_PRICE_USUAL_DAYS = 60;        // a drop is measured from the high of this window
 const WL_ALERT_DROP = 15;              // percent below the usual price that counts as a sale
+const WL_BROWSER_TTL = 259200;         // a price from the Mac's browser check stands for 3 days
 const WL_AMAZON_TTL = 259200;          // Amazon prices (via Canopy) are checked every 3 days
 const WL_CANOPY_MONTHLY_CAP = 90;      // stay under Canopy's 100 free lookups a month
 const WL_NOTE_MARKER = 'Bought via nieder.me/wishlist';
@@ -663,21 +666,70 @@ function wl_price_entry(string $link, array $old, array &$prices): array
         $price = wl_extract_price(wl_fetch_page($link));
     }
 
-    $history = (array) ($old['history'] ?? []);
+    return ['price' => $price, 'at' => time()] + $entry + ['history' => wl_add_history((array) ($old['history'] ?? []), $price)];
+}
+
+/** Adds today's point (one a day, the latest wins) and drops points past WL_PRICE_HISTORY_DAYS. */
+function wl_add_history(array $history, string $price): array
+{
     $amount = wl_price_amount($price);
-    if ($amount !== null) {
-        $day = gmdate('Y-m-d');
-        $last = end($history);
-        if ($last && $last[0] === $day) {
-            array_pop($history);
-        }
-        $history[] = [$day, $amount];
-        $cutoff = gmdate('Y-m-d', time() - WL_PRICE_HISTORY_DAYS * 86400);
-        $history = array_values(array_filter($history, function ($point) use ($cutoff) {
-            return $point[0] >= $cutoff;
-        }));
+    if ($amount === null) {
+        return $history;
     }
-    return ['price' => $price, 'at' => time()] + $entry + ['history' => $history];
+    $day = gmdate('Y-m-d');
+    $last = end($history);
+    if ($last && $last[0] === $day) {
+        array_pop($history);
+    }
+    $history[] = [$day, $amount];
+    $cutoff = gmdate('Y-m-d', time() - WL_PRICE_HISTORY_DAYS * 86400);
+    return array_values(array_filter($history, function ($point) use ($cutoff) {
+        return $point[0] >= $cutoff;
+    }));
+}
+
+/**
+ * Saves prices that a real browser on John's Mac read from stores that block
+ * this server. Only links on the wanted list are accepted. Those entries are
+ * left alone by the server's own refresh for WL_BROWSER_TTL.
+ */
+function wl_submit_prices(array $input): void
+{
+    $key = trim((string) (wl_config()['price_submit_key'] ?? ''));
+    $sent = (string) ($_SERVER['HTTP_X_WISHLIST_KEY'] ?? '');
+    if ($key === '' || !hash_equals($key, $sent)) {
+        wl_fail(403, 'forbidden', 'Not allowed.');
+    }
+    $wanted = [];
+    foreach (wl_items() as $item) {
+        if (!$item['bought']) {
+            $wanted[$item['link']] = true;
+        }
+    }
+    $lock = fopen(wl_data_dir() . '/prices.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) {
+        wl_fail(503, 'busy', 'Try again.');
+    }
+    $prices = wl_read_prices();
+    $saved = 0;
+    foreach (array_slice((array) ($input['prices'] ?? []), 0, 40) as $row) {
+        $link = (string) ($row['link'] ?? '');
+        $amount = (string) ($row['amount'] ?? '');
+        $currency = preg_match('/^[A-Za-z]{3}$/', (string) ($row['currency'] ?? '')) ? (string) $row['currency'] : 'USD';
+        $price = wl_format_price($amount, $currency);
+        if (!isset($wanted[$link]) || $price === '' || (float) $amount > 100000) {
+            continue;
+        }
+        $old = (array) ($prices[$link] ?? []);
+        $prices[$link] = ['price' => $price, 'at' => time(), 'source' => 'browser', 'history' => wl_add_history((array) ($old['history'] ?? []), $price)];
+        $saved++;
+    }
+    if ($saved) {
+        file_put_contents(wl_prices_path(), json_encode($prices), LOCK_EX);
+    }
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    wl_respond(200, ['ok' => true, 'saved' => $saved]);
 }
 
 /**
@@ -709,6 +761,9 @@ function wl_refresh_prices(bool $deep = false): array
         $entry = $prices[$item['link']] ?? null;
         $age = $entry ? $now - (int) $entry['at'] : PHP_INT_MAX;
         $ttl = $canopy && wl_is_amazon($item['link']) ? WL_AMAZON_TTL : WL_PRICE_TTL;
+        if ($entry && ($entry['source'] ?? '') === 'browser') {
+            $ttl = WL_BROWSER_TTL; // the Mac's browser check keeps this one fresh
+        }
         if ($entry && ($entry['price'] ?? '') === '') {
             $ttl = min($ttl, WL_PRICE_RETRY);
         }
@@ -1049,10 +1104,15 @@ if ($origin !== '' && strtolower((string) parse_url($origin, PHP_URL_HOST)) !== 
     wl_fail(403, 'forbidden', 'Not allowed.');
 }
 
-$raw = file_get_contents('php://input', false, null, 0, 4096);
+$raw = file_get_contents('php://input', false, null, 0, 65536);
 $input = json_decode((string) $raw, true);
 if (!is_array($input)) {
     wl_fail(400, 'bad_request', 'Expected JSON.');
+}
+
+// Prices from the Mac's browser check: key-protected, no form token.
+if ((string) ($input['action'] ?? '') === 'prices') {
+    wl_submit_prices($input);
 }
 
 // Honeypot: real visitors never see or fill this field.
