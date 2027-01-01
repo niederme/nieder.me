@@ -375,62 +375,60 @@
     return node;
   };
 
-  const drawHistory = (history, note) => {
+  const drawHistory = (history) => {
     const width = 352;
     const height = 160;
     const left = 48;
     const right = 8;
     const top = 10;
     const bottom = 24;
+    const DAY = 86400000;
     const svg = svgNode("svg", { viewBox: `0 0 ${width} ${height}`, role: "img" });
     const values = history.map((point) => point[1]);
-    if (note != null) values.push(note);
     let min = Math.min(...values);
     let max = Math.max(...values);
-    if (max - min < max * 0.04) {
-      min -= max * 0.05;
-      max += max * 0.05;
+    // Keep some headroom so a flat or single price sits mid-graph.
+    if (max - min < max * 0.1) {
+      const mid = (max + min) / 2;
+      min = mid * 0.9;
+      max = mid * 1.1;
     }
     const times = history.map((point) => Date.parse(`${point[0]}T00:00:00Z`));
     const first = times[0];
     const last = times[times.length - 1];
-    const x = (t) => (last === first ? (left + width - right) / 2 : left + ((t - first) / (last - first)) * (width - left - right));
+    // The time axis always spans at least 30 days, so early days fill in from the left.
+    const end = Math.max(last, first + 29 * DAY);
+    const x = (t) => left + ((t - first) / (end - first)) * (width - left - right);
     const y = (v) => top + (1 - (v - min) / (max - min)) * (height - top - bottom);
 
-    [max, min].forEach((value) => {
+    [max, (max + min) / 2, min].forEach((value) => {
       svg.appendChild(svgNode("line", { class: "grid", x1: left, x2: width - right, y1: y(value), y2: y(value) }));
       const label = svgNode("text", { class: "label", x: left - 8, y: y(value) + 4, "text-anchor": "end" });
       label.textContent = money(Math.round(value));
       svg.appendChild(label);
     });
-    if (note != null) {
-      svg.appendChild(svgNode("line", { class: "note", x1: left, x2: width - right, y1: y(note), y2: y(note) }));
-    }
+    svg.appendChild(svgNode("line", { class: "axis", x1: left, x2: left, y1: top, y2: height - bottom }));
+
+    const lastPoint = history[history.length - 1];
     if (history.length > 1) {
       const d = history.map((point, i) => `${i ? "L" : "M"}${x(times[i]).toFixed(1)},${y(point[1]).toFixed(1)}`).join(" ");
       svg.appendChild(svgNode("path", { class: "line", d }));
     }
-    const lastPoint = history[history.length - 1];
     svg.appendChild(svgNode("circle", { class: "dot", cx: x(last), cy: y(lastPoint[1]), r: 4 }));
-    const startLabel = svgNode("text", { class: "label", x: left, y: height - 6, "text-anchor": history.length > 1 ? "start" : "middle" });
-    if (history.length === 1) startLabel.setAttribute("x", x(first));
+
+    const startLabel = svgNode("text", { class: "label", x: left, y: height - 6, "text-anchor": "start" });
     startLabel.textContent = dayLabel(history[0][0]);
     svg.appendChild(startLabel);
-    if (history.length > 1) {
-      const endLabel = svgNode("text", { class: "label", x: width - right, y: height - 6, "text-anchor": "end" });
-      endLabel.textContent = dayLabel(lastPoint[0]);
-      svg.appendChild(endLabel);
-    }
+    const endLabel = svgNode("text", { class: "label", x: width - right, y: height - 6, "text-anchor": "end" });
+    endLabel.textContent = dayLabel(new Date(end).toISOString().slice(0, 10));
+    svg.appendChild(endLabel);
     svg.setAttribute(
       "aria-label",
-      `Price went from ${money(history[0][1])} on ${dayLabel(history[0][0])} to ${money(lastPoint[1])} on ${dayLabel(lastPoint[0])}`
+      history.length === 1
+        ? `First saved price: ${money(lastPoint[1])} on ${dayLabel(lastPoint[0])}`
+        : `Price went from ${money(history[0][1])} on ${dayLabel(history[0][0])} to ${money(lastPoint[1])} on ${dayLabel(lastPoint[0])}`
     );
     return svg;
-  };
-
-  const noteAmount = (text) => {
-    const match = /^\$?([\d,]+(?:\.\d+)?)$/.exec((text || "").trim());
-    return match ? Number(match[1].replace(/,/g, "")) : null;
   };
 
   const openHistory = async (item) => {
@@ -467,7 +465,7 @@
       return;
     }
     if (entry.current != null) q("[data-history-now]").textContent = money(entry.current);
-    chart.appendChild(drawHistory(history, noteAmount(entry.note_price)));
+    chart.appendChild(drawHistory(history));
     const addStat = (label, value) => {
       if (value == null || value === "") return;
       const wrap = document.createElement("div");
@@ -478,13 +476,16 @@
       wrap.append(dt, dd);
       stats.appendChild(wrap);
     };
-    addStat("Usual", entry.usual != null ? money(entry.usual) : null);
-    addStat("Lowest", entry.lowest != null ? money(entry.lowest) : null);
-    if (entry.drop_pct > 0) addStat("Below usual", `${Math.round(entry.drop_pct)}%`);
     const days = history.length;
+    if (days > 1) {
+      addStat("Usual", entry.usual != null ? money(entry.usual) : null);
+      addStat("Lowest", entry.lowest != null ? money(entry.lowest) : null);
+    }
+    if (entry.drop_pct > 0) addStat("Below usual", `${Math.round(entry.drop_pct)}%`);
     text.textContent =
-      `${days} ${days === 1 ? "day" : "days"} of store prices, checked once a day.` +
-      (noteAmount(entry.note_price) != null ? " The dashed line is the price in John's note." : "");
+      (days === 1
+        ? `Tracking started ${dayLabel(history[0][0])}. The store price is checked once a day, so the graph fills in from here.`
+        : `${days} days of store prices, checked once a day.`);
   };
 
   if (historyDialog) {
