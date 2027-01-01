@@ -261,9 +261,9 @@
       </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=12" defer></script>
+    <script src="wishlist.js?v=13" defer></script>
     <dialog class="wishlist-dialog" data-buy-dialog aria-labelledby="wishlist-buy-title">
-      <form class="wishlist-dialog-form" novalidate>
+      <form class="wishlist-dialog-form" novalidate autocomplete="off">
         <div class="wishlist-dialog-head">
           <h2 class="wishlist-dialog-title" id="wishlist-buy-title">Mark as bought</h2>
           <p class="wishlist-dialog-text" data-buy-item></p>
@@ -274,7 +274,7 @@
         </label>
         <label class="wishlist-field" data-buy-passphrase hidden>
           <span class="wishlist-field-label">Passphrase</span>
-          <input type="password" name="passphrase" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <input type="text" name="passphrase" maxlength="200" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other" />
         </label>
         <label class="wishlist-hp" aria-hidden="true">
           Website
