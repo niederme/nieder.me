@@ -576,14 +576,17 @@ function wl_resolve_url(string $url): string
 {
     $ch = curl_init($url);
     curl_setopt_array($ch, [
-        CURLOPT_NOBODY => true,
+        // A GET that stops at the first body bytes: Amazon refuses HEAD, and
+        // only the final address after the redirects is needed.
+        CURLOPT_WRITEFUNCTION => function ($ch, $chunk) {
+            return 0;
+        },
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_MAXREDIRS => 5,
         CURLOPT_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
         CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
         CURLOPT_TIMEOUT => 6,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_RETURNTRANSFER => true,
         CURLOPT_HTTPHEADER => ['User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'],
     ]);
     curl_exec($ch);

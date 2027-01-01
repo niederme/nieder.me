@@ -1,0 +1,140 @@
+.prices-page {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.prices {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 72px) 24px 96px;
+}
+
+.prices-header {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-bottom: clamp(32px, 5vh, 56px);
+}
+
+.prices-back {
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+
+.prices-header h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.prices-intro,
+.prices-status {
+  margin: 0;
+  max-width: 40em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--label-secondary);
+}
+
+.prices-status {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.prices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.price-card {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.price-card h2 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.price-card h2 a {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.price-card h2 a:hover {
+  text-decoration: underline;
+}
+
+.price-store {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--label-secondary);
+}
+
+.price-now {
+  margin: 12px 0 0;
+  font-size: 24px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-now .price-off {
+  margin-left: 8px;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.price-chart {
+  display: block;
+  width: 100%;
+  height: 96px;
+  margin-top: 12px;
+  overflow: visible;
+}
+
+.price-chart .line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.price-chart .dot {
+  fill: var(--fg);
+}
+
+.price-chart .note {
+  stroke: var(--label-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.price-chart .axis {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.price-meta {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--label-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-meta span + span {
+  margin-left: 12px;
+}

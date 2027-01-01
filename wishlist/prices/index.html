@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <title>Wishlist Prices | John Niedermeyer</title>
+    <script>
+      (() => {
+        try {
+          if (window.localStorage.getItem("nieder.theme") === "light") {
+            document.documentElement.dataset.theme = "light";
+            document.documentElement.style.colorScheme = "light";
+            document.querySelector('meta[name="color-scheme"]').setAttribute("content", "light");
+          }
+        } catch (error) {
+          // Keep the default theme.
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/css/work-case-study.css?v=20260509-footer-links" />
+    <link rel="stylesheet" href="prices.css?v=1" />
+  </head>
+  <body class="prices-page">
+    <main class="prices">
+      <header class="prices-header">
+        <p class="prices-back"><a class="text-link" href="../">My Wishlist</a></p>
+        <h1>Price History</h1>
+        <p class="prices-intro">
+          Store prices, checked once a day. Dashed lines mark the price typed in the Raindrop note.
+          Items are sorted by how far they are below their usual price.
+        </p>
+        <p class="prices-status" id="prices-status" role="status">Loading prices…</p>
+      </header>
+      <ol class="prices-list" id="prices-list"></ol>
+    </main>
+    <script src="prices.js?v=1" defer></script>
+  </body>
+</html>
