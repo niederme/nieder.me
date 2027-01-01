@@ -111,6 +111,7 @@
 }
 
 .wishlist-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -580,6 +581,29 @@
     padding: 0 14px;
     font-size: 14px;
   }
+
+  .wishlist-item-meta {
+    gap: 8px;
+  }
+
+  .wishlist-item-store {
+    font-size: 12px;
+  }
+
+  /* Two narrow columns leave no room beside "I bought this", so the chart
+     button sits on the image's top-right corner instead. */
+  .wishlist-history-button {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    color: var(--fg);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -831,4 +855,79 @@
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton cards while the list loads, shaped like a real card. */
+.wishlist-skeleton {
+  gap: 8px;
+}
+
+.wishlist-skeleton-block {
+  display: block;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  animation: wishlist-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.wishlist-skeleton-media {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 8px;
+  border-radius: 12px;
+}
+
+.wishlist-skeleton-line {
+  height: 14px;
+  margin: 0 4px;
+}
+
+.wishlist-skeleton-line.is-short {
+  width: 35%;
+}
+
+.wishlist-skeleton-line.is-title {
+  height: 18px;
+  width: 80%;
+  margin-bottom: 4px;
+}
+
+.wishlist-skeleton-line.is-mid {
+  width: 60%;
+}
+
+.wishlist-skeleton-button {
+  width: 120px;
+  height: 40px;
+  margin: 10px 4px 0;
+  border-radius: 999px;
+}
+
+.wishlist-history-skeleton {
+  height: 160px;
+  border-radius: 8px;
+}
+
+/* The status line stays for screen readers while the skeletons show. */
+.wishlist-shell[aria-busy="true"] .wishlist-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes wishlist-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-skeleton-block {
+    animation: none;
+  }
+}
+
+.wishlist-history-button[hidden] {
+  display: none;
 }
