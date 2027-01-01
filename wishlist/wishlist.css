@@ -590,19 +590,16 @@
     font-size: 12px;
   }
 
-  /* Two narrow columns leave no room beside "I bought this", so the chart
-     button sits on the image's top-right corner instead. */
-  .wishlist-history-button {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 36px;
-    height: 36px;
-    border-color: transparent;
-    background: color-mix(in srgb, var(--bg) 80%, transparent);
-    color: var(--fg);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+}
+
+/* Narrower phones (360, 375, and 320 with Display Zoom) get one column. */
+@media (max-width: 392px) {
+  .wishlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wishlist-item-store {
+    font-size: 14px;
   }
 }
 
@@ -930,4 +927,24 @@
 
 .wishlist-history-button[hidden] {
   display: none;
+}
+
+/* After the base rules above so it wins. */
+@media (max-width: 560px) {
+  /* Two columns down to 393px: tighten both buttons so they share one row. */
+  .wishlist-item-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .wishlist-item-actions .wishlist-button {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .wishlist-history-button {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
 }
