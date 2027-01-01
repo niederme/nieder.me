@@ -304,6 +304,10 @@
   gap: 6px;
 }
 
+.wishlist-field[hidden] {
+  display: none;
+}
+
 .wishlist-field-label {
   font-size: 14px;
   font-weight: 700;
