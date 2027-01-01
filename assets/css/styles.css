@@ -44,7 +44,7 @@
 }
 
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: light only;
   --bg: #ffffff;
   --fg: #121212;
   --line: #d6d0c6;
