@@ -35,8 +35,10 @@ jobs:
           npm install -g lightningcss-cli terser
           # Without targets, lightningcss drops -webkit-backdrop-filter, which Safari 17 and earlier need.
           CSS_TARGETS="safari >= 15, ios_saf >= 15, chrome >= 100, firefox >= 100"
+          # Run from each file's folder so sourceMappingURL is just "<name>.css.map".
+          # Given a path, lightningcss writes that path into the URL and browsers 404 on /assets/css/assets/css/....
           for css in assets/css/styles.css assets/css/home.css assets/css/navigation.css assets/css/work-case-study.css assets/css/styleguide.css wishlist/wishlist.css; do
-            lightningcss --minify --sourcemap --targets "$CSS_TARGETS" "$css" -o "$css"
+            (cd "$(dirname "$css")" && lightningcss --minify --sourcemap --targets "$CSS_TARGETS" "$(basename "$css")" -o "$(basename "$css")")
           done
           for js in assets/js/main.js assets/js/home-gallery.js wishlist/wishlist.js; do
             terser "$js" -o "$js" --source-map "url='$(basename "$js").map'" --compress --mangle
