@@ -600,3 +600,128 @@
 .wishlist-item-description[hidden] {
   display: none;
 }
+
+/* Price history: a small chart button at the card's bottom right, and its modal. */
+.wishlist-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wishlist-item-bought {
+  flex-basis: 100%;
+}
+
+.wishlist-history-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--label-secondary);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.wishlist-history-button:hover,
+.wishlist-history-button:focus-visible {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.wishlist-history-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wishlist-history-dialog {
+  width: min(440px, calc(100vw - 32px));
+}
+
+.wishlist-history-store {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.wishlist-history-now {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist-history-now:empty,
+.wishlist-history-chart:empty,
+.wishlist-history-stats:empty {
+  display: none;
+}
+
+.wishlist-history-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wishlist-history-chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.wishlist-history-chart .note {
+  stroke: var(--label-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.wishlist-history-chart .line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.wishlist-history-chart .dot {
+  fill: var(--accent);
+}
+
+.wishlist-history-chart .label {
+  fill: var(--label-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist-history-stats {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.wishlist-history-stats dt {
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.wishlist-history-stats dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

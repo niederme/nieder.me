@@ -93,7 +93,7 @@
     </script>
     <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
     <link rel="stylesheet" href="../assets/css/navigation.css" />
-    <link rel="stylesheet" href="wishlist.css?v=18" />
+    <link rel="stylesheet" href="wishlist.css?v=19" />
   </head>
   <body id="top" class="wishlist-page is-subpage portfolio-page portfolio-subpage">
     <div class="work-page">
@@ -214,6 +214,9 @@
               <p class="wishlist-item-bought" hidden></p>
               <button class="wishlist-button" type="button" data-action="open">I bought this</button>
               <button class="wishlist-button wishlist-button-quiet" type="button" data-action="undo" hidden>Undo</button>
+              <button class="wishlist-history-button" type="button" data-action="history">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 15.5 7.5 10l3.5 3 5.5-7" /><path d="M3 3v14h14" /></svg>
+              </button>
             </div>
           </li>
         </template>
@@ -261,7 +264,7 @@
       </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=12" defer></script>
+    <script src="wishlist.js?v=13" defer></script>
     <dialog class="wishlist-dialog" data-buy-dialog aria-labelledby="wishlist-buy-title">
       <form class="wishlist-dialog-form" novalidate>
         <div class="wishlist-dialog-head">
@@ -286,6 +289,21 @@
           <button class="wishlist-button wishlist-button-quiet" type="button" data-action="cancel">Cancel</button>
         </div>
       </form>
+    </dialog>
+    <dialog class="wishlist-dialog wishlist-history-dialog" data-history-dialog aria-labelledby="wishlist-history-title">
+      <div class="wishlist-dialog-form">
+        <div class="wishlist-dialog-head">
+          <p class="wishlist-history-store" data-history-store></p>
+          <h2 class="wishlist-dialog-title" id="wishlist-history-title" data-history-title></h2>
+        </div>
+        <p class="wishlist-history-now" data-history-now></p>
+        <div class="wishlist-history-chart" data-history-chart></div>
+        <dl class="wishlist-history-stats" data-history-stats></dl>
+        <p class="wishlist-dialog-text" data-history-text></p>
+        <div class="wishlist-form-actions">
+          <button class="wishlist-button" type="button" data-action="close">Close</button>
+        </div>
+      </div>
     </dialog>
   </body>
 </html>
