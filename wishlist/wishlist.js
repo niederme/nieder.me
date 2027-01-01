@@ -2,6 +2,9 @@
   const API = "api.php";
   const UNDO_KEY = "nieder.wishlist.undo";
   const TOAST_MS = 9000;
+  // Cards show whole dollars: "$14.81" -> "$15", "$1,249.95" -> "$1,250". Ranges and "$25+" keep their shape.
+  const roundPrice = (text) =>
+    String(text || "").replace(/(\d{1,3}(?:,\d{3})+|\d+)\.\d+/g, (match) => Math.round(Number(match.replace(/,/g, ""))).toLocaleString("en-US"));
 
   const grid = document.querySelector("[data-wishlist-grid]");
   const status = document.querySelector("[data-wishlist-status]");
@@ -189,7 +192,7 @@
 
     const price = node.querySelector(".wishlist-item-price");
     if (item.price) {
-      price.textContent = item.price;
+      price.textContent = roundPrice(item.price);
       price.hidden = false;
     }
     const note = node.querySelector(".wishlist-item-note");
@@ -330,7 +333,7 @@
     });
   };
 
-  // Price history: the store price saved once a day, fetched from the price report on first open.
+  // Price history: the store price, one point a day, fetched from the price report on first open.
   const historyDialog = document.querySelector("[data-history-dialog]");
   const SVG_NS = "http://www.w3.org/2000/svg";
   let reportPromise = null;
@@ -461,7 +464,7 @@
     if (!history.length) {
       text.textContent = entry && entry.checked_at
         ? "This store blocks automatic price checks, so there's no history yet."
-        : "No prices saved yet. They're checked once a day.";
+        : "No prices saved yet. They're checked every 6 hours.";
       return;
     }
     if (entry.current != null) q("[data-history-now]").textContent = money(entry.current);
@@ -484,8 +487,8 @@
     if (entry.drop_pct > 0) addStat("Below usual", `${Math.round(entry.drop_pct)}%`);
     text.textContent =
       (days === 1
-        ? `Tracking started ${dayLabel(history[0][0])}. The store price is checked once a day, so the graph fills in from here.`
-        : `${days} days of store prices, checked once a day.`);
+        ? `Tracking started ${dayLabel(history[0][0])}. The store price is checked every 6 hours, so the graph fills in from here.`
+        : `${days} days of store prices, checked every 6 hours.`);
   };
 
   if (historyDialog) {
@@ -633,7 +636,7 @@
           current.price = next.price;
           const label = grid.querySelector(`[data-id="${next.id}"] .wishlist-item-price`);
           if (label) {
-            label.textContent = next.price || "";
+            label.textContent = roundPrice(next.price);
             label.hidden = !next.price;
           }
         });
