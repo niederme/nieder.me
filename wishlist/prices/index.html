@@ -35,8 +35,8 @@
         try {
           if (window.localStorage.getItem("nieder.theme") === "light") {
             document.documentElement.dataset.theme = "light";
-            document.documentElement.style.colorScheme = "light";
-            document.querySelector('meta[name="color-scheme"]').setAttribute("content", "light");
+            document.documentElement.style.colorScheme = "light only";
+            document.querySelector('meta[name="color-scheme"]').setAttribute("content", "light only");
           }
         } catch (error) {
           // Keep the default theme.

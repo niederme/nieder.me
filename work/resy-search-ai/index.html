@@ -106,9 +106,9 @@
           document.documentElement.dataset.grid = storedGrid === "1" ? "visible" : "hidden";
           if (storedTheme === "light") {
             document.documentElement.dataset.theme = "light";
-            document.documentElement.style.colorScheme = "light";
+            document.documentElement.style.colorScheme = "light only";
             const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
-            if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", "light");
+            if (colorSchemeMeta) colorSchemeMeta.setAttribute("content", "light only");
           }
         } catch (error) {
           document.documentElement.dataset.grid = "hidden";
