@@ -33,9 +33,10 @@ jobs:
       - name: Minify CSS and JS
         run: |
           npm install -g lightningcss-cli terser
-          lightningcss --minify --sourcemap assets/css/styles.css -o assets/css/styles.css
-          lightningcss --minify --sourcemap assets/css/work-case-study.css -o assets/css/work-case-study.css
-          lightningcss --minify --sourcemap assets/css/styleguide.css -o assets/css/styleguide.css
+          # Run from each file's folder so sourceMappingURL is just "<name>.css.map".
+          for css in assets/css/styles.css assets/css/work-case-study.css assets/css/styleguide.css; do
+            (cd "$(dirname "$css")" && lightningcss --minify --sourcemap "$(basename "$css")" -o "$(basename "$css")")
+          done
           terser assets/js/main.js -o assets/js/main.js --sourcemap "url='main.js.map'" --compress --mangle
 
       - name: Set up SSH
