@@ -93,7 +93,7 @@
     </script>
     <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
     <link rel="stylesheet" href="../assets/css/navigation.css" />
-    <link rel="stylesheet" href="wishlist.css?v=18" />
+    <link rel="stylesheet" href="wishlist.css?v=19" />
   </head>
   <body id="top" class="wishlist-page is-subpage portfolio-page portfolio-subpage">
     <div class="work-page">
@@ -214,6 +214,9 @@
               <p class="wishlist-item-bought" hidden></p>
               <button class="wishlist-button" type="button" data-action="open">I bought this</button>
               <button class="wishlist-button wishlist-button-quiet" type="button" data-action="undo" hidden>Undo</button>
+              <button class="wishlist-history-button" type="button" data-action="history">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 15.5 7.5 10l3.5 3 5.5-7" /><path d="M3 3v14h14" /></svg>
+              </button>
             </div>
           </li>
         </template>
@@ -286,6 +289,19 @@
           <button class="wishlist-button wishlist-button-quiet" type="button" data-action="cancel">Cancel</button>
         </div>
       </form>
+    </dialog>
+    <dialog class="wishlist-history-dialog" data-history-dialog aria-labelledby="wishlist-history-title">
+      <button class="wishlist-history-close" type="button" data-action="close" aria-label="Close price history"><img src="../assets/icons/close.svg" alt="" /></button>
+      <div class="wishlist-history-body">
+        <div class="wishlist-history-head">
+          <p class="wishlist-history-store" data-history-store></p>
+          <h2 class="wishlist-history-title" id="wishlist-history-title" data-history-title></h2>
+        </div>
+        <p class="wishlist-history-now" data-history-now></p>
+        <div class="wishlist-history-chart" data-history-chart></div>
+        <dl class="wishlist-history-stats" data-history-stats></dl>
+        <p class="wishlist-history-text" data-history-text></p>
+      </div>
     </dialog>
   </body>
 </html>

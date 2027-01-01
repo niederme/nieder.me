@@ -600,3 +600,235 @@
 .wishlist-item-description[hidden] {
   display: none;
 }
+
+/* Price history: a small chart button at the card's bottom right, and its modal. */
+.wishlist-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wishlist-item-bought {
+  flex-basis: 100%;
+}
+
+.wishlist-history-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--label-secondary);
+  cursor: pointer;
+  transition:
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.wishlist-history-button:hover,
+.wishlist-history-button:focus-visible {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.wishlist-history-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Matches the project gallery modal on the home page: tinted surface, 16px corners, round X at top right. */
+.wishlist-history-dialog {
+  --history-surface: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  width: min(480px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 36px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--history-surface);
+  color: var(--fg);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+.wishlist-history-dialog[open] {
+  animation: wishlist-history-in 0.28s ease-out;
+}
+
+@keyframes wishlist-history-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+}
+
+.wishlist-history-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.wishlist-history-close {
+  appearance: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fg) 8%, var(--bg));
+  cursor: pointer;
+}
+
+.wishlist-history-close img {
+  width: 26px;
+  filter: var(--nav-icon-filter);
+}
+
+.wishlist-history-close:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.wishlist-history-body {
+  display: grid;
+  gap: 24px;
+}
+
+.wishlist-history-head {
+  display: grid;
+  gap: 8px;
+  padding-right: 48px;
+}
+
+.wishlist-history-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.wishlist-history-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--label-secondary);
+}
+
+.wishlist-history-text:empty {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .wishlist-history-dialog {
+    padding: 24px;
+  }
+
+  .wishlist-history-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-history-dialog[open] {
+    animation: none;
+  }
+}
+
+.wishlist-history-store {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.wishlist-history-now {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist-history-now:empty,
+.wishlist-history-chart:empty,
+.wishlist-history-stats:empty {
+  display: none;
+}
+
+.wishlist-history-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wishlist-history-chart .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.wishlist-history-chart .note {
+  stroke: var(--label-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.wishlist-history-chart .line {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.wishlist-history-chart .dot {
+  fill: var(--accent);
+}
+
+.wishlist-history-chart .label {
+  fill: var(--label-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.wishlist-history-stats {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.wishlist-history-stats dt {
+  font-size: 12px;
+  color: var(--label-secondary);
+}
+
+.wishlist-history-stats dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

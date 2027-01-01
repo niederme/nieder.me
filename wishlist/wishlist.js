@@ -218,6 +218,17 @@
 
     buyButton.addEventListener("click", () => openBuy(item));
 
+    const historyButton = node.querySelector('[data-action="history"]');
+    if (item.bought) {
+      historyButton.remove();
+    } else {
+      historyButton.hidden = !hasHistory(item.link);
+      historyButton.dataset.link = item.link;
+      historyButton.setAttribute("aria-label", `Price history: ${item.title}`);
+      historyButton.title = "Price history";
+      historyButton.addEventListener("click", () => openHistory(item));
+    }
+
     undoButton.addEventListener("click", () => undoBought(item.id, undoButton));
     return node;
   };
@@ -280,8 +291,167 @@
     formToken = result.formToken || "";
     needsPassphrase = Boolean(result.needsPassphrase);
     render();
+    revealHistoryButtons();
     return true;
   };
+
+  // Price history: the store price saved once a day, fetched from the price report on first open.
+  const historyDialog = document.querySelector("[data-history-dialog]");
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let reportPromise = null;
+  let reportByLink = null;
+  // The chart button only shows on items that have saved store prices.
+  const hasHistory = (link) => {
+    const entry = reportByLink && reportByLink.get(link);
+    return Boolean(entry && entry.history && entry.history.length);
+  };
+  const revealHistoryButtons = () =>
+    loadReport().then((byLink) => {
+      if (!byLink) return;
+      reportByLink = byLink;
+      grid.querySelectorAll('[data-action="history"]').forEach((button) => {
+        button.hidden = !hasHistory(button.dataset.link);
+      });
+    });
+  const loadReport = () => {
+    if (!reportPromise) {
+      reportPromise = fetch(`${API}?price_report=1`, { cache: "no-store", credentials: "same-origin" })
+        .then((response) => response.json())
+        .then((report) => {
+          const byLink = new Map();
+          (report.items || []).forEach((entry) => byLink.set(entry.link, entry));
+          return byLink;
+        })
+        .catch(() => {
+          reportPromise = null;
+          return null;
+        });
+    }
+    return reportPromise;
+  };
+
+  const money = (value) =>
+    "$" + Number(value).toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 });
+  const dayLabel = (day) =>
+    new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const svgNode = (tag, attrs) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    return node;
+  };
+
+  const drawHistory = (history, note) => {
+    const width = 352;
+    const height = 160;
+    const left = 48;
+    const right = 8;
+    const top = 10;
+    const bottom = 24;
+    const svg = svgNode("svg", { viewBox: `0 0 ${width} ${height}`, role: "img" });
+    const values = history.map((point) => point[1]);
+    if (note != null) values.push(note);
+    let min = Math.min(...values);
+    let max = Math.max(...values);
+    if (max - min < max * 0.04) {
+      min -= max * 0.05;
+      max += max * 0.05;
+    }
+    const times = history.map((point) => Date.parse(`${point[0]}T00:00:00Z`));
+    const first = times[0];
+    const last = times[times.length - 1];
+    const x = (t) => (last === first ? (left + width - right) / 2 : left + ((t - first) / (last - first)) * (width - left - right));
+    const y = (v) => top + (1 - (v - min) / (max - min)) * (height - top - bottom);
+
+    [max, min].forEach((value) => {
+      svg.appendChild(svgNode("line", { class: "grid", x1: left, x2: width - right, y1: y(value), y2: y(value) }));
+      const label = svgNode("text", { class: "label", x: left - 8, y: y(value) + 4, "text-anchor": "end" });
+      label.textContent = money(Math.round(value));
+      svg.appendChild(label);
+    });
+    if (note != null) {
+      svg.appendChild(svgNode("line", { class: "note", x1: left, x2: width - right, y1: y(note), y2: y(note) }));
+    }
+    if (history.length > 1) {
+      const d = history.map((point, i) => `${i ? "L" : "M"}${x(times[i]).toFixed(1)},${y(point[1]).toFixed(1)}`).join(" ");
+      svg.appendChild(svgNode("path", { class: "line", d }));
+    }
+    const lastPoint = history[history.length - 1];
+    svg.appendChild(svgNode("circle", { class: "dot", cx: x(last), cy: y(lastPoint[1]), r: 4 }));
+    const startLabel = svgNode("text", { class: "label", x: left, y: height - 6, "text-anchor": history.length > 1 ? "start" : "middle" });
+    if (history.length === 1) startLabel.setAttribute("x", x(first));
+    startLabel.textContent = dayLabel(history[0][0]);
+    svg.appendChild(startLabel);
+    if (history.length > 1) {
+      const endLabel = svgNode("text", { class: "label", x: width - right, y: height - 6, "text-anchor": "end" });
+      endLabel.textContent = dayLabel(lastPoint[0]);
+      svg.appendChild(endLabel);
+    }
+    svg.setAttribute(
+      "aria-label",
+      `Price went from ${money(history[0][1])} on ${dayLabel(history[0][0])} to ${money(lastPoint[1])} on ${dayLabel(lastPoint[0])}`
+    );
+    return svg;
+  };
+
+  const noteAmount = (text) => {
+    const match = /^\$?([\d,]+(?:\.\d+)?)$/.exec((text || "").trim());
+    return match ? Number(match[1].replace(/,/g, "")) : null;
+  };
+
+  const openHistory = async (item) => {
+    if (!historyDialog) return;
+    const q = (selector) => historyDialog.querySelector(selector);
+    const chart = q("[data-history-chart]");
+    const stats = q("[data-history-stats]");
+    const text = q("[data-history-text]");
+    q("[data-history-store]").textContent = item.store || "";
+    q("[data-history-title]").textContent = item.title;
+    q("[data-history-now]").textContent = item.price || "";
+    chart.replaceChildren();
+    stats.replaceChildren();
+    text.textContent = "Loading…";
+    if (!historyDialog.open) historyDialog.showModal();
+
+    const report = await loadReport();
+    if (!report) {
+      text.textContent = "Couldn't load the price history. Try again in a minute.";
+      return;
+    }
+    const entry = report.get(item.link);
+    const history = (entry && entry.history) || [];
+    if (!history.length) {
+      text.textContent = entry && entry.checked_at
+        ? "This store blocks automatic price checks, so there's no history yet."
+        : "No prices saved yet. They're checked once a day.";
+      return;
+    }
+    if (entry.current != null) q("[data-history-now]").textContent = money(entry.current);
+    chart.appendChild(drawHistory(history, noteAmount(entry.note_price)));
+    const addStat = (label, value) => {
+      if (value == null || value === "") return;
+      const wrap = document.createElement("div");
+      const dt = document.createElement("dt");
+      const dd = document.createElement("dd");
+      dt.textContent = label;
+      dd.textContent = value;
+      wrap.append(dt, dd);
+      stats.appendChild(wrap);
+    };
+    addStat("Usual", entry.usual != null ? money(entry.usual) : null);
+    addStat("Lowest", entry.lowest != null ? money(entry.lowest) : null);
+    if (entry.drop_pct > 0) addStat("Below usual", `${Math.round(entry.drop_pct)}%`);
+    const days = history.length;
+    text.textContent =
+      `${days} ${days === 1 ? "day" : "days"} of store prices, checked once a day.` +
+      (noteAmount(entry.note_price) != null ? " The dashed line is the price in John's note." : "");
+  };
+
+  if (historyDialog) {
+    historyDialog.querySelector('[data-action="close"]').addEventListener("click", () => historyDialog.close());
+    historyDialog.addEventListener("click", (event) => {
+      if (event.target === historyDialog) historyDialog.close();
+    });
+  }
 
   const dialog = document.querySelector("[data-buy-dialog]");
   const dialogForm = dialog.querySelector("form");
