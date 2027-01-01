@@ -409,16 +409,15 @@ function wl_items(): array
 
 // ---------------------------------------------------------------------------
 // Store prices. Raindrop has no price field, so prices come from:
-//   1. a price typed into the Raindrop note (always wins), else
-//   2. the product page's own structured data (JSON-LD, Open Graph or
+//   1. the product page's own structured data (JSON-LD, Open Graph or
 //      schema.org microdata), fetched a few at a time and cached for a day.
 // Many shops (Amazon especially) block automated requests; those items just
 // show no price unless one is typed into the note. When the config has a
 // canopy_api_key, Amazon prices come from the Canopy API instead, capped at
 // WL_CANOPY_MONTHLY_CAP lookups a month.
 //
-// Store prices are also fetched for items with a note price, so a sale can be
-// spotted. The note price still wins on the page. Each item keeps one price
+// Store prices are also fetched for items with a note price. A live store
+// price replaces a single note price on the page; note ranges and "$25+" stay. Each item keeps one price
 // point a day, for the price report that feeds John's private sale alerts.
 // ---------------------------------------------------------------------------
 
@@ -805,13 +804,20 @@ function wl_price_report(): array
     ];
 }
 
-/** Fills in fetched store prices where the note doesn't give one. */
+/**
+ * Puts the live store price on each card. A store price replaces a single
+ * typed note price (so a sale that ended shows the full price again), but
+ * never a note range or "$25+", and the note price is the fallback whenever
+ * the store page gives none.
+ */
 function wl_apply_prices(array $items): array
 {
     $prices = wl_read_prices();
     foreach ($items as &$item) {
-        if (($item['price'] ?? '') === '' && !empty($prices[$item['link']]['price'])) {
-            $item['price'] = $prices[$item['link']]['price'];
+        $store = (string) ($prices[$item['link']]['price'] ?? '');
+        $note = (string) ($item['price'] ?? '');
+        if ($store !== '' && ($note === '' || wl_price_amount($note) !== null)) {
+            $item['price'] = $store;
         }
     }
     unset($item);
