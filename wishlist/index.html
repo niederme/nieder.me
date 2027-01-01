@@ -93,7 +93,7 @@
     </script>
     <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
     <link rel="stylesheet" href="../assets/css/navigation.css" />
-    <link rel="stylesheet" href="wishlist.css?v=16" />
+    <link rel="stylesheet" href="wishlist.css?v=17" />
   </head>
   <body id="top" class="wishlist-page is-subpage portfolio-page portfolio-subpage">
     <div class="work-page">
@@ -218,10 +218,6 @@
                   <span class="wishlist-field-label">From <span class="wishlist-field-optional">(optional)</span></span>
                   <input type="text" name="from" maxlength="60" autocomplete="name" placeholder="Your name" />
                 </label>
-                <label class="wishlist-field" data-passphrase hidden>
-                  <span class="wishlist-field-label">Passphrase</span>
-                  <input type="password" name="passphrase" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ask John for it" />
-                </label>
                 <label class="wishlist-hp" aria-hidden="true">
                   Website
                   <input type="text" name="website" tabindex="-1" autocomplete="off" />
@@ -279,6 +275,21 @@
       </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=10" defer></script>
+    <script src="wishlist.js?v=11" defer></script>
+    <dialog class="wishlist-dialog" data-passphrase-dialog aria-labelledby="wishlist-passphrase-title">
+      <form class="wishlist-dialog-form" method="dialog">
+        <h2 class="wishlist-dialog-title" id="wishlist-passphrase-title">Enter the passphrase</h2>
+        <p class="wishlist-dialog-text">Marking gifts as bought is for friends and family. Ask John if you don't have it.</p>
+        <label class="wishlist-field">
+          <span class="wishlist-field-label">Passphrase</span>
+          <input type="password" name="passphrase" maxlength="200" required autocomplete="off" autocapitalize="off" spellcheck="false" />
+        </label>
+        <p class="wishlist-dialog-error" data-passphrase-error role="alert" hidden></p>
+        <div class="wishlist-form-actions">
+          <button class="wishlist-button wishlist-button-primary" type="submit">Mark as bought</button>
+          <button class="wishlist-button wishlist-button-quiet" type="button" data-action="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

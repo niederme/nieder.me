@@ -207,10 +207,6 @@
     const undoButton = node.querySelector('[data-action="undo"]');
     const boughtText = node.querySelector(".wishlist-item-bought");
     const form = node.querySelector(".wishlist-buy-form");
-    const passphraseField = form.querySelector("[data-passphrase]");
-    passphraseField.hidden = !needsPassphrase;
-    form.elements.passphrase.required = needsPassphrase;
-    form.elements.passphrase.value = needsPassphrase ? savedPassphrase() : "";
     buyButton.setAttribute("aria-label", `I bought this: ${item.title}`);
 
     if (item.bought) {
@@ -303,20 +299,58 @@
     return true;
   };
 
-  const markBought = async (item, form) => {
+  const dialog = document.querySelector("[data-passphrase-dialog]");
+
+  // Opens the passphrase modal; resolves with what they typed, or null if they cancel.
+  const askPassphrase = (errorText = "") =>
+    new Promise((resolve) => {
+      const dialogForm = dialog.querySelector("form");
+      const input = dialogForm.elements.passphrase;
+      const error = dialog.querySelector("[data-passphrase-error]");
+      const cancel = dialog.querySelector('[data-action="cancel"]');
+      error.textContent = errorText;
+      error.hidden = !errorText;
+      let value = null;
+      const onSubmit = () => {
+        value = input.value;
+      };
+      const onCancel = () => dialog.close();
+      const onClose = () => {
+        dialogForm.removeEventListener("submit", onSubmit);
+        cancel.removeEventListener("click", onCancel);
+        dialog.removeEventListener("close", onClose);
+        resolve(value);
+      };
+      dialogForm.addEventListener("submit", onSubmit);
+      cancel.addEventListener("click", onCancel);
+      dialog.addEventListener("close", onClose);
+      dialog.showModal();
+      if (errorText) input.select();
+      else input.focus();
+    });
+
+  const markBought = async (item, form, passphraseError = "") => {
+    let passphrase = "";
+    if (needsPassphrase) {
+      passphrase = !passphraseError && savedPassphrase() ? savedPassphrase() : await askPassphrase(passphraseError);
+      if (passphrase === null) {
+        form.querySelector('button[type="submit"]').focus();
+        return;
+      }
+    }
     const buttons = form.querySelectorAll("button");
     buttons.forEach((button) => (button.disabled = true));
     const result = await api({
       action: "buy",
       id: item.id,
       from: form.elements.from.value,
-      passphrase: needsPassphrase ? form.elements.passphrase.value : "",
+      passphrase,
       website: form.elements.website.value,
     });
     buttons.forEach((button) => (button.disabled = false));
 
     if (result.ok && result.item) {
-      if (needsPassphrase) savePassphrase(form.elements.passphrase.value);
+      if (needsPassphrase) savePassphrase(passphrase);
       setUndo(item.id, result.undoToken, result.undoExpiresAt);
       replaceItem(result.item);
       render();
@@ -331,7 +365,8 @@
     }
     if (result.error === "bad_passphrase") {
       savePassphrase("");
-      form.elements.passphrase.select();
+      markBought(item, form, result.message || "That passphrase doesn't match.");
+      return;
     }
     showToast(result.message || "That didn't go through. Try again.");
   };
