@@ -111,6 +111,7 @@
 }
 
 .wishlist-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -443,25 +444,53 @@
 }
 
 
+/* "Mark as bought" shares the gallery-style look of the price history modal below. */
 .wishlist-dialog {
-  width: min(400px, calc(100vw - 32px));
+  width: min(440px, calc(100vw - 32px));
   height: fit-content;
   max-height: calc(100dvh - 32px);
   box-sizing: border-box;
   position: fixed;
   inset: 0;
   margin: auto;
-  padding: 24px;
+  padding: 36px;
+  overflow: auto;
   border: 1px solid var(--line);
-  border-radius: 25px;
-  background: var(--bg);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
   color: var(--fg);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+.wishlist-dialog[open] {
+  animation: wishlist-history-in 0.28s ease-out;
 }
 
 .wishlist-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 55%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.wishlist-dialog .wishlist-dialog-head {
+  padding-right: 48px;
+}
+
+@media (max-width: 700px) {
+  .wishlist-dialog {
+    padding: 24px;
+  }
+
+  .wishlist-dialog .wishlist-history-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-dialog[open] {
+    animation: none;
+  }
 }
 
 .wishlist-dialog-form {
@@ -476,8 +505,10 @@
 
 .wishlist-dialog-title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
 }
 
 .wishlist-dialog-text,
@@ -578,6 +609,26 @@
   .wishlist-button {
     min-height: 38px;
     padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .wishlist-item-meta {
+    gap: 8px;
+  }
+
+  .wishlist-item-store {
+    font-size: 12px;
+  }
+
+}
+
+/* Narrower phones (360, 375, and 320 with Display Zoom) get one column. */
+@media (max-width: 392px) {
+  .wishlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wishlist-item-store {
     font-size: 14px;
   }
 }
@@ -831,4 +882,99 @@
   font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton cards while the list loads, shaped like a real card. */
+.wishlist-skeleton {
+  gap: 8px;
+}
+
+.wishlist-skeleton-block {
+  display: block;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  animation: wishlist-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.wishlist-skeleton-media {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 8px;
+  border-radius: 12px;
+}
+
+.wishlist-skeleton-line {
+  height: 14px;
+  margin: 0 4px;
+}
+
+.wishlist-skeleton-line.is-short {
+  width: 35%;
+}
+
+.wishlist-skeleton-line.is-title {
+  height: 18px;
+  width: 80%;
+  margin-bottom: 4px;
+}
+
+.wishlist-skeleton-line.is-mid {
+  width: 60%;
+}
+
+.wishlist-skeleton-button {
+  width: 120px;
+  height: 40px;
+  margin: 10px 4px 0;
+  border-radius: 999px;
+}
+
+.wishlist-history-skeleton {
+  height: 160px;
+  border-radius: 8px;
+}
+
+/* The status line stays for screen readers while the skeletons show. */
+.wishlist-shell[aria-busy="true"] .wishlist-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@keyframes wishlist-skeleton-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-skeleton-block {
+    animation: none;
+  }
+}
+
+.wishlist-history-button[hidden] {
+  display: none;
+}
+
+/* After the base rules above so it wins. */
+@media (max-width: 560px) {
+  /* Two columns down to 393px: tighten both buttons so they share one row. */
+  .wishlist-item-actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .wishlist-item-actions .wishlist-button {
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+
+  .wishlist-history-button {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
 }

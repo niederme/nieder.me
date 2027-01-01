@@ -30,7 +30,7 @@ John gets private sale alerts in his Claude project, not on the page. The server
 
 - `api.php?refresh_prices=1&deep=1` fetches up to 15 stale prices in one call (20-second budget, same 45-second site-wide gap).
 - `api.php?price_report=1` returns every wanted item's note price, store price, history, its *usual* price (the highest of the note price and the last 60 days of store prices), `drop_pct` from that, and `since`, the day the current low began. `sales` lists items at least 15% below usual.
-- Each wanted card has a chart button at its bottom right. It opens a modal that graphs the item's daily store price (dashed line: the note price) with its usual and lowest price, loaded from the price report on first open.
+- Each wanted card has a chart button at its bottom right (below 393px wide the grid goes to one column so both buttons keep their row). It opens a modal that graphs the item's daily store price (dashed line: the note price) with its usual and lowest price, loaded from the price report on first open.
 - A daily Claude scheduled task calls the deep refresh a few times, reads the report and posts in the project only when a sale is new (its `since` is today or yesterday).
 - **Amazon:** with `canopy_api_key` in the config, Amazon items (amazon.com, a.co and amzn.to links; short links are resolved to the ASIN once) are priced through Canopy's `GET /api/amazon/product`, every 3 days, capped at 90 lookups a calendar month (Canopy's free tier is 100). Usage is in the report's `canopy` block. Without a key, Amazon pages are fetched directly as before, which Amazon usually blocks.
 

@@ -281,6 +281,7 @@
     const result = await api();
     shell?.setAttribute("aria-busy", "false");
     if (!result.ok) {
+      grid.replaceChildren();
       setStatus(
         "",
         'The list didn\'t load. Try again in a minute, or browse it on <a href="https://niederme.raindrop.page/wishlist-71964337">Raindrop</a>.'
@@ -292,7 +293,41 @@
     needsPassphrase = Boolean(result.needsPassphrase);
     render();
     revealHistoryButtons();
+    lastLoaded = Date.now();
     return true;
+  };
+
+  // Coming back to a tab left open for a while quietly picks up changes made in
+  // Raindrop: no skeletons, and nothing changes while a modal is open.
+  let lastLoaded = 0;
+  const QUIET_REFRESH_MS = 60000;
+  const quietRefresh = async () => {
+    if (document.hidden || !lastLoaded || Date.now() - lastLoaded < QUIET_REFRESH_MS) return;
+    if (document.querySelector("dialog[open]")) return;
+    lastLoaded = Date.now();
+    const result = await api();
+    if (!result.ok || !Array.isArray(result.items) || document.querySelector("dialog[open]")) return;
+    formToken = result.formToken || formToken;
+    needsPassphrase = Boolean(result.needsPassphrase);
+    reportPromise = null;
+    if (JSON.stringify(result.items) !== JSON.stringify(items)) {
+      items = result.items;
+      render();
+    }
+    revealHistoryButtons();
+  };
+  document.addEventListener("visibilitychange", quietRefresh);
+  window.addEventListener("focus", quietRefresh);
+
+  // Like the site's gallery modal, a click outside the panel closes it.
+  const closeOnBackdrop = (target) => {
+    target.addEventListener("click", (event) => {
+      if (event.target !== target) return;
+      const box = target.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) target.close();
+    });
   };
 
   // Price history: the store price saved once a day, fetched from the price report on first open.
@@ -409,10 +444,16 @@
     q("[data-history-now]").textContent = item.price || "";
     chart.replaceChildren();
     stats.replaceChildren();
-    text.textContent = "Loading…";
+    text.textContent = "";
+    const skeleton = document.createElement("div");
+    skeleton.className = "wishlist-skeleton-block wishlist-history-skeleton";
+    skeleton.setAttribute("aria-label", "Loading price history");
+    skeleton.setAttribute("role", "img");
+    chart.appendChild(skeleton);
     if (!historyDialog.open) historyDialog.showModal();
 
     const report = await loadReport();
+    chart.replaceChildren();
     if (!report) {
       text.textContent = "Couldn't load the price history. Try again in a minute.";
       return;
@@ -448,9 +489,7 @@
 
   if (historyDialog) {
     historyDialog.querySelector('[data-action="close"]').addEventListener("click", () => historyDialog.close());
-    historyDialog.addEventListener("click", (event) => {
-      if (event.target === historyDialog) historyDialog.close();
-    });
+    closeOnBackdrop(historyDialog);
   }
 
   const dialog = document.querySelector("[data-buy-dialog]");
@@ -485,6 +524,7 @@
   };
 
   dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.close());
+  closeOnBackdrop(dialog);
 
   dialog.addEventListener("close", () => {
     const id = buyingItem?.id;
