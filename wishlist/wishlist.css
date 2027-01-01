@@ -843,12 +843,9 @@
   stroke-width: 1;
 }
 
-.wishlist-history-chart .ahead {
-  stroke: var(--label-secondary);
-  stroke-width: 2;
-  stroke-dasharray: 1 6;
-  stroke-linecap: round;
-  opacity: 0.6;
+.wishlist-history-chart .axis {
+  stroke: var(--line);
+  stroke-width: 1;
 }
 
 .wishlist-history-chart .line {
