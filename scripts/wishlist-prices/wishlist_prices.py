@@ -89,7 +89,8 @@ def skip(item):
         return True  # Canopy prices these
     if 'gift' in item['link'].lower():
         return True  # gift cards have no single price
-    return item.get('source') not in ('', None, 'browser')  # the server already reads this store
+    # The server already reads this store: it has a price and didn't come from here.
+    return bool(item.get('store_price')) and item.get('source') != 'browser'
 
 
 def main():
