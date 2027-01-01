@@ -319,6 +319,17 @@
   document.addEventListener("visibilitychange", quietRefresh);
   window.addEventListener("focus", quietRefresh);
 
+  // Like the site's gallery modal, a click outside the panel closes it.
+  const closeOnBackdrop = (target) => {
+    target.addEventListener("click", (event) => {
+      if (event.target !== target) return;
+      const box = target.getBoundingClientRect();
+      const inside =
+        event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+      if (!inside) target.close();
+    });
+  };
+
   // Price history: the store price saved once a day, fetched from the price report on first open.
   const historyDialog = document.querySelector("[data-history-dialog]");
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -478,9 +489,7 @@
 
   if (historyDialog) {
     historyDialog.querySelector('[data-action="close"]').addEventListener("click", () => historyDialog.close());
-    historyDialog.addEventListener("click", (event) => {
-      if (event.target === historyDialog) historyDialog.close();
-    });
+    closeOnBackdrop(historyDialog);
   }
 
   const dialog = document.querySelector("[data-buy-dialog]");
@@ -515,6 +524,7 @@
   };
 
   dialog.querySelector('[data-action="cancel"]').addEventListener("click", () => dialog.close());
+  closeOnBackdrop(dialog);
 
   dialog.addEventListener("close", () => {
     const id = buyingItem?.id;

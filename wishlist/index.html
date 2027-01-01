@@ -93,7 +93,7 @@
     </script>
     <link rel="stylesheet" href="../assets/css/work-case-study.css?v=20260509-footer-links" />
     <link rel="stylesheet" href="../assets/css/navigation.css" />
-    <link rel="stylesheet" href="wishlist.css?v=20" />
+    <link rel="stylesheet" href="wishlist.css?v=21" />
   </head>
   <body id="top" class="wishlist-page is-subpage portfolio-page portfolio-subpage">
     <div class="work-page">
@@ -329,8 +329,9 @@
       </footer>
     </div>
     <script src="../assets/js/main.js" defer></script>
-    <script src="wishlist.js?v=14" defer></script>
+    <script src="wishlist.js?v=15" defer></script>
     <dialog class="wishlist-dialog" data-buy-dialog aria-labelledby="wishlist-buy-title">
+      <button class="wishlist-history-close" type="button" data-action="cancel" aria-label="Close"><img src="../assets/icons/close.svg" alt="" /></button>
       <form class="wishlist-dialog-form" novalidate autocomplete="off">
         <div class="wishlist-dialog-head">
           <h2 class="wishlist-dialog-title" id="wishlist-buy-title">Mark as bought</h2>
@@ -351,7 +352,6 @@
         <p class="wishlist-dialog-error" data-buy-error role="alert" hidden></p>
         <div class="wishlist-form-actions">
           <button class="wishlist-button wishlist-button-primary" type="submit">Mark as bought</button>
-          <button class="wishlist-button wishlist-button-quiet" type="button" data-action="cancel">Cancel</button>
         </div>
       </form>
     </dialog>
