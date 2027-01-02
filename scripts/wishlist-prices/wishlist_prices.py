@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wishlist price check for Niederstudio, the backup for stores that block nieder.me's server.
 
-Every 6 hours a launchd job opens a normal Chromium window (the same Playwright Chromium that
+Every morning at 4:45 a launchd job opens a normal Chromium window (the same Playwright Chromium that
 Daily Milly uses), visits each wanted item whose store the server can't read, reads the
 price from the page, closes the window and posts the prices to nieder.me/wishlist/api.php.
 The server keeps those prices for 3 days and adds them to the price history, so the page,
