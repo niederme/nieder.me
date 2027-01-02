@@ -42,8 +42,8 @@ const WL_PRICE_HISTORY_DAYS = 120;     // daily price points kept per item
 const WL_PRICE_USUAL_DAYS = 60;        // a drop is measured from the high of this window
 const WL_ALERT_DROP = 15;              // percent below the usual price that counts as a sale
 const WL_BROWSER_TTL = 259200;         // a price from the Mac's browser check stands for 3 days
-const WL_AMAZON_TTL = 259200;          // Amazon prices (via Canopy) are checked every 3 days
-const WL_CANOPY_MONTHLY_CAP = 90;      // stay under Canopy's 100 free lookups a month
+const WL_AMAZON_TTL = 79200;           // Amazon prices (via Canopy) about once a day (22h, so a 6-hourly run never skips a day)
+const WL_CANOPY_MONTHLY_CAP = 300;   // safety cap on paid Canopy lookups a month (about $2 past the free 100)
 const WL_NOTE_MARKER = 'Bought via nieder.me/wishlist';
 
 // Spam limits: [max actions, window in seconds]
