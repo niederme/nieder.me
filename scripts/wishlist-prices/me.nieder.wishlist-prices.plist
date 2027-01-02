@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Wishlist price check on Niederstudio every 6 hours (12:45, 6:45), before each sale check at :23.
+  Daily wishlist price check on Niederstudio at 4:45 AM, before the 5:17 AM sale check.
   Install: cp me.nieder.wishlist-prices.plist ~/Library/LaunchAgents/
            launchctl load ~/Library/LaunchAgents/me.nieder.wishlist-prices.plist
   A Chromium window opens for a minute or two while it runs.
@@ -17,32 +17,12 @@
     <string>exec "$HOME/.daily-milly-classroom/venv/bin/python" "$HOME/.wishlist-prices/wishlist_prices.py"</string>
   </array>
   <key>StartCalendarInterval</key>
-  <array>
-    <dict>
-      <key>Hour</key>
-      <integer>0</integer>
-      <key>Minute</key>
-      <integer>45</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>6</integer>
-      <key>Minute</key>
-      <integer>45</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>12</integer>
-      <key>Minute</key>
-      <integer>45</integer>
-    </dict>
-    <dict>
-      <key>Hour</key>
-      <integer>18</integer>
-      <key>Minute</key>
-      <integer>45</integer>
-    </dict>
-  </array>
+  <dict>
+    <key>Hour</key>
+    <integer>4</integer>
+    <key>Minute</key>
+    <integer>45</integer>
+  </dict>
   <key>StandardOutPath</key>
   <string>/tmp/wishlist-prices.log</string>
   <key>StandardErrorPath</key>

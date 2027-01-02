@@ -464,7 +464,7 @@
     if (!history.length) {
       text.textContent = entry && entry.checked_at
         ? "This store blocks automatic price checks, so there's no history yet."
-        : "No prices saved yet. They're checked every 6 hours.";
+        : "No prices saved yet. They're checked once a day.";
       return;
     }
     if (entry.current != null) q("[data-history-now]").textContent = money(entry.current);
@@ -487,8 +487,8 @@
     if (entry.drop_pct > 0) addStat("Below usual", `${Math.round(entry.drop_pct)}%`);
     text.textContent =
       (days === 1
-        ? `Tracking started ${dayLabel(history[0][0])}. The store price is checked every 6 hours, so the graph fills in from here.`
-        : `${days} days of store prices, checked every 6 hours.`);
+        ? `Tracking started ${dayLabel(history[0][0])}. The store price is checked once a day, so the graph fills in from here.`
+        : `${days} days of store prices, checked once a day.`);
   };
 
   if (historyDialog) {
