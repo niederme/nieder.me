@@ -13,7 +13,7 @@ links:
 ## 01
 
 - Image: `assets/images/projects/wishlist/list.jpg`
-- Alt: The Wishlist page in Safari on a Mac, showing four gift cards with store, price and an I bought this button.
+- Alt: The Wishlist page in Safari on a Mac, showing four gift cards with store, price, an I bought this button and a price history button.
 
 **A gift list that starts with a bookmark.**
 
@@ -22,7 +22,7 @@ Saving a product to the Wishlist collection in [Raindrop.io](https://raindrop.io
 ## 02
 
 - Image: `assets/images/projects/wishlist/bought-form.jpg`
-- Alt: The Wishlist page on a Mac with the Mark as bought form open on a cashmere scarf, asking for an optional name.
+- Alt: The Wishlist page on a Mac with the Mark as bought dialog open for a cashmere scarf, asking for an optional name and the family passphrase.
 
 **Has anyone bought the red scarf?**
 
