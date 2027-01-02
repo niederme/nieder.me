@@ -6,6 +6,8 @@ path: "raindrop-wishlist"
 subheading: "Design & engineering, 2026"
 cover: null
 links:
+  - label: "nieder.me/wishlist"
+    url: "https://nieder.me/wishlist/"
   - label: "GitHub"
     url: "https://github.com/niederme/raindrop-wishlist"
 ---
