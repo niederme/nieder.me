@@ -1,7 +1,7 @@
 (() => {
   const API = "api.php";
   const UNDO_KEY = "nieder.wishlist.undo";
-  const TOAST_MS = 9000;
+  const TOAST_MS = 5000;
   // Cards show whole dollars: "$14.81" -> "$15", "$1,249.95" -> "$1,250". Ranges and "$25+" keep their shape.
   const roundPrice = (text) =>
     String(text || "").replace(/(\d{1,3}(?:,\d{3})+|\d+)\.\d+/g, (match) => Math.round(Number(match.replace(/,/g, ""))).toLocaleString("en-US"));
@@ -571,7 +571,7 @@
       replaceItem(result.item);
       render();
       showToast(`Marked “${item.title}” as bought.`, item.id);
-      toastUndo.focus();
+      toastUndo.focus({ preventScroll: true });
       return;
     }
     if (result.status === 409) {
