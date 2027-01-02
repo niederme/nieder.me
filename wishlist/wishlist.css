@@ -1006,3 +1006,8 @@
 .wishlist-history-dialog:focus {
   outline: none;
 }
+
+/* "My Wishlist" sits on one line; the shared subpage heading stacks its second word. */
+.wishlist-header h1 span {
+  display: inline;
+}
